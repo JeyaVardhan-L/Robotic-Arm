@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+      - name: Libraries the CAD kernel loads
+        run: sudo apt-get update && sudo apt-get install -y libgl1 libegl1
+      - run: make setup
+      - run: make test
+      - run: make check-generated
