@@ -89,3 +89,9 @@ matrix is built column by column from it. The gripper is lumped into the hand
 with the fingers closed. Gear and rotor inertia of the servos is not included,
 because no datasheet gives it. Test: `tests/test_dynamics.py` (against
 Pinocchio, plus energy conservation).
+
+## Trajectories
+
+A straight line in joint space with a shared time law `s(t)`: either the quintic
+`10u^3 - 15u^4 + 6u^5` or a trapezoidal velocity profile. The duration is set by
+whichever joint limit binds. Test: `tests/test_trajectory.py`.
