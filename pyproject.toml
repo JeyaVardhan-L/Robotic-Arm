@@ -5,7 +5,7 @@ description = "Five-joint hobby arm: specification, kinematics, dynamics and sim
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12,<3.13"
-dependencies = ["build123d", "mujoco", "numpy", "pillow", "pyyaml"]
+dependencies = ["build123d", "matplotlib", "mujoco", "numpy", "pillow", "pyyaml"]
 
 [dependency-groups]
 dev = ["hypothesis", "mypy", "pin", "pytest", "ruff", "types-pyyaml"]

@@ -1,0 +1,29 @@
+---
+import workspacePlot from '../../../results/plots/workspace.svg?url';
+import Base from '../layouts/Base.astro';
+import { repo } from '../lib/results';
+
+---
+
+<Base title="Kinematics: Robotic-Arm" description="Inverse kinematics for a five-joint arm.">
+  <h1>Kinematics</h1>
+  <p class="lead">
+    Five joints cannot reach an arbitrary position and orientation. They can reach a point while
+    pointing the tool in a chosen direction, so that is the target I solve for.
+  </p>
+  <p>
+    The rotation of the jaws about the tool direction comes out of the solution and cannot be
+    commanded. The <a href={`${repo}/blob/main/docs/derivations.md`}>derivation</a> explains why.
+  </p>
+
+  <h2>Where it can reach</h2>
+  <figure>
+    <div class="plot"><img src={workspacePlot} alt="Two side views of reachable points. Pointing forward the arm covers a wide arc; pointing down it covers only a small dome close to the floor." /></div>
+    <figcaption>
+      A vertical slice in front of the arm. Joint limits are assumed values. Collisions of the arm
+      with itself or the floor are not considered. <span class="chip">calculated</span>
+    </figcaption>
+  </figure>
+  <pre><code>python -m labs.workspace</code></pre>
+
+</Base>

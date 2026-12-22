@@ -1,0 +1,24 @@
+{
+  "label": "calculated",
+  "seed": 0,
+  "commit": "7e48a3ed8ec409edcb6dd397a7ff82d70a3a6529",
+  "uncommitted_changes": true,
+  "source_digest": "8b2fec498be0bb35",
+  "python": "3.12.16",
+  "versions": {
+    "numpy": "2.5.5"
+  },
+  "cell_m": 0.005,
+  "directions": {
+    "pointing forward": {
+      "reachable_area_cm2": 788.0,
+      "farthest_r_m": 0.37,
+      "lowest_z_m": 0.0
+    },
+    "pointing down": {
+      "reachable_area_cm2": 180.0,
+      "farthest_r_m": 0.255,
+      "lowest_z_m": 0.0
+    }
+  }
+}
