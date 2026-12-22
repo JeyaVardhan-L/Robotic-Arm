@@ -80,3 +80,12 @@ restarts. For position-only targets the two spare freedoms move joints towards
 mid-range through the null space, `(I - J+ J)`.
 
 Test: `tests/test_ik_dls.py`.
+
+## Dynamics
+
+Recursive Newton-Euler: velocities and accelerations outward, forces and moments
+back, with gravity applied as an upward acceleration of the base. The mass
+matrix is built column by column from it. The gripper is lumped into the hand
+with the fingers closed. Gear and rotor inertia of the servos is not included,
+because no datasheet gives it. Test: `tests/test_dynamics.py` (against
+Pinocchio, plus energy conservation).
