@@ -1,8 +1,14 @@
 ---
 import workspacePlot from '../../../results/plots/workspace.svg?url';
+import ik from '../../../results/ik_benchmark.json';
 import Base from '../layouts/Base.astro';
-import { repo } from '../lib/results';
+import { percent, repo, sci } from '../lib/results';
 
+const methods = [
+  { name: 'Closed form', ...ik.closed_form },
+  { name: 'Damped least squares, adaptive damping', ...ik.dls_adaptive_damping },
+  { name: 'Damped least squares, constant damping', ...ik.dls_constant_damping },
+];
 ---
 
 <Base title="Kinematics: Robotic-Arm" description="Inverse kinematics for a five-joint arm.">
@@ -15,6 +21,36 @@ import { repo } from '../lib/results';
     The rotation of the jaws about the tool direction comes out of the solution and cannot be
     commanded. The <a href={`${repo}/blob/main/docs/derivations.md`}>derivation</a> explains why.
   </p>
+
+  <h2>Two solvers on the same arm</h2>
+  <p class="muted">Targets generated from random joint values, so every one is reachable.</p>
+  <div class="table">
+    <table>
+      <thead>
+        <tr><th>Method</th><th>Solved</th><th>Targets</th><th>Largest error</th><th>Mean time</th></tr>
+      </thead>
+      <tbody>
+        {
+          methods.map((m) => (
+            <tr>
+              <td>{m.name}</td>
+              <td>{percent(m.solved, m.targets)}</td>
+              <td>{m.targets}</td>
+              <td>{sci(m.max_position_error_m)} m</td>
+              <td>{m.mean_time_ms.toFixed(1)} ms</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <span class="chip">calculated</span> The closed form also rejected{' '}
+    {ik.unreachable.closed_form_rejected} of {ik.unreachable.targets} targets placed out of reach.
+    Times are for one laptop and will differ on yours. The largest error for the iterative method is
+    over the targets it solved.
+  </p>
+  <pre><code>python -m labs.ik_benchmark</code></pre>
 
   <h2>Where it can reach</h2>
   <figure>

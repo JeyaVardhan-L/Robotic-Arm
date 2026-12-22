@@ -67,4 +67,16 @@ axis, and the grasp point lies on the roll axis. A sideways offset, a forward
 shoulder offset and bent links are handled; anything else raises
 `UnsupportedGeometry`.
 
-Tests: `tests/test_ik_analytic.py`.
+Tests: `tests/test_ik_analytic.py`, `tests/test_ik_gate.py`.
+
+## Damped least squares
+
+    dq = J' (J J' + l^2 I)^-1 err,    l^2 = l0^2 + k |err|^2
+
+The damping is large far from the target and small near it. With constant
+damping the solver converged less often and took more iterations; both are in
+`results/ik_benchmark.json`. Joint limits are applied by clipping, with random
+restarts. For position-only targets the two spare freedoms move joints towards
+mid-range through the null space, `(I - J+ J)`.
+
+Test: `tests/test_ik_dls.py`.

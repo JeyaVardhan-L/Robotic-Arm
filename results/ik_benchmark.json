@@ -1,0 +1,40 @@
+{
+  "label": "calculated",
+  "seed": 0,
+  "commit": "cd79759c4b654a9dc037f3161b1c0cc962068cb9",
+  "uncommitted_changes": true,
+  "source_digest": "467cb48318f6f697",
+  "python": "3.12.16",
+  "versions": {
+    "numpy": "2.5.5"
+  },
+  "closed_form": {
+    "targets": 10000,
+    "solved": 10000,
+    "max_position_error_m": 3.002224531865041e-16,
+    "mean_solutions_within_limits": 1.2878,
+    "mean_time_ms": 1.160405223910675
+  },
+  "dls_adaptive_damping": {
+    "targets": 500,
+    "solved": 492,
+    "max_position_error_m": 8.690134969802309e-07,
+    "median_iterations": 12.0,
+    "needed_a_restart": 202,
+    "mean_time_ms": 10.241659138002433
+  },
+  "dls_constant_damping": {
+    "targets": 500,
+    "solved": 427,
+    "max_position_error_m": 2.735085426224015e-07,
+    "median_iterations": 47.0,
+    "needed_a_restart": 234,
+    "mean_time_ms": 30.348965700002736
+  },
+  "unreachable": {
+    "targets": 500,
+    "closed_form_rejected": 500,
+    "dls_rejected": 100,
+    "dls_targets": 100
+  }
+}
