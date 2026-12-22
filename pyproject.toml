@@ -8,7 +8,7 @@ requires-python = ">=3.12,<3.13"
 dependencies = ["build123d", "mujoco", "numpy", "pillow", "pyyaml"]
 
 [dependency-groups]
-dev = ["mypy", "pin", "pytest", "ruff", "types-pyyaml"]
+dev = ["hypothesis", "mypy", "pin", "pytest", "ruff", "types-pyyaml"]
 
 [tool.uv]
 package = false
@@ -29,7 +29,7 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["labs", "robot", "tests"]
+files = ["armkit", "labs", "robot", "tests"]
 
 [[tool.mypy.overrides]]
 module = ["mujoco", "mujoco.*", "pinocchio", "PIL", "PIL.*"]
