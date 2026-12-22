@@ -1,0 +1,71 @@
+# The single source of truth for the arm. URDF, MJCF and the website model are
+# generated from this file; see `make generate`.
+#
+# Every leaf is {value, unit, source, verified}. `verified: true` means the value
+# was checked against this physical arm. Nothing has been checked yet.
+# Zero pose: every link stretched out along +x. Positive shoulder, elbow and
+# wrist pitch angles raise the tool.
+
+schema: 1
+sources:
+  tutorial: "How To Mechatronics, DIY Arduino Robot Arm with Smartphone Control"
+  datasheet: "Tower Pro product page, read 2026-12-23"
+  assumed: "Chosen for this project; not taken from the tutorial or measured"
+
+profiles:
+  # The arm as the tutorial describes it, with assumed dimensions where it gives none.
+  baseline:
+    geometry:
+      waist_height: {value: 0.045, unit: m, source: assumed, verified: false, note: "floor to the top of the fixed base"}
+      shoulder_height: {value: 0.095, unit: m, source: assumed, verified: false, note: "floor to the shoulder axis"}
+      shoulder_offset: {value: 0.0, unit: m, source: assumed, verified: false, note: "shoulder axis forward of the waist axis"}
+      upper_arm: {value: 0.12, unit: m, source: assumed, verified: false, note: "shoulder axis to elbow axis"}
+      roll_position: {value: 0.08, unit: m, source: assumed, verified: false, note: "elbow axis to the wrist roll joint, along the forearm"}
+      forearm: {value: 0.14, unit: m, source: assumed, verified: false, note: "elbow axis to wrist pitch axis"}
+      tool_length: {value: 0.11, unit: m, source: assumed, verified: false, note: "wrist pitch axis to the grasp point between the fingers"}
+      jaw_opening: {value: 0.04, unit: m, source: assumed, verified: false, note: "widest gap between the fingers"}
+    joints:
+      waist:
+        servo: {value: mg996r, unit: name, source: tutorial, verified: false}
+        lower: {value: -90, unit: deg, source: assumed, verified: false}
+        upper: {value: 90, unit: deg, source: assumed, verified: false}
+      shoulder:
+        servo: {value: mg996r, unit: name, source: tutorial, verified: false}
+        lower: {value: 0, unit: deg, source: assumed, verified: false}
+        upper: {value: 180, unit: deg, source: assumed, verified: false}
+      elbow:
+        servo: {value: mg996r, unit: name, source: tutorial, verified: false}
+        lower: {value: -150, unit: deg, source: assumed, verified: false}
+        upper: {value: 30, unit: deg, source: assumed, verified: false}
+      wrist_roll:
+        servo: {value: sg90, unit: name, source: tutorial, verified: false}
+        lower: {value: -90, unit: deg, source: assumed, verified: false}
+        upper: {value: 90, unit: deg, source: assumed, verified: false}
+      wrist_pitch:
+        servo: {value: sg90, unit: name, source: tutorial, verified: false}
+        lower: {value: -90, unit: deg, source: assumed, verified: false}
+        upper: {value: 90, unit: deg, source: assumed, verified: false}
+      gripper:
+        servo: {value: sg90, unit: name, source: tutorial, verified: false}
+    servos:
+      mg996r:
+        stall_torque: {value: 9.4, unit: kgf_cm, source: datasheet, verified: false, note: "at 4.8 V"}
+        time_per_60deg: {value: 0.19, unit: s, source: datasheet, verified: false, note: "at 4.8 V, no load"}
+        mass: {value: 0.055, unit: kg, source: datasheet, verified: false}
+        length: {value: 0.0407, unit: m, source: assumed, verified: false}
+        width: {value: 0.0197, unit: m, source: assumed, verified: false}
+        height: {value: 0.0429, unit: m, source: assumed, verified: false}
+      sg90:
+        stall_torque: {value: 1.8, unit: kgf_cm, source: datasheet, verified: false, note: "at 4.8 V"}
+        time_per_60deg: {value: 0.1, unit: s, source: datasheet, verified: false, note: "at 4.8 V, no load"}
+        mass: {value: 0.009, unit: kg, source: datasheet, verified: false}
+        length: {value: 0.023, unit: m, source: assumed, verified: false}
+        width: {value: 0.0122, unit: m, source: assumed, verified: false}
+        height: {value: 0.029, unit: m, source: assumed, verified: false}
+    printing:
+      effective_density: {value: 620, unit: kg/m^3, source: assumed, verified: false, note: "PLA at 1240 kg/m^3, about half solid"}
+    supply:
+      voltage: {value: 5.0, unit: V, source: tutorial, verified: false}
+
+  # The arm as it is now. Add only the values that differ from the baseline.
+  current: {}

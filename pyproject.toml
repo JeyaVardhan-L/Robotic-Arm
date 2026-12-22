@@ -5,10 +5,10 @@ description = "Five-joint hobby arm: specification, kinematics, dynamics and sim
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = ["pyyaml"]
 
 [dependency-groups]
-dev = ["mypy", "pytest", "ruff"]
+dev = ["mypy", "pytest", "ruff", "types-pyyaml"]
 
 [tool.uv]
 package = false
@@ -29,4 +29,4 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["tests"]
+files = ["robot", "tests"]
