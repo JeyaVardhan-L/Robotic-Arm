@@ -1,0 +1,89 @@
+---
+import { Image } from 'astro:assets';
+import render from '../assets/arm.png';
+import model from '../../../robot/generated/model.json';
+import agreement from '../../../results/model_agreement.json';
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/site';
+
+const joints = model.joints.filter((joint) => joint.type === 'revolute');
+const degrees = (radians: number) => Math.round((radians * 180) / Math.PI);
+---
+
+<Base
+  title="Robotic-Arm: a five-joint hobby arm, rebuilt"
+  description="One robot specification, my own kinematics and dynamics code, and repeatable simulation experiments for a five-joint hobby arm."
+>
+  <h1>A five-joint hobby arm, rebuilt as an engineering project</h1>
+  <p class="lead">
+    I built this arm from an online tutorial about five years ago. Now I am writing the software it
+    never had: one specification for the robot, my own kinematics and dynamics, and simulation
+    experiments anyone can rerun.
+  </p>
+  <p class="actions">
+    <a class="button" href="https://github.com/JeyaVardhan-L/Robotic-Arm">Read the code</a>
+    <a class="button secondary" href={href('story/')}>Where it came from</a>
+  </p>
+
+  <figure>
+    <Image
+      src={render}
+      alt="Rendering of the blue and white arm: a round base, two upright links and a two-finger gripper pointing down."
+      widths={[335, 520, 740]}
+      sizes="(max-width: 560px) 100vw, 520px"
+      class="hero"
+      loading="eager"
+    />
+    <figcaption>
+      Rendered in MuJoCo from the generated model. The shapes are my own parametric CAD, not the
+      tutorial's parts.
+    </figcaption>
+  </figure>
+
+  <h2>The model</h2>
+  <p>
+    <code>robot/arm.yaml</code> is the only place a dimension or limit is typed in. The URDF, the
+    MuJoCo model, the meshes and this page are generated from it.
+  </p>
+  <div class="grid">
+    <div class="card stat">
+      <strong>{joints.length} + gripper</strong>
+      joints
+    </div>
+    <div class="card stat">
+      <strong>{(model.totalMass * 1000).toFixed(0)} g</strong>
+      model mass, including the fixed base <span class="chip">calculated</span>
+    </div>
+    <div class="card stat">
+      <strong>{agreement.max_tool_position_error_m.toExponential(1)} m</strong>
+      largest URDF to MJCF tool position difference in {agreement.configurations} random poses
+      <span class="chip">calculated</span>
+    </div>
+  </div>
+
+  <div class="table">
+    <table>
+      <thead>
+        <tr><th>Joint</th><th>Lower</th><th>Upper</th></tr>
+      </thead>
+      <tbody>
+        {
+          joints.map((joint) => (
+            <tr>
+              <td>{joint.name.replace('_', ' ')}</td>
+              <td>{degrees(joint.lower)}°</td>
+              <td>{degrees(joint.upper)}°</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2>What is not known yet</h2>
+  <p>
+    I have not measured my arm. Link lengths and joint limits are assumed, the mass depends on an
+    assumed print density, and the servo figures are the maker's claims. Nothing on this site is
+    measured on hardware.
+  </p>
+</Base>

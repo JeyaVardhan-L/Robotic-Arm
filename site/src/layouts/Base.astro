@@ -1,0 +1,53 @@
+---
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import { href, pages } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const here = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={href('favicon.svg')} type="image/svg+xml" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="brand" href={href('')}>Robotic-Arm</a>
+        <nav aria-label="Main">
+          {
+            pages.map((page) => (
+              <a href={href(page.path)} aria-current={here === href(page.path) ? 'page' : undefined}>
+                {page.label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap">
+        <p>
+          Original arm design by Dejan,{' '}
+          <a href="https://howtomechatronics.com/projects/diy-arduino-robot-arm-with-smartphone-control/"
+            >How To Mechatronics</a
+          >. Software in this project by me.{' '}
+          <a href="https://github.com/JeyaVardhan-L/Robotic-Arm">Source code</a>.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -4,6 +4,8 @@ A five-joint hobby arm, rebuilt as an engineering project: one robot
 specification, my own kinematics and dynamics code, and simulation experiments
 that can be rerun from this repository.
 
+Website: <https://jeyavardhan-l.github.io/Robotic-Arm/>
+
 ## Where the design comes from
 
 The mechanical concept is not mine. It is
@@ -30,11 +32,12 @@ assumed values marked as unverified.
 
 ## Setup
 
-Needs [uv](https://docs.astral.sh/uv/) and `make`.
+Needs [uv](https://docs.astral.sh/uv/), Node 22 and `make`.
 
 ```sh
 make setup
 make test
+make site       # build the website
 make generate   # rebuild URDF, MJCF, meshes and website model from robot/arm.yaml
 ```
 
