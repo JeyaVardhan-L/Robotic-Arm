@@ -1,0 +1,67 @@
+<!-- Generated from robot/arm.yaml by `make generate`. Do not edit. -->
+<mujoco model="robotic_arm">
+  <compiler angle="radian" meshdir="meshes" autolimits="true" />
+  <asset>
+    <mesh name="base" file="base.stl" />
+    <mesh name="turret" file="turret.stl" />
+    <mesh name="upper_arm" file="upper_arm.stl" />
+    <mesh name="forearm" file="forearm.stl" />
+    <mesh name="wrist" file="wrist.stl" />
+    <mesh name="hand" file="hand.stl" />
+    <mesh name="finger_left" file="finger_left.stl" />
+    <mesh name="finger_right" file="finger_right.stl" />
+  </asset>
+  <worldbody>
+    <body name="base" pos="0 0 0">
+      <inertial pos="0 0 0.0193832535" mass="0.204985105" fullinertia="0.000135420529 0.000139003515 0.000198985887 0 0 0" />
+      <geom name="base_visual" type="mesh" mesh="base" rgba="0.93 0.93 0.91 1" contype="0" conaffinity="0" group="1" />
+      <geom name="base_collision" type="box" group="3" pos="0 0 0.0225" size="0.06 0.06 0.0225" />
+      <body name="turret" pos="0 0 0.045">
+        <inertial pos="0 0.0078768272 0.0317770562" mass="0.0837900824" fullinertia="4.86118992e-05 3.77523608e-05 4.04211712e-05 0 0 -5.42714291e-06" />
+        <geom name="turret_visual" type="mesh" mesh="turret" rgba="0.11 0.33 0.72 1" contype="0" conaffinity="0" group="1" />
+        <geom name="turret_collision" type="box" group="3" pos="0 0 0.0335" size="0.038 0.038 0.0335" />
+        <joint name="waist_joint" type="hinge" axis="0 0 1" range="-1.57079633 1.57079633" />
+        <body name="upper_arm" pos="0 0 0.05">
+          <inertial pos="0.0907110107 0 0" mass="0.0878699417" fullinertia="2.31320632e-05 0.000106833281 0.00012294756 0 0 0" />
+          <geom name="upper_arm_visual" type="mesh" mesh="upper_arm" rgba="0.93 0.93 0.91 1" contype="0" conaffinity="0" group="1" />
+          <geom name="upper_arm_collision" type="box" group="3" pos="0.06 0 0" size="0.074 0.023 0.014" />
+          <joint name="shoulder_joint" type="hinge" axis="0 -1 0" range="0 3.14159265" />
+          <body name="forearm" pos="0.12 0 0">
+            <inertial pos="0.0475833263 0 0" mass="0.0367523181" fullinertia="5.80237203e-06 1.8059953e-05 1.99259663e-05 0 0 0" />
+            <geom name="forearm_visual" type="mesh" mesh="forearm" rgba="0.11 0.33 0.72 1" contype="0" conaffinity="0" group="1" />
+            <geom name="forearm_collision" type="box" group="3" pos="0.033 0 0" size="0.045 0.017 0.013" />
+            <joint name="elbow_joint" type="hinge" axis="0 -1 0" range="-2.61799388 0.523598776" />
+            <body name="wrist" pos="0.08 0 0">
+              <inertial pos="0.0335030377 0 0" mass="0.0190262998" fullinertia="3.03544323e-06 6.96749674e-06 8.8771204e-06 0 0 0" />
+              <geom name="wrist_visual" type="mesh" mesh="wrist" rgba="0.93 0.93 0.91 1" contype="0" conaffinity="0" group="1" />
+              <geom name="wrist_collision" type="box" group="3" pos="0.0355 0 0" size="0.0355 0.017 0.013" />
+              <joint name="wrist_roll_joint" type="hinge" axis="1 0 0" range="-1.57079633 1.57079633" />
+              <body name="hand" pos="0.06 0 0">
+                <inertial pos="0.0369197225 0 0" mass="0.0456586093" fullinertia="8.42416705e-06 1.8711222e-05 2.2581597e-05 0 0 0" />
+                <geom name="hand_visual" type="mesh" mesh="hand" rgba="0.11 0.33 0.72 1" contype="0" conaffinity="0" group="1" />
+                <geom name="hand_collision" type="box" group="3" pos="0.0305 0 0" size="0.0395 0.027 0.013" />
+                <joint name="wrist_pitch_joint" type="hinge" axis="0 -1 0" range="-1.57079633 1.57079633" />
+                <body name="finger_left" pos="0.07 0 0">
+                  <inertial pos="0.025 0.0025 0" mass="0.00186" fullinertia="2.6195e-08 4.0982e-07 3.91375e-07 0 0 0" />
+                  <geom name="finger_left_visual" type="mesh" mesh="finger_left" rgba="0.93 0.93 0.91 1" contype="0" conaffinity="0" group="1" />
+                  <geom name="finger_left_collision" type="box" group="3" pos="0.025 0.0025 0" size="0.025 0.0025 0.006" />
+                  <joint name="finger_left_joint" type="slide" axis="0 1 0" range="0 0.02" />
+                </body>
+                <body name="finger_right" pos="0.07 0 0">
+                  <inertial pos="0.025 -0.0025 0" mass="0.00186" fullinertia="2.6195e-08 4.0982e-07 3.91375e-07 0 0 0" />
+                  <geom name="finger_right_visual" type="mesh" mesh="finger_right" rgba="0.93 0.93 0.91 1" contype="0" conaffinity="0" group="1" />
+                  <geom name="finger_right_collision" type="box" group="3" pos="0.025 -0.0025 0" size="0.025 0.0025 0.006" />
+                  <joint name="finger_right_joint" type="slide" axis="0 -1 0" range="0 0.02" />
+                </body>
+                <site name="tcp" pos="0.11 0 0" />
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <equality>
+    <joint joint1="finger_right_joint" joint2="finger_left_joint" />
+  </equality>
+</mujoco>

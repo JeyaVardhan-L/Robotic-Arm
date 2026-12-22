@@ -1,0 +1,22 @@
+{
+  "label": "calculated",
+  "seed": 0,
+  "commit": "07a9c6651cd8c9e9a1e59bc24942793f3513497f",
+  "uncommitted_changes": true,
+  "source_digest": "3971cc4469a4c8db",
+  "python": "3.12.16",
+  "versions": {
+    "mujoco": "4.2.0",
+    "pin": "4.1.0",
+    "numpy": "2.5.5"
+  },
+  "configurations": 1000,
+  "max_tool_position_error_m": 2.220446049250313e-16,
+  "max_errors": {
+    "tool_position_m": 2.220446049250313e-16,
+    "tool_rotation": 8.326672684688674e-16,
+    "joint_axis": 7.771561172376096e-16,
+    "joint_origin_m": 1.6653345369377348e-16,
+    "total_mass_kg": 5.551115123125783e-17
+  }
+}

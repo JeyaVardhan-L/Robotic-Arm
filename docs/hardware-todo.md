@@ -24,19 +24,25 @@ measure it, put it in the `current` profile of `robot/arm.yaml` and set
 | `geometry.tool_length` | 0.11 m | assumed |
 | `geometry.upper_arm` | 0.12 m | assumed |
 | `geometry.waist_height` | 0.045 m | assumed |
+| `gripper.horn_radius` | 0.012 m | assumed |
+| `joints.elbow.home` | -90 deg | assumed |
 | `joints.elbow.lower` | -150 deg | assumed |
 | `joints.elbow.servo` | mg996r | tutorial |
 | `joints.elbow.upper` | 30 deg | assumed |
 | `joints.gripper.servo` | sg90 | tutorial |
+| `joints.shoulder.home` | 90 deg | assumed |
 | `joints.shoulder.lower` | 0 deg | assumed |
 | `joints.shoulder.servo` | mg996r | tutorial |
 | `joints.shoulder.upper` | 180 deg | assumed |
+| `joints.waist.home` | 0 deg | assumed |
 | `joints.waist.lower` | -90 deg | assumed |
 | `joints.waist.servo` | mg996r | tutorial |
 | `joints.waist.upper` | 90 deg | assumed |
+| `joints.wrist_pitch.home` | -90 deg | assumed |
 | `joints.wrist_pitch.lower` | -90 deg | assumed |
 | `joints.wrist_pitch.servo` | sg90 | tutorial |
 | `joints.wrist_pitch.upper` | 90 deg | assumed |
+| `joints.wrist_roll.home` | 0 deg | assumed |
 | `joints.wrist_roll.lower` | -90 deg | assumed |
 | `joints.wrist_roll.servo` | sg90 | tutorial |
 | `joints.wrist_roll.upper` | 90 deg | assumed |

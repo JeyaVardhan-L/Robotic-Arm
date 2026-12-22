@@ -35,4 +35,13 @@ Needs [uv](https://docs.astral.sh/uv/) and `make`.
 ```sh
 make setup
 make test
+make generate   # rebuild URDF, MJCF, meshes and website model from robot/arm.yaml
 ```
+
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| `robot/arm.yaml` | The one place dimensions, limits and servo data are written |
+| `robot/` | Parametric CAD and the generators; output in `robot/generated/` |
+| `labs/` | Experiments that write to `results/` |

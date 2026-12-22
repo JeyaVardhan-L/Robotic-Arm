@@ -5,10 +5,10 @@ description = "Five-joint hobby arm: specification, kinematics, dynamics and sim
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12,<3.13"
-dependencies = ["build123d", "pyyaml"]
+dependencies = ["build123d", "mujoco", "numpy", "pyyaml"]
 
 [dependency-groups]
-dev = ["mypy", "pytest", "ruff", "types-pyyaml"]
+dev = ["mypy", "pin", "pytest", "ruff", "types-pyyaml"]
 
 [tool.uv]
 package = false
@@ -29,4 +29,8 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["robot", "tests"]
+files = ["labs", "robot", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["mujoco", "mujoco.*", "pinocchio"]
+ignore_missing_imports = true

@@ -29,22 +29,27 @@ profiles:
         servo: {value: mg996r, unit: name, source: tutorial, verified: false}
         lower: {value: -90, unit: deg, source: assumed, verified: false}
         upper: {value: 90, unit: deg, source: assumed, verified: false}
+        home: {value: 0, unit: deg, source: assumed, verified: false}
       shoulder:
         servo: {value: mg996r, unit: name, source: tutorial, verified: false}
         lower: {value: 0, unit: deg, source: assumed, verified: false}
         upper: {value: 180, unit: deg, source: assumed, verified: false}
+        home: {value: 90, unit: deg, source: assumed, verified: false}
       elbow:
         servo: {value: mg996r, unit: name, source: tutorial, verified: false}
         lower: {value: -150, unit: deg, source: assumed, verified: false}
         upper: {value: 30, unit: deg, source: assumed, verified: false}
+        home: {value: -90, unit: deg, source: assumed, verified: false}
       wrist_roll:
         servo: {value: sg90, unit: name, source: tutorial, verified: false}
         lower: {value: -90, unit: deg, source: assumed, verified: false}
         upper: {value: 90, unit: deg, source: assumed, verified: false}
+        home: {value: 0, unit: deg, source: assumed, verified: false}
       wrist_pitch:
         servo: {value: sg90, unit: name, source: tutorial, verified: false}
         lower: {value: -90, unit: deg, source: assumed, verified: false}
         upper: {value: 90, unit: deg, source: assumed, verified: false}
+        home: {value: -90, unit: deg, source: assumed, verified: false}
       gripper:
         servo: {value: sg90, unit: name, source: tutorial, verified: false}
     servos:
@@ -62,6 +67,8 @@ profiles:
         length: {value: 0.023, unit: m, source: assumed, verified: false}
         width: {value: 0.0122, unit: m, source: assumed, verified: false}
         height: {value: 0.029, unit: m, source: assumed, verified: false}
+    gripper:
+      horn_radius: {value: 0.012, unit: m, source: assumed, verified: false, note: "servo horn driving the fingers"}
     printing:
       effective_density: {value: 620, unit: kg/m^3, source: assumed, verified: false, note: "PLA at 1240 kg/m^3, about half solid"}
     supply:
