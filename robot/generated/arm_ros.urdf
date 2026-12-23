@@ -336,7 +336,6 @@
     <child link="finger_right" />
     <axis xyz="0 -1 0" />
     <limit lower="0" upper="0.02" effort="14.709975" velocity="0.125663706" />
-    <mimic joint="finger_left_joint" />
   </joint>
   <link name="tcp" />
   <joint name="tcp_joint" type="fixed">

@@ -1,0 +1,33 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 200
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+    gripper_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+arm_controller:
+  ros__parameters:
+    joints:
+      - waist_joint
+      - shoulder_joint
+      - elbow_joint
+      - wrist_roll_joint
+      - wrist_pitch_joint
+    command_interfaces: [position]
+    state_interfaces: [position, velocity]
+
+gripper_controller:
+  ros__parameters:
+    joints: [finger_left_joint, finger_right_joint]
+    command_interfaces: [position]
+    state_interfaces: [position, velocity]
+    # Closing on an object stops short of the command; that is not a failure.
+    constraints:
+      goal_time: 0.0
+
+gz_ros_control:
+  ros__parameters:
+    position_proportional_gain: 0.2

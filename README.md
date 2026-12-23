@@ -68,6 +68,7 @@ bash scripts/setup_system.sh   # installs ROS, Gazebo, MoveIt; asks for sudo
 make ros-build
 source /opt/ros/lyrical/setup.bash && source ros2_ws/install/setup.bash
 ros2 launch arm_description view.launch.py   # RViz with a slider per joint
+ros2 launch arm_bringup sim.launch.py        # Gazebo with ros2_control; gui:=false for no window
 ```
 
 ## Layout

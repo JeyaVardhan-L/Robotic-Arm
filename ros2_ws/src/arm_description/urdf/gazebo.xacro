@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- Start pose, from the generated model so it is written in one place. -->
+  <xacro:property name="home" value="${xacro.load_yaml('$(find arm_description)/urdf/model.json')['home']}"/>
+
+  <xacro:macro name="position_joint" params="name initial">
+    <joint name="${name}">
+      <command_interface name="position"/>
+      <state_interface name="position">
+        <param name="initial_value">${initial}</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+  </xacro:macro>
+
+  <ros2_control name="arm" type="system">
+    <hardware>
+      <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    </hardware>
+    <xacro:position_joint name="waist_joint" initial="${home[0]}"/>
+    <xacro:position_joint name="shoulder_joint" initial="${home[1]}"/>
+    <xacro:position_joint name="elbow_joint" initial="${home[2]}"/>
+    <xacro:position_joint name="wrist_roll_joint" initial="${home[3]}"/>
+    <xacro:position_joint name="wrist_pitch_joint" initial="${home[4]}"/>
+    <xacro:position_joint name="finger_left_joint" initial="0.02"/>
+    <xacro:position_joint name="finger_right_joint" initial="0.02"/>
+  </ros2_control>
+
+  <gazebo>
+    <plugin filename="libgz_ros2_control-system.so"
+            name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <parameters>$(arg controllers)</parameters>
+    </plugin>
+  </gazebo>
+
+  <xacro:macro name="grippy" params="link">
+    <gazebo reference="${link}">
+      <mu1>1.0</mu1>
+      <mu2>1.0</mu2>
+      <kp>100000.0</kp>
+      <kd>100.0</kd>
+      <minDepth>0.0005</minDepth>
+    </gazebo>
+  </xacro:macro>
+  <xacro:grippy link="finger_left"/>
+  <xacro:grippy link="finger_right"/>
+</robot>

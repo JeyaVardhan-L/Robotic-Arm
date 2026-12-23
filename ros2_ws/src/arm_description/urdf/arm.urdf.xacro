@@ -8,4 +8,11 @@
     <parent link="world"/>
     <child link="base"/>
   </joint>
+
+  <!-- With sim:=true the arm is driven through ros2_control inside Gazebo. -->
+  <xacro:arg name="sim" default="false"/>
+  <xacro:arg name="controllers" default=""/>
+  <xacro:if value="$(arg sim)">
+    <xacro:include filename="$(find arm_description)/urdf/gazebo.xacro"/>
+  </xacro:if>
 </robot>

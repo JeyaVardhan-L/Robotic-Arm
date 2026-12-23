@@ -52,7 +52,7 @@ def stl_bytes(shape: Part) -> bytes:
     return bytes(out)
 
 
-def urdf(model: RobotModel, mesh_prefix: str = "meshes/") -> str:
+def urdf(model: RobotModel, mesh_prefix: str = "meshes/", mimic: bool = True) -> str:
     robot = ET.Element("robot", name="robotic_arm")
     for link in model.links:
         el = ET.SubElement(robot, "link", name=link.name)
@@ -89,7 +89,7 @@ def urdf(model: RobotModel, mesh_prefix: str = "meshes/") -> str:
             lower=_n(joint.lower), upper=_n(joint.upper),
             effort=_n(joint.effort), velocity=_n(joint.velocity),
         )  # fmt: skip
-        if joint.name == "finger_right":
+        if mimic and joint.name == "finger_right":
             ET.SubElement(el, "mimic", joint="finger_left_joint")
 
     ET.SubElement(robot, "link", name="tcp")
