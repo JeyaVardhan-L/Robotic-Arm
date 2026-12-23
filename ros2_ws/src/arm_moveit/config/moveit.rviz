@@ -1,0 +1,48 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Background Color: 226; 222; 219
+    Fixed Frame: world
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Cell Size: 0.05
+      Plane Cell Count: 12
+      Color: 140; 136; 130
+      Enabled: true
+    - Class: moveit_rviz_plugin/MotionPlanning
+      Name: MotionPlanning
+      Enabled: true
+      Planning Group: arm
+      Robot Description: robot_description
+      Planned Path:
+        Loop Animation: false
+        Show Robot Visual: true
+        Trajectory Topic: display_planned_path
+      Planning Request:
+        Planning Group: arm
+        Query Goal State: true
+        Query Start State: false
+        Interactive Marker Size: 0.08
+      Scene Geometry:
+        Scene Color: 192; 63; 19
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Name: Current View
+      Distance: 0.85
+      Pitch: 0.4
+      Yaw: 0.9
+      Focal Point:
+        X: 0.08
+        Y: 0
+        Z: 0.12
+Window Geometry:
+  Width: 1400
+  Height: 900

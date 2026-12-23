@@ -1,0 +1,8 @@
+# Five joints cannot reach an arbitrary 6D pose, so KDL solves position only.
+# The pick-and-place node does not use it: it computes joint goals itself with
+# the closed-form inverse kinematics in armkit.
+arm:
+  kinematics_solver: kdl_kinematics_plugin/KDLKinematicsPlugin
+  position_only_ik: true
+  kinematics_solver_search_resolution: 0.005
+  kinematics_solver_timeout: 0.05
