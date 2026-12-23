@@ -1,6 +1,6 @@
 UV := uv run --frozen
 
-.PHONY: setup lint types test generate check-generated labs vectors site
+.PHONY: setup lint types test generate check-generated labs vectors site ros-build
 
 setup:
 	uv sync --frozen
@@ -43,3 +43,9 @@ vectors:
 
 site:
 	cd site && npm test && npm run check && npm run build
+
+ROS_SETUP ?= /opt/ros/lyrical/setup.bash
+
+# Build the ROS 2 workspace against the system Python (not the uv environment).
+ros-build:
+	bash -c 'source $(ROS_SETUP) && cd ros2_ws && colcon build --symlink-install'

@@ -1,0 +1,347 @@
+<!-- Generated from robot/arm.yaml by `make generate`. Do not edit. -->
+<robot name="robotic_arm">
+  <link name="base">
+    <inertial>
+      <origin xyz="7.61619742e-05 3.0489542e-09 0.0205454175" rpy="0 0 0" />
+      <mass value="0.122909431" />
+      <inertia ixx="8.59632449e-05" ixy="0" ixz="6.12719704e-08" iyy="9.05980144e-05" iyz="0" izz="0.000118149572" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://arm_description/meshes/base.stl" />
+      </geometry>
+      <material name="base_colour">
+        <color rgba="0.93 0.93 0.9 1" />
+      </material>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://arm_description/meshes/base__0.stl" />
+      </geometry>
+      <material name="base__0_colour">
+        <color rgba="0.06 0.06 0.07 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.0225" rpy="0 0 0" />
+      <geometry>
+        <box size="0.12 0.12 0.0450000001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="turret">
+    <inertial>
+      <origin xyz="-0.00478871963 -0.016545544 0.0308185414" rpy="0 0 0" />
+      <mass value="0.1065489" />
+      <inertia ixx="8.98764608e-05" ixy="-5.78254165e-06" ixz="7.02610411e-06" iyy="6.9933313e-05" iyz="2.1708896e-05" izz="7.7301575e-05" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://arm_description/meshes/turret.stl" />
+      </geometry>
+      <material name="turret_colour">
+        <color rgba="0.05 0.24 0.72 1" />
+      </material>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://arm_description/meshes/turret__0.stl" />
+      </geometry>
+      <material name="turret__0_colour">
+        <color rgba="0.06 0.06 0.07 1" />
+      </material>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://arm_description/meshes/turret__1.stl" />
+      </geometry>
+      <material name="turret__1_colour">
+        <color rgba="0.06 0.06 0.07 1" />
+      </material>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://arm_description/meshes/turret__2.stl" />
+      </geometry>
+      <material name="turret__2_colour">
+        <color rgba="0.62 0.64 0.66 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.0348" rpy="0 0 0" />
+      <geometry>
+        <box size="0.09 0.09 0.0684" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="upper_arm">
+    <inertial>
+      <origin xyz="0.06 0 -0.00349536049" rpy="0 0 0" />
+      <mass value="0.0354139553" />
+      <inertia ixx="3.06668603e-06" ixy="0" ixz="0" iyy="7.18133394e-05" iyz="0" izz="7.04415965e-05" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://arm_description/meshes/upper_arm.stl" />
+      </geometry>
+      <material name="upper_arm_colour">
+        <color rgba="0.05 0.24 0.72 1" />
+      </material>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://arm_description/meshes/upper_arm__0.stl" />
+      </geometry>
+      <material name="upper_arm__0_colour">
+        <color rgba="0.62 0.64 0.66 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.06 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.154 0.018 0.034" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="forearm">
+    <inertial>
+      <origin xyz="0.0138806993 -0.0135546791 9.55431193e-05" rpy="0 0 0" />
+      <mass value="0.097383346" />
+      <inertia ixx="3.06732217e-05" ixy="-3.02025231e-05" ixz="-4.79462718e-07" iyy="0.000100593697" iyz="-1.26116917e-07" izz="0.000121341798" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://arm_description/meshes/forearm.stl" />
+      </geometry>
+      <material name="forearm_colour">
+        <color rgba="0.05 0.24 0.72 1" />
+      </material>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://arm_description/meshes/forearm__0.stl" />
+      </geometry>
+      <material name="forearm__0_colour">
+        <color rgba="0.06 0.06 0.07 1" />
+      </material>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://arm_description/meshes/forearm__1.stl" />
+      </geometry>
+      <material name="forearm__1_colour">
+        <color rgba="0.04 0.16 0.55 1" />
+      </material>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://arm_description/meshes/forearm__2.stl" />
+      </geometry>
+      <material name="forearm__2_colour">
+        <color rgba="0.06 0.06 0.07 1" />
+      </material>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://arm_description/meshes/forearm__3.stl" />
+      </geometry>
+      <material name="forearm__3_colour">
+        <color rgba="0.62 0.64 0.66 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0315 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.095 0.03 0.034" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wrist">
+    <inertial>
+      <origin xyz="0.0348500275 -0.000861903226 0" rpy="0 0 0" />
+      <mass value="0.0253423791" />
+      <inertia ixx="3.2105398e-06" ixy="3.56250977e-07" ixz="0" iyy="1.11318537e-05" iyz="0" izz="1.2283764e-05" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://arm_description/meshes/wrist.stl" />
+      </geometry>
+      <material name="wrist_colour">
+        <color rgba="0.05 0.24 0.72 1" />
+      </material>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://arm_description/meshes/wrist__0.stl" />
+      </geometry>
+      <material name="wrist__0_colour">
+        <color rgba="0.04 0.16 0.55 1" />
+      </material>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://arm_description/meshes/wrist__1.stl" />
+      </geometry>
+      <material name="wrist__1_colour">
+        <color rgba="0.62 0.64 0.66 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.03595 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.0721 0.028 0.028" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="hand">
+    <inertial>
+      <origin xyz="0.0326905158 0.00517383433 -0.00709804253" rpy="0 0 0" />
+      <mass value="0.0215395465" />
+      <inertia ixx="4.5401566e-06" ixy="1.17234829e-06" ixz="2.93989473e-07" iyy="6.7130221e-06" iyz="2.38966598e-07" izz="7.7043635e-06" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://arm_description/meshes/hand.stl" />
+      </geometry>
+      <material name="hand_colour">
+        <color rgba="0.93 0.93 0.9 1" />
+      </material>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://arm_description/meshes/hand__0.stl" />
+      </geometry>
+      <material name="hand__0_colour">
+        <color rgba="0.04 0.16 0.55 1" />
+      </material>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://arm_description/meshes/hand__1.stl" />
+      </geometry>
+      <material name="hand__1_colour">
+        <color rgba="0.62 0.64 0.66 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0265 0 0.001" rpy="0 0 0" />
+      <geometry>
+        <box size="0.075 0.054 0.024" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="finger_left">
+    <inertial>
+      <origin xyz="0.0193912709 0.00464004458 0" rpy="0 0 0" />
+      <mass value="0.00325157794" />
+      <inertia ixx="6.77769966e-08" ixy="4.61618314e-08" ixz="0" iyy="6.72523511e-07" iyz="0" izz="6.62262637e-07" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://arm_description/meshes/finger_left.stl" />
+      </geometry>
+      <material name="finger_left_colour">
+        <color rgba="0.93 0.93 0.9 1" />
+      </material>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://arm_description/meshes/finger_left__0.stl" />
+      </geometry>
+      <material name="finger_left__0_colour">
+        <color rgba="0.62 0.64 0.66 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.025 0.0025 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.05 0.005 0.012" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="finger_right">
+    <inertial>
+      <origin xyz="0.0193912709 -0.00464004458 0" rpy="0 0 0" />
+      <mass value="0.00325157794" />
+      <inertia ixx="6.77769966e-08" ixy="-4.61618314e-08" ixz="0" iyy="6.72523511e-07" iyz="0" izz="6.62262637e-07" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://arm_description/meshes/finger_right.stl" />
+      </geometry>
+      <material name="finger_right_colour">
+        <color rgba="0.93 0.93 0.9 1" />
+      </material>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://arm_description/meshes/finger_right__0.stl" />
+      </geometry>
+      <material name="finger_right__0_colour">
+        <color rgba="0.62 0.64 0.66 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.025 -0.0025 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.05 0.005 0.012" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="waist_joint" type="revolute">
+    <origin xyz="0 0 0.045" rpy="0 0 0" />
+    <parent link="base" />
+    <child link="turret" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.57079633" upper="1.57079633" effort="0.9218251" velocity="5.51156606" />
+  </joint>
+  <joint name="shoulder_joint" type="revolute">
+    <origin xyz="0 0 0.05" rpy="0 0 0" />
+    <parent link="turret" />
+    <child link="upper_arm" />
+    <axis xyz="0 -1 0" />
+    <limit lower="0" upper="3.14159265" effort="0.9218251" velocity="5.51156606" />
+  </joint>
+  <joint name="elbow_joint" type="revolute">
+    <origin xyz="0.12 0 0" rpy="0 0 0" />
+    <parent link="upper_arm" />
+    <child link="forearm" />
+    <axis xyz="0 -1 0" />
+    <limit lower="-2.61799388" upper="0.523598776" effort="0.9218251" velocity="5.51156606" />
+  </joint>
+  <joint name="wrist_roll_joint" type="revolute">
+    <origin xyz="0.08 0 0" rpy="0 0 0" />
+    <parent link="forearm" />
+    <child link="wrist" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.57079633" upper="1.57079633" effort="0.1765197" velocity="10.4719755" />
+  </joint>
+  <joint name="wrist_pitch_joint" type="revolute">
+    <origin xyz="0.06 0 0" rpy="0 0 0" />
+    <parent link="wrist" />
+    <child link="hand" />
+    <axis xyz="0 -1 0" />
+    <limit lower="-1.57079633" upper="1.57079633" effort="0.1765197" velocity="10.4719755" />
+  </joint>
+  <joint name="finger_left_joint" type="prismatic">
+    <origin xyz="0.07 0 0" rpy="0 0 0" />
+    <parent link="hand" />
+    <child link="finger_left" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="0.02" effort="14.709975" velocity="0.125663706" />
+  </joint>
+  <joint name="finger_right_joint" type="prismatic">
+    <origin xyz="0.07 0 0" rpy="0 0 0" />
+    <parent link="hand" />
+    <child link="finger_right" />
+    <axis xyz="0 -1 0" />
+    <limit lower="0" upper="0.02" effort="14.709975" velocity="0.125663706" />
+    <mimic joint="finger_left_joint" />
+  </joint>
+  <link name="tcp" />
+  <joint name="tcp_joint" type="fixed">
+    <origin xyz="0.11 0 0" rpy="0 0 0" />
+    <parent link="hand" />
+    <child link="tcp" />
+  </joint>
+</robot>

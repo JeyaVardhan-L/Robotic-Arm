@@ -23,6 +23,8 @@ def render_all() -> dict[str, bytes]:
     model = build_model(load_spec("current"))
     files = {
         "arm.urdf": urdf(model).encode(),
+        # ROS finds meshes through the package that installs them.
+        "arm_ros.urdf": urdf(model, "package://arm_description/meshes/").encode(),
         "arm.xml": mjcf(model).encode(),
         "model.json": site_json(model).encode(),
     }

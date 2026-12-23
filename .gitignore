@@ -14,3 +14,6 @@ MUJOCO_LOG.TXT
 site/public/meshes/
 site/public/replays/
 site/.test/
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/

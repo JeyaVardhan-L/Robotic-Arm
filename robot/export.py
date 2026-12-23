@@ -52,7 +52,7 @@ def stl_bytes(shape: Part) -> bytes:
     return bytes(out)
 
 
-def urdf(model: RobotModel) -> str:
+def urdf(model: RobotModel, mesh_prefix: str = "meshes/") -> str:
     robot = ET.Element("robot", name="robotic_arm")
     for link in model.links:
         el = ET.SubElement(robot, "link", name=link.name)
@@ -69,7 +69,7 @@ def urdf(model: RobotModel) -> str:
         for name, colour, _ in meshes(link.design):
             visual = ET.SubElement(el, "visual")
             geometry = ET.SubElement(visual, "geometry")
-            ET.SubElement(geometry, "mesh", filename=f"meshes/{name}.stl")
+            ET.SubElement(geometry, "mesh", filename=f"{mesh_prefix}{name}.stl")
             material = ET.SubElement(visual, "material", name=f"{name}_colour")
             ET.SubElement(material, "color", rgba=_v((*MATERIALS[colour], 1.0)))
         collision = ET.SubElement(el, "collision")

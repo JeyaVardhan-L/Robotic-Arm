@@ -60,6 +60,16 @@ make labs       # rerun every experiment
 make generate   # rebuild URDF, MJCF, meshes and website model from robot/arm.yaml
 ```
 
+The ROS 2 workspace needs Ubuntu 26.04 and ROS 2 Lyrical. It uses the system
+Python, separate from the uv environment.
+
+```sh
+bash scripts/setup_system.sh   # installs ROS, Gazebo, MoveIt; asks for sudo
+make ros-build
+source /opt/ros/lyrical/setup.bash && source ros2_ws/install/setup.bash
+ros2 launch arm_description view.launch.py   # RViz with a slider per joint
+```
+
 ## Layout
 
 | Path | Contents |
@@ -68,6 +78,7 @@ make generate   # rebuild URDF, MJCF, meshes and website model from robot/arm.ya
 | `robot/` | Parametric CAD and the generators; output in `robot/generated/` |
 | `armkit/` | Kinematics, dynamics, trajectories and control, written with NumPy |
 | `sim/` | Simulator interface, MuJoCo adapter, hobby servo model |
+| `ros2_ws/` | ROS 2 packages |
 | `labs/` | Experiments that write to `results/` |
 | `results/` | Data, plots and replays, with seed, versions and commit |
 | `site/` | The website (Astro, three.js, GSAP) |
