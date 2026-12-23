@@ -110,9 +110,12 @@ def _joint_limits(spec: Spec, joint: str) -> tuple[float, float, float, float]:
 def build_model(spec: Spec) -> RobotModel:
     links = []
     for design in build_links(spec):
-        box = design.solid.bounding_box()
-        lo = np.array([box.min.X, box.min.Y, box.min.Z]) / 1000
-        hi = np.array([box.max.X, box.max.Y, box.max.Z]) / 1000
+        if design.collision is None:
+            box = design.solid.bounding_box()
+            corners = ((box.min.X, box.min.Y, box.min.Z), (box.max.X, box.max.Y, box.max.Z))
+        else:
+            corners = design.collision
+        lo, hi = np.array(corners[0]) / 1000, np.array(corners[1]) / 1000
         cx, cy, cz = ((lo + hi) / 2).tolist()
         sx, sy, sz = (hi - lo).tolist()
         links.append(Link(design, link_mass_props(design, spec), (cx, cy, cz), (sx, sy, sz)))

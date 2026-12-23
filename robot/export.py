@@ -7,8 +7,9 @@ from collections.abc import Iterable
 from typing import Any
 
 import numpy as np
+from build123d import Part
 
-from robot.cad import LinkDesign
+from robot.cad import MATERIALS, LinkDesign
 from robot.model import Link, RobotModel
 
 #: Tessellation tolerance in millimetres.
@@ -29,9 +30,16 @@ def _xml(root: ET.Element) -> str:
     return f"<!--{NOTICE}-->\n" + ET.tostring(root, encoding="unicode") + "\n"
 
 
-def stl_bytes(design: LinkDesign) -> bytes:
-    """Binary STL of one link, in metres."""
-    vertices, triangles = design.solid.solids()[0].tessellate(MESH_TOLERANCE, 0.3)
+def meshes(design: LinkDesign) -> list[tuple[str, str, Part]]:
+    """(mesh name, material, shape) for everything drawn on a link."""
+    out = [(design.name, design.material, design.solid)]
+    out += [(f"{design.name}__{i}", v.material, v.solid) for i, v in enumerate(design.visuals)]
+    return out
+
+
+def stl_bytes(shape: Part) -> bytes:
+    """Binary STL of one shape, in metres."""
+    vertices, triangles = shape.tessellate(MESH_TOLERANCE, 0.3)
     points = np.array([[v.X, v.Y, v.Z] for v in vertices], dtype=np.float64) / 1000
     out = bytearray(b"robotic-arm".ljust(80, b" "))
     out += struct.pack("<I", len(triangles))
@@ -58,11 +66,12 @@ def urdf(model: RobotModel) -> str:
             ixx=_n(i[0, 0]), ixy=_n(i[0, 1]), ixz=_n(i[0, 2]),
             iyy=_n(i[1, 1]), iyz=_n(i[1, 2]), izz=_n(i[2, 2]),
         )  # fmt: skip
-        visual = ET.SubElement(el, "visual")
-        geometry = ET.SubElement(visual, "geometry")
-        ET.SubElement(geometry, "mesh", filename=f"meshes/{link.name}.stl")
-        material = ET.SubElement(visual, "material", name=f"{link.name}_colour")
-        ET.SubElement(material, "color", rgba=_v((*link.design.colour, 1.0)))
+        for name, colour, _ in meshes(link.design):
+            visual = ET.SubElement(el, "visual")
+            geometry = ET.SubElement(visual, "geometry")
+            ET.SubElement(geometry, "mesh", filename=f"meshes/{name}.stl")
+            material = ET.SubElement(visual, "material", name=f"{name}_colour")
+            ET.SubElement(material, "color", rgba=_v((*MATERIALS[colour], 1.0)))
         collision = ET.SubElement(el, "collision")
         ET.SubElement(collision, "origin", xyz=_v(link.box_centre), rpy="0 0 0")
         geometry = ET.SubElement(collision, "geometry")
@@ -96,7 +105,8 @@ def mjcf(model: RobotModel) -> str:
     ET.SubElement(root, "compiler", angle="radian", meshdir="meshes", autolimits="true")
     asset = ET.SubElement(root, "asset")
     for link in model.links:
-        ET.SubElement(asset, "mesh", name=link.name, file=f"{link.name}.stl")
+        for name, _, _ in meshes(link.design):
+            ET.SubElement(asset, "mesh", name=name, file=f"{name}.stl")
     world = ET.SubElement(root, "worldbody")
 
     def add_body(parent: ET.Element, link: Link, origin: Iterable[float]) -> ET.Element:
@@ -107,10 +117,11 @@ def mjcf(model: RobotModel) -> str:
             pos=_v(link.mass_props.com), mass=_n(link.mass_props.mass),
             fullinertia=_v((i[0, 0], i[1, 1], i[2, 2], i[0, 1], i[0, 2], i[1, 2])),
         )  # fmt: skip
-        ET.SubElement(
-            body, "geom", name=f"{link.name}_visual", type="mesh", mesh=link.name,
-            rgba=_v((*link.design.colour, 1.0)), contype="0", conaffinity="0", group="1",
-        )  # fmt: skip
+        for name, colour, _ in meshes(link.design):
+            ET.SubElement(
+                body, "geom", name=f"{name}_visual", type="mesh", mesh=name,
+                rgba=_v((*MATERIALS[colour], 1.0)), contype="0", conaffinity="0", group="1",
+            )  # fmt: skip
         ET.SubElement(
             body, "geom", name=f"{link.name}_collision", type="box", group="3",
             pos=_v(link.box_centre), size=_v(s / 2 for s in link.box_size),
@@ -130,7 +141,11 @@ def mjcf(model: RobotModel) -> str:
     ET.SubElement(bodies[model.tcp_parent], "site", name="tcp", pos=_v(model.tcp_origin))
 
     equality = ET.SubElement(root, "equality")
-    ET.SubElement(equality, "joint", joint1="finger_right_joint", joint2="finger_left_joint")
+    # The fingers are geared together, so the coupling is made stiff.
+    ET.SubElement(
+        equality, "joint", joint1="finger_right_joint", joint2="finger_left_joint",
+        solref="0.002 1", solimp="0.99 0.999 0.0001",
+    )  # fmt: skip
     return _xml(root)
 
 
@@ -144,8 +159,10 @@ def site_json(model: RobotModel) -> str:
         "links": [
             {
                 "name": link.name,
-                "mesh": f"{link.name}.stl",
-                "colour": list(link.design.colour),
+                "meshes": [
+                    {"file": f"{name}.stl", "material": colour}
+                    for name, colour, _ in meshes(link.design)
+                ],
                 "mass": rounded([link.mass_props.mass])[0],
                 "com": rounded(link.mass_props.com),
                 "inertia": [rounded(row) for row in link.mass_props.inertia],

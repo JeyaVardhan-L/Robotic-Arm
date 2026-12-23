@@ -1,9 +1,9 @@
 {
   "label": "simulated",
   "seed": 0,
-  "commit": "035ebd09ccb5f8e9476b40484ba4ac99cbd59610",
+  "commit": "2175b4aa5d58e30439be5f9576c17691c2576cfa",
   "uncommitted_changes": true,
-  "source_digest": "c31d539e3f13bf08",
+  "source_digest": "fd7473718c9d2c5f",
   "python": "3.12.16",
   "versions": {
     "mujoco": "4.2.0",
@@ -15,94 +15,94 @@
       "rows": [
         {
           "payload_kg": 0.0,
-          "max_joint_error_deg": 2.278423331655033,
+          "max_joint_error_deg": 2.078625456023964,
           "worst_joint": "shoulder",
-          "tool_sag_mm": 22.402642311399656,
-          "shoulder_torque_fraction": 0.3556849603506437
+          "tool_sag_mm": 19.926783708407513,
+          "shoulder_torque_fraction": 0.31572508857800136
         },
         {
           "payload_kg": 0.02,
-          "max_joint_error_deg": 2.672378695980003,
+          "max_joint_error_deg": 2.4725043393446673,
           "worst_joint": "shoulder",
-          "tool_sag_mm": 27.275934906950987,
-          "shoulder_torque_fraction": 0.4345123065167533
+          "tool_sag_mm": 24.798761086797587,
+          "shoulder_torque_fraction": 0.39449546163795873
         },
         {
           "payload_kg": 0.04,
-          "max_joint_error_deg": 3.0662670912349723,
+          "max_joint_error_deg": 2.866792425476596,
           "worst_joint": "shoulder",
-          "tool_sag_mm": 32.14382971927812,
-          "shoulder_torque_fraction": 0.5131158400492131
+          "tool_sag_mm": 29.67161863521438,
+          "shoulder_torque_fraction": 0.47319038885689524
         },
         {
           "payload_kg": 0.06,
-          "max_joint_error_deg": 3.461066523897564,
+          "max_joint_error_deg": 3.256047456351132,
           "worst_joint": "shoulder",
-          "tool_sag_mm": 37.01562555116439,
-          "shoulder_torque_fraction": 0.5928785752066101
+          "tool_sag_mm": 34.48269992215192,
+          "shoulder_torque_fraction": 0.5524371149074425
         },
         {
           "payload_kg": 0.08,
-          "max_joint_error_deg": 4.184502046452446,
+          "max_joint_error_deg": 4.024421398411326,
           "worst_joint": "wrist_pitch",
-          "tool_sag_mm": 42.68870843300695,
-          "shoulder_torque_fraction": 0.6668766869056437
+          "tool_sag_mm": 40.412427264131075,
+          "shoulder_torque_fraction": 0.6295181997193346
         },
         {
           "payload_kg": 0.1,
-          "max_joint_error_deg": 4.734095575636764,
+          "max_joint_error_deg": 4.561181229207934,
           "worst_joint": "wrist_pitch",
-          "tool_sag_mm": 47.65187073752815,
-          "shoulder_torque_fraction": 0.7575215314029072
+          "tool_sag_mm": 44.64997575671105,
+          "shoulder_torque_fraction": 0.7126450224313304
         },
         {
           "payload_kg": 0.12,
-          "max_joint_error_deg": 5.307851545872506,
+          "max_joint_error_deg": 5.114109670314267,
           "worst_joint": "wrist_pitch",
-          "tool_sag_mm": 51.17564248412756,
-          "shoulder_torque_fraction": 0.8187797053777716
+          "tool_sag_mm": 49.73313249895128,
+          "shoulder_torque_fraction": 0.7710516956965433
         },
         {
           "payload_kg": 0.14,
-          "max_joint_error_deg": 6.0552868937551745,
+          "max_joint_error_deg": 5.962950214888872,
           "worst_joint": "wrist_pitch",
-          "tool_sag_mm": 57.212076023366144,
-          "shoulder_torque_fraction": 0.8832524807868735
+          "tool_sag_mm": 56.01480256766743,
+          "shoulder_torque_fraction": 0.881294955079264
         },
         {
           "payload_kg": 0.16,
-          "max_joint_error_deg": 27.468534753127745,
+          "max_joint_error_deg": 19.430990193128,
           "worst_joint": "wrist_pitch",
-          "tool_sag_mm": 97.5992744525575,
-          "shoulder_torque_fraction": 0.9062388900098676
+          "tool_sag_mm": 82.47453354594018,
+          "shoulder_torque_fraction": 0.9037409731767292
         },
         {
           "payload_kg": 0.18,
-          "max_joint_error_deg": 34.80554437336962,
+          "max_joint_error_deg": 33.569827722239445,
           "worst_joint": "wrist_pitch",
-          "tool_sag_mm": 110.56408479105569,
-          "shoulder_torque_fraction": 0.9075849380135855
+          "tool_sag_mm": 107.98042281943583,
+          "shoulder_torque_fraction": 0.9067324542173839
         },
         {
           "payload_kg": 0.2,
-          "max_joint_error_deg": 37.14191808185865,
+          "max_joint_error_deg": 37.09465850096151,
           "worst_joint": "wrist_pitch",
-          "tool_sag_mm": 114.9338472609943,
-          "shoulder_torque_fraction": 0.90858361077147
+          "tool_sag_mm": 114.34517838175175,
+          "shoulder_torque_fraction": 0.9077514803036099
         },
         {
           "payload_kg": 0.22,
-          "max_joint_error_deg": 37.841833827470694,
+          "max_joint_error_deg": 37.55624848930124,
           "worst_joint": "wrist_pitch",
-          "tool_sag_mm": 116.72802920550171,
-          "shoulder_torque_fraction": 0.9096323110766527
+          "tool_sag_mm": 115.605583985529,
+          "shoulder_torque_fraction": 0.9086402149198202
         },
         {
           "payload_kg": 0.24,
-          "max_joint_error_deg": 39.332052249523805,
+          "max_joint_error_deg": 38.90974042547514,
           "worst_joint": "wrist_pitch",
-          "tool_sag_mm": 121.93287223626197,
-          "shoulder_torque_fraction": 0.9112017839214401
+          "tool_sag_mm": 118.55682868906287,
+          "shoulder_torque_fraction": 0.9098498695237744
         }
       ],
       "largest_payload_held_kg": 0.1,
@@ -112,191 +112,191 @@
       "rows": [
         {
           "payload_kg": 0.0,
-          "max_joint_error_deg": 2.05364604660542,
+          "max_joint_error_deg": 1.902428250252767,
           "worst_joint": "shoulder",
-          "tool_sag_mm": 12.689725702724978,
-          "shoulder_torque_fraction": 0.3107292095040382
+          "tool_sag_mm": 11.584166907860524,
+          "shoulder_torque_fraction": 0.28048563907796353
         },
         {
           "payload_kg": 0.02,
-          "max_joint_error_deg": 2.3295282868078755,
+          "max_joint_error_deg": 2.178199910986181,
           "worst_joint": "shoulder",
-          "tool_sag_mm": 14.580746576053867,
-          "shoulder_torque_fraction": 0.36590573044723207
+          "tool_sag_mm": 13.472807100257452,
+          "shoulder_torque_fraction": 0.33563996506388305
         },
         {
           "payload_kg": 0.04,
-          "max_joint_error_deg": 2.6059475174335964,
+          "max_joint_error_deg": 2.454508042993553,
           "worst_joint": "shoulder",
-          "tool_sag_mm": 16.480320078051022,
-          "shoulder_torque_fraction": 0.4211884580860736
+          "tool_sag_mm": 15.37077022800069,
+          "shoulder_torque_fraction": 0.3909019405705234
         },
         {
           "payload_kg": 0.06,
-          "max_joint_error_deg": 2.882899783158404,
+          "max_joint_error_deg": 2.7313740340491157,
           "worst_joint": "shoulder",
-          "tool_sag_mm": 18.38763715705559,
-          "shoulder_torque_fraction": 0.4765826008222272
+          "tool_sag_mm": 17.277073041414525,
+          "shoulder_torque_fraction": 0.44627159224294255
         },
         {
           "payload_kg": 0.08,
-          "max_joint_error_deg": 3.1603603767529793,
+          "max_joint_error_deg": 3.0087236577281984,
           "worst_joint": "shoulder",
-          "tool_sag_mm": 20.30218301739983,
-          "shoulder_torque_fraction": 0.5320967649666766
+          "tool_sag_mm": 19.190647583619523,
+          "shoulder_torque_fraction": 0.5017625439353445
         },
         {
           "payload_kg": 0.1,
-          "max_joint_error_deg": 3.438885015407213,
+          "max_joint_error_deg": 3.2868381918869534,
           "worst_joint": "shoulder",
-          "tool_sag_mm": 22.22720610062811,
-          "shoulder_torque_fraction": 0.5876508610056963
+          "tool_sag_mm": 21.113013641168205,
+          "shoulder_torque_fraction": 0.5573481243810348
         },
         {
           "payload_kg": 0.12,
-          "max_joint_error_deg": 3.7170464560363077,
+          "max_joint_error_deg": 3.5657517143005473,
           "worst_joint": "shoulder",
-          "tool_sag_mm": 24.13849709252672,
-          "shoulder_torque_fraction": 0.6433237576934746
+          "tool_sag_mm": 23.03869029252165,
+          "shoulder_torque_fraction": 0.6129678144175362
         },
         {
           "payload_kg": 0.14,
-          "max_joint_error_deg": 4.484950889822708,
+          "max_joint_error_deg": 4.033122561264079,
           "worst_joint": "shoulder",
-          "tool_sag_mm": 28.278628805396302,
-          "shoulder_torque_fraction": 0.7008437811307097
+          "tool_sag_mm": 25.800732920274655,
+          "shoulder_torque_fraction": 0.6693943587148676
         },
         {
           "payload_kg": 0.16,
-          "max_joint_error_deg": 4.758903555884555,
+          "max_joint_error_deg": 4.623991395079435,
           "worst_joint": "shoulder",
-          "tool_sag_mm": 30.183882624202962,
-          "shoulder_torque_fraction": 0.7563647978026916
+          "tool_sag_mm": 29.141270590825105,
+          "shoulder_torque_fraction": 0.7267619175825172
         },
         {
           "payload_kg": 0.18,
-          "max_joint_error_deg": 5.0046831867908725,
+          "max_joint_error_deg": 4.895849830389056,
           "worst_joint": "shoulder",
-          "tool_sag_mm": 31.893206024872466,
-          "shoulder_torque_fraction": 0.8141028230562434
+          "tool_sag_mm": 31.03128706471372,
+          "shoulder_torque_fraction": 0.7806180949165228
         },
         {
           "payload_kg": 0.2,
-          "max_joint_error_deg": 5.257468170807282,
+          "max_joint_error_deg": 5.212949000038543,
           "worst_joint": "shoulder",
-          "tool_sag_mm": 33.63004902623047,
-          "shoulder_torque_fraction": 0.8806375323481007
+          "tool_sag_mm": 33.18089336779536,
+          "shoulder_torque_fraction": 0.8399900358147961
         },
         {
           "payload_kg": 0.22,
-          "max_joint_error_deg": 12.926584290029767,
+          "max_joint_error_deg": 5.354969672596351,
           "worst_joint": "shoulder",
-          "tool_sag_mm": 69.65541327763536,
-          "shoulder_torque_fraction": 0.9383690345827538
+          "tool_sag_mm": 34.27271685821613,
+          "shoulder_torque_fraction": 0.9393400646188301
         },
         {
           "payload_kg": 0.24,
-          "max_joint_error_deg": 22.382401406928217,
+          "max_joint_error_deg": 16.286529724055487,
           "worst_joint": "shoulder",
-          "tool_sag_mm": 113.87994752064255,
-          "shoulder_torque_fraction": 0.9889485351832896
+          "tool_sag_mm": 85.71363754808212,
+          "shoulder_torque_fraction": 0.967369967490242
         }
       ],
-      "largest_payload_held_kg": 0.16,
+      "largest_payload_held_kg": 0.18,
       "first_joint_to_give": "shoulder"
     },
     "raised and reaching": {
       "rows": [
         {
           "payload_kg": 0.0,
-          "max_joint_error_deg": 1.9162974365848908,
+          "max_joint_error_deg": 1.747785662729266,
           "worst_joint": "shoulder",
-          "tool_sag_mm": 19.231790362228413,
-          "shoulder_torque_fraction": 0.28325966435391076
+          "tool_sag_mm": 17.246024302887893,
+          "shoulder_torque_fraction": 0.24955712945054082
         },
         {
           "payload_kg": 0.02,
-          "max_joint_error_deg": 2.2463687273254878,
+          "max_joint_error_deg": 2.075550909438821,
           "worst_joint": "shoulder",
-          "tool_sag_mm": 23.23805838665432,
-          "shoulder_torque_fraction": 0.34929770824943623
+          "tool_sag_mm": 21.215767166000838,
+          "shoulder_torque_fraction": 0.31510711398676056
         },
         {
           "payload_kg": 0.04,
-          "max_joint_error_deg": 2.5810819127754527,
+          "max_joint_error_deg": 2.4085332795132746,
           "worst_joint": "shoulder",
-          "tool_sag_mm": 27.316876049897356,
-          "shoulder_torque_fraction": 0.4162115474129701
+          "tool_sag_mm": 25.264941572073795,
+          "shoulder_torque_fraction": 0.381577720404269
         },
         {
           "payload_kg": 0.06,
-          "max_joint_error_deg": 2.9244847426670857,
+          "max_joint_error_deg": 2.743789041428572,
           "worst_joint": "shoulder",
-          "tool_sag_mm": 31.513098283072445,
-          "shoulder_torque_fraction": 0.48471177749417005
+          "tool_sag_mm": 29.360543546409545,
+          "shoulder_torque_fraction": 0.4495580535529144
         },
         {
           "payload_kg": 0.08,
-          "max_joint_error_deg": 3.2645519537689176,
+          "max_joint_error_deg": 3.0966828217062585,
           "worst_joint": "shoulder",
-          "tool_sag_mm": 35.690547831240075,
-          "shoulder_torque_fraction": 0.5503578076887159
+          "tool_sag_mm": 33.6747419458875,
+          "shoulder_torque_fraction": 0.5161432727720033
         },
         {
           "payload_kg": 0.1,
-          "max_joint_error_deg": 4.126978094807985,
+          "max_joint_error_deg": 4.007806960073731,
           "worst_joint": "wrist_pitch",
-          "tool_sag_mm": 40.62853262358536,
-          "shoulder_torque_fraction": 0.6290569624441675
+          "tool_sag_mm": 38.5092699786911,
+          "shoulder_torque_fraction": 0.5869972906076033
         },
         {
           "payload_kg": 0.12,
-          "max_joint_error_deg": 4.575995274188121,
+          "max_joint_error_deg": 4.56130086846758,
           "worst_joint": "wrist_pitch",
-          "tool_sag_mm": 44.73037410040746,
-          "shoulder_torque_fraction": 0.6953092356021233
+          "tool_sag_mm": 43.636425422895215,
+          "shoulder_torque_fraction": 0.6510836327718854
         },
         {
           "payload_kg": 0.14,
-          "max_joint_error_deg": 34.21563249323974,
+          "max_joint_error_deg": 11.364118369760376,
           "worst_joint": "wrist_pitch",
-          "tool_sag_mm": 107.55172586474029,
-          "shoulder_torque_fraction": 0.7981322540642158
+          "tool_sag_mm": 61.16824400655228,
+          "shoulder_torque_fraction": 0.7631709378726238
         },
         {
           "payload_kg": 0.16,
-          "max_joint_error_deg": 65.45742394746667,
+          "max_joint_error_deg": 54.69365366162261,
           "worst_joint": "wrist_pitch",
-          "tool_sag_mm": 162.1217480360885,
-          "shoulder_torque_fraction": 0.8629944748463146
+          "tool_sag_mm": 141.8893601236606,
+          "shoulder_torque_fraction": 0.8209368421400999
         },
         {
           "payload_kg": 0.18,
-          "max_joint_error_deg": 52.09453824962447,
+          "max_joint_error_deg": 81.930387415779,
           "worst_joint": "wrist_pitch",
-          "tool_sag_mm": 265.48797341962944,
-          "shoulder_torque_fraction": 0.9996318665799634
+          "tool_sag_mm": 185.47348309225805,
+          "shoulder_torque_fraction": 0.9089542367660143
         },
         {
           "payload_kg": 0.2,
-          "max_joint_error_deg": 45.03081000186984,
+          "max_joint_error_deg": 45.00632355169693,
           "worst_joint": "shoulder",
-          "tool_sag_mm": 361.80402914504873,
-          "shoulder_torque_fraction": 0.999991969261708
+          "tool_sag_mm": 348.68736867021113,
+          "shoulder_torque_fraction": 0.9998370014730147
         },
         {
           "payload_kg": 0.22,
-          "max_joint_error_deg": 57.31507636965182,
+          "max_joint_error_deg": 53.29534915756835,
           "worst_joint": "wrist_pitch",
-          "tool_sag_mm": 375.881835531603,
-          "shoulder_torque_fraction": 0.9993459922428742
+          "tool_sag_mm": 371.9509250554402,
+          "shoulder_torque_fraction": 0.9971169209846849
         },
         {
           "payload_kg": 0.24,
-          "max_joint_error_deg": 65.00185215013563,
+          "max_joint_error_deg": 60.31091726398345,
           "worst_joint": "wrist_pitch",
-          "tool_sag_mm": 382.6356685117516,
-          "shoulder_torque_fraction": 0.9993771345240463
+          "tool_sag_mm": 378.43408803052506,
+          "shoulder_torque_fraction": 0.9996366964262586
         }
       ],
       "largest_payload_held_kg": 0.12,
@@ -310,54 +310,54 @@
     "attach_m": 0.06,
     "max_tension_n": 6.388331317374324,
     "worst_static_fraction_without": {
-      "0 g": 0.35462435338812587,
-      "50 g": 0.55074553670073
+      "0 g": 0.31501324678918563,
+      "50 g": 0.5111398165508253
     },
     "worst_static_fraction_with": {
-      "0 g": 0.200446258475334,
-      "50 g": 0.3487561594173729
+      "0 g": 0.16581518793686714,
+      "50 g": 0.3134755668039798
     },
     "simulated_hold_stretched": {
       "0 g": {
         "without": {
-          "max_joint_error_deg": 2.278423331655033,
+          "max_joint_error_deg": 2.078625456023964,
           "worst_joint": "shoulder",
-          "tool_sag_mm": 22.402642311399656,
-          "shoulder_torque_fraction": 0.3556849603506437
+          "tool_sag_mm": 19.926783708407513,
+          "shoulder_torque_fraction": 0.31572508857800136
         },
         "with": {
-          "max_joint_error_deg": 1.3164074390228369,
+          "max_joint_error_deg": 1.108490676631356,
           "worst_joint": "wrist_pitch",
-          "tool_sag_mm": 13.920287933828009,
-          "shoulder_torque_fraction": 0.09296447632638768
+          "tool_sag_mm": 11.456273796372008,
+          "shoulder_torque_fraction": 0.05330870975802723
         }
       },
       "50 g": {
         "without": {
-          "max_joint_error_deg": 3.2594693524160943,
+          "max_joint_error_deg": 3.06241059261169,
           "worst_joint": "shoulder",
-          "tool_sag_mm": 34.53406229457382,
-          "shoulder_torque_fraction": 0.5529934081561896
+          "tool_sag_mm": 32.089234245143324,
+          "shoulder_torque_fraction": 0.5124823105429458
         },
         "with": {
-          "max_joint_error_deg": 2.8412808513494783,
+          "max_joint_error_deg": 2.633718054153859,
           "worst_joint": "wrist_pitch",
-          "tool_sag_mm": 26.0451968012431,
-          "shoulder_torque_fraction": 0.2892213420354929
+          "tool_sag_mm": 23.597031336120054,
+          "shoulder_torque_fraction": 0.24906831123275902
         }
       },
       "100 g": {
         "without": {
-          "max_joint_error_deg": 4.734095575636764,
+          "max_joint_error_deg": 4.561181229207934,
           "worst_joint": "wrist_pitch",
-          "tool_sag_mm": 47.65187073752815,
-          "shoulder_torque_fraction": 0.7575215314029072
+          "tool_sag_mm": 44.64997575671105,
+          "shoulder_torque_fraction": 0.7126450224313304
         },
         "with": {
-          "max_joint_error_deg": 4.7198135379528114,
+          "max_joint_error_deg": 4.572908482860684,
           "worst_joint": "wrist_pitch",
-          "tool_sag_mm": 38.720821149380576,
-          "shoulder_torque_fraction": 0.4914822809914093
+          "tool_sag_mm": 36.22043434482982,
+          "shoulder_torque_fraction": 0.4437480000274708
         }
       }
     }

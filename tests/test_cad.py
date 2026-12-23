@@ -16,8 +16,9 @@ def test_each_link_is_one_valid_solid(link: LinkDesign) -> None:
 def test_upper_arm_follows_the_specified_length() -> None:
     spec = load_spec()
     box = upper_arm(spec).solid.bounding_box()
-    height = box.max.Z - box.min.Z
-    assert pytest.approx(spec["geometry.upper_arm"] * 1000 + height) == box.max.X - box.min.X
+    end_radius = -box.min.X  # the boss around the near joint
+    assert end_radius > 0
+    assert pytest.approx(spec["geometry.upper_arm"] * 1000 + end_radius) == box.max.X
 
 
 def test_fingers_reach_past_the_grasp_point() -> None:

@@ -20,6 +20,7 @@ from armkit.model import Arm, Array
 from labs.common import provenance, write_result
 from labs.paths import reference_path
 from labs.plots import RAMP, figure, save
+from labs.replay import Recorder
 from robot.spec import load_spec
 from sim.base import Scene
 from sim.mujoco import MujocoSimulator
@@ -97,7 +98,17 @@ def trial(arm: Arm, params: ServoParams, name: str, payload: float) -> tuple[Log
     sim = MujocoSimulator(Scene(payload=payload, armature=tuple(params.armature), floor=False))
     sim.reset(path.sample(0.0)[0])
     controller, reference = make_controller(name, arm, params, sim.scene.timestep)
-    log = run(sim, controller, path.duration, every=5, command=lambda: reference[0])
+    recorder = Recorder(sim, command=lambda: reference[0]) if payload == 0 else None
+    log = run(
+        sim,
+        controller,
+        path.duration,
+        every=5,
+        command=lambda: reference[0],
+        observer=recorder,
+    )
+    if recorder is not None:
+        recorder.save(f"lab03_{list(CONTROLLERS).index(name)}", controller=name)
     error = log.q - log.command
     tool = np.array(
         [

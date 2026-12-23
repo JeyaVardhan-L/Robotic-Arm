@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-from robot.export import mjcf, site_json, stl_bytes, urdf
+from robot.export import meshes, mjcf, site_json, stl_bytes, urdf
 from robot.model import build_model
 from robot.spec import load_spec
 
@@ -27,7 +27,8 @@ def render_all() -> dict[str, bytes]:
         "model.json": site_json(model).encode(),
     }
     for link in model.links:
-        files[f"meshes/{link.name}.stl"] = stl_bytes(link.design)
+        for name, _, shape in meshes(link.design):
+            files[f"meshes/{name}.stl"] = stl_bytes(shape)
     return files
 
 
@@ -71,7 +72,11 @@ def main() -> int:
             return 1
         print("generated files are up to date")
         return 0
-    for name, data in render_all().items():
+    files = render_all()
+    for old in OUT.glob("meshes/*.stl"):
+        if f"meshes/{old.name}" not in files:
+            old.unlink()
+    for name, data in files.items():
         path = OUT / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)

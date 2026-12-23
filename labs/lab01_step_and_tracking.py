@@ -16,7 +16,7 @@ from armkit.model import Arm, Array
 from labs.common import provenance, write_result
 from labs.paths import BASE_DEG, reference_path
 from labs.plots import RAMP, figure, save
-from labs.video import Recorder
+from labs.replay import Recorder
 from robot.spec import load_spec
 from sim.base import Scene
 from sim.mujoco import MujocoSimulator
@@ -53,7 +53,9 @@ def step_response(arm: Arm, params: ServoParams, joint: int) -> tuple[Log, float
     return log, float(log.q[0, joint]), float(goal[joint])
 
 
-def tracking(arm: Arm, params: ServoParams, clip: str | None = None) -> tuple[Log, dict[str, Any]]:
+def tracking(
+    arm: Arm, params: ServoParams, replay: str | None = None
+) -> tuple[Log, dict[str, Any]]:
     path = reference_path(arm)
     duration = path.duration
 
@@ -64,8 +66,8 @@ def tracking(arm: Arm, params: ServoParams, clip: str | None = None) -> tuple[Lo
     sim.reset(target(0.0))
     bank = ServoBank(params, target(0.0))
     run(sim, servo_controller(bank, lambda t: target(0.0), sim.scene.timestep), 0.5)
-    recorder = Recorder(sim) if clip else None
     wanted = [target(0.0)]
+    recorder = Recorder(sim, command=lambda: wanted[0]) if replay else None
 
     def follow(t: float) -> Array:
         wanted[0] = target(t)
@@ -77,10 +79,10 @@ def tracking(arm: Arm, params: ServoParams, clip: str | None = None) -> tuple[Lo
         duration,
         every=5,
         command=lambda: wanted[0],
-        observer=recorder,  # type: ignore[arg-type]
+        observer=recorder,
     )
-    if recorder is not None and clip is not None:
-        recorder.save(clip)
+    if recorder is not None and replay is not None:
+        recorder.save(replay)
 
     error = log.q - log.command
     tool = np.array(
@@ -124,8 +126,8 @@ def main() -> None:
     paths = {}
     fig, axes = figure(rows=2, cols=1, width=7.5, height=5.0)
     for (label, variant), shade in zip(variants.items(), (RAMP[0], RAMP[2]), strict=True):
-        clip = "lab01_tracking" if label == "with deadband and backlash" else None
-        log, paths[label] = tracking(arm, variant, clip)
+        replay = "lab01_tracking" if label == "with deadband and backlash" else None
+        log, paths[label] = tracking(arm, variant, replay)
         error = np.degrees(log.q - log.command)
         axes[0].plot(log.time, error[:, 1], color=shade, label=label)
         axes[1].plot(log.time, error[:, 4], color=shade)

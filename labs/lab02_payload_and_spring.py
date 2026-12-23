@@ -17,7 +17,7 @@ from armkit.kinematics import position_and_approach
 from armkit.model import Arm, Array
 from labs.common import provenance, write_result
 from labs.plots import RAMP, figure, save
-from labs.video import Recorder
+from labs.replay import Recorder
 from robot.spec import load_spec
 from sim.base import Scene
 from sim.mujoco import MujocoSimulator
@@ -65,10 +65,10 @@ def hold(
             torque[SHOULDER] += band.torque(float(q[SHOULDER]))
         return torque
 
-    recorder = Recorder(sim, lookat=(0.15, 0.0, 0.10)) if record else None
-    log = run(sim, controller, HOLD_SECONDS, observer=recorder)  # type: ignore[arg-type]
+    recorder = Recorder(sim, command=lambda: pose) if record else None
+    log = run(sim, controller, HOLD_SECONDS, observer=recorder)
     if recorder is not None and record is not None:
-        recorder.save(record)
+        recorder.save(record, payload_kg=payload, band=band is not None)
     error = np.degrees(np.abs(log.q[-1] - pose))
     wanted = position_and_approach(arm, pose)[0]
     reached = position_and_approach(arm, log.q[-1])[0]
@@ -155,6 +155,7 @@ def main() -> None:
         }
         for m in (0.0, 0.05, 0.1)
     }
+    hold(arm, params, pose, 0.0, record="lab02_hold")
     hold(arm, params, pose, 0.2, record="lab02_overload")
 
     fig, (ax,) = figure(width=7.5, height=4.0)

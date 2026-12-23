@@ -55,7 +55,7 @@ Needs [uv](https://docs.astral.sh/uv/), Node 22 and `make`.
 make setup
 make test
 make site       # build the website
-make labs       # rerun every experiment (needs EGL and ffmpeg)
+make labs       # rerun every experiment
 make generate   # rebuild URDF, MJCF, meshes and website model from robot/arm.yaml
 ```
 

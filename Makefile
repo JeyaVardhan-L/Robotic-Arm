@@ -24,7 +24,7 @@ generate:
 check-generated:
 	$(UV) python -m robot.generate --check
 
-# Every experiment, with fixed seeds. Rendering clips needs EGL and ffmpeg.
+# Every experiment, with fixed seeds.
 labs: export OPENBLAS_NUM_THREADS = 1
 labs: export OMP_NUM_THREADS = 1
 labs:

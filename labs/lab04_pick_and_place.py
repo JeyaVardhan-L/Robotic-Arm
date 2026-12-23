@@ -18,7 +18,7 @@ from armkit import load_arm
 from labs.common import RESULTS, provenance, write_result
 from labs.pick_place import OUTCOMES, Outcome, Trial, execute, make_scene, sample_trial, vary
 from labs.plots import RAMP, figure, save
-from labs.video import Recorder
+from labs.replay import Recorder
 from robot.spec import load_spec
 from sim.mujoco import MujocoSimulator
 from sim.servo import servo_params
@@ -68,9 +68,9 @@ def summarise(outcomes: list[Outcome]) -> dict[str, Any]:
 def record(trial: Trial, compensate: bool, name: str) -> None:
     arm, params = load_arm(), servo_params(load_spec("current"))
     sim = MujocoSimulator(make_scene(trial, vary(params, trial)))
-    recorder = Recorder(sim, lookat=(0.10, 0.0, 0.07), distance=0.6, elevation=-28.0)
-    execute(arm, params, trial, compensate, sim=sim, observer=recorder)  # type: ignore[arg-type]
-    recorder.save(name)
+    recorder = Recorder(sim)
+    outcome = execute(arm, params, trial, compensate, sim=sim, observer=recorder)
+    recorder.save(name, outcome=outcome.outcome, place=trial.place, mass_kg=trial.mass)
 
 
 def main() -> None:
@@ -100,9 +100,11 @@ def main() -> None:
     for label, outcomes in results.items():
         summary[label] = summarise(outcomes)
     main_outcomes = results["with gravity offset"]
-    record(batch[[o.outcome for o in main_outcomes].index("success")], True, "lab04_success")
-    failed = next(i for i, o in enumerate(main_outcomes) if o.outcome != "success")
-    record(batch[failed], True, "lab04_failure")
+    # The first trial of each kind of ending, so every failure can be watched.
+    seen = [o.outcome for o in main_outcomes]
+    for index, name in enumerate(OUTCOMES):
+        if name in seen:
+            record(batch[seen.index(name)], True, f"lab04_{index}")
 
     fig, (ax,) = figure(width=8.0, height=3.8)
     failures = OUTCOMES[1:]
@@ -122,7 +124,6 @@ def main() -> None:
         "lab04_pick_and_place",
         {
             **provenance("simulated", SEED, ("mujoco", "numpy")),
-            "recorded_failure": main_outcomes[failed].outcome,
             "conditions": summary,
         },
     )

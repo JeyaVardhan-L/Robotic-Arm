@@ -1,9 +1,9 @@
 {
   "label": "calculated",
   "seed": 0,
-  "commit": "155e67eb0bd1492e2135ff2149a381262470d3a6",
+  "commit": "2175b4aa5d58e30439be5f9576c17691c2576cfa",
   "uncommitted_changes": true,
-  "source_digest": "790420d88d713df1",
+  "source_digest": "fd7473718c9d2c5f",
   "python": "3.12.16",
   "versions": {
     "numpy": "2.5.5"
@@ -16,121 +16,121 @@
       "payload_kg": 0.0,
       "joint": "waist",
       "stall_torque_nm": 0.9218251,
-      "worst_static_torque_nm": 3.0945398867591796e-17,
-      "worst_dynamic_torque_nm": 0.28275000085131347,
-      "static_fraction_of_stall": 3.356970738548104e-17
+      "worst_static_torque_nm": 1.7977168480109973e-17,
+      "worst_dynamic_torque_nm": 0.22014071056926554,
+      "static_fraction_of_stall": 1.950171293894034e-17
     },
     {
       "payload_kg": 0.0,
       "joint": "shoulder",
       "stall_torque_nm": 0.9218251,
-      "worst_static_torque_nm": 0.32814535681298895,
-      "worst_dynamic_torque_nm": 0.5099047524827384,
-      "static_fraction_of_stall": 0.3559735537825874
+      "worst_static_torque_nm": 0.2912668763360031,
+      "worst_dynamic_torque_nm": 0.41279244481785615,
+      "static_fraction_of_stall": 0.31596761287580816
     },
     {
       "payload_kg": 0.0,
       "joint": "elbow",
       "stall_torque_nm": 0.9218251,
-      "worst_static_torque_nm": 0.12616100326771204,
-      "worst_dynamic_torque_nm": 0.2413000619245706,
-      "static_fraction_of_stall": 0.13686002178473122
+      "worst_static_torque_nm": 0.0929951684389659,
+      "worst_dynamic_torque_nm": 0.16608977885608464,
+      "static_fraction_of_stall": 0.10088157551683709
     },
     {
       "payload_kg": 0.0,
       "joint": "wrist_roll",
       "stall_torque_nm": 0.1765197,
-      "worst_static_torque_nm": 0.019690984496853477,
-      "worst_dynamic_torque_nm": 0.05395604127173327,
-      "static_fraction_of_stall": 0.1115512007829918
+      "worst_static_torque_nm": 0.012483725632125867,
+      "worst_dynamic_torque_nm": 0.03596973485857043,
+      "static_fraction_of_stall": 0.07072143014137157
     },
     {
       "payload_kg": 0.0,
       "joint": "wrist_pitch",
       "stall_torque_nm": 0.1765197,
-      "worst_static_torque_nm": 0.02000360224575173,
-      "worst_dynamic_torque_nm": 0.05777667729475182,
-      "static_fraction_of_stall": 0.11332220848863742
+      "worst_static_torque_nm": 0.01269872675158449,
+      "worst_dynamic_torque_nm": 0.038550711740144426,
+      "static_fraction_of_stall": 0.07193943084870691
     },
     {
       "payload_kg": 0.05,
       "joint": "waist",
       "stall_torque_nm": 0.9218251,
-      "worst_static_torque_nm": 6.715242337288268e-17,
-      "worst_dynamic_torque_nm": 0.5957778409271031,
-      "static_fraction_of_stall": 7.284724984477281e-17
+      "worst_static_torque_nm": 7.550193899375652e-17,
+      "worst_dynamic_torque_nm": 0.5331685506450553,
+      "static_fraction_of_stall": 8.190484181191912e-17
     },
     {
       "payload_kg": 0.05,
       "joint": "shoulder",
       "stall_torque_nm": 0.9218251,
-      "worst_static_torque_nm": 0.509630356812989,
-      "worst_dynamic_torque_nm": 1.1605248069952563,
-      "static_fraction_of_stall": 0.5528492951786504
+      "worst_static_torque_nm": 0.47275187633600313,
+      "worst_dynamic_torque_nm": 1.0634124993303742,
+      "static_fraction_of_stall": 0.5128433542718712
     },
     {
       "payload_kg": 0.05,
       "joint": "elbow",
       "stall_torque_nm": 0.9218251,
-      "worst_static_torque_nm": 0.24878600326771205,
-      "worst_dynamic_torque_nm": 0.6849192190928469,
-      "static_fraction_of_stall": 0.26988417137666576
+      "worst_static_torque_nm": 0.21556262941696713,
+      "worst_dynamic_torque_nm": 0.609708936024361,
+      "static_fraction_of_stall": 0.2338433065198237
     },
     {
       "payload_kg": 0.05,
       "joint": "wrist_roll",
       "stall_torque_nm": 0.1765197,
-      "worst_static_torque_nm": 0.07280277183772417,
-      "worst_dynamic_torque_nm": 0.23670889050774654,
-      "static_fraction_of_stall": 0.4124342599592236
+      "worst_static_torque_nm": 0.06552435156704603,
+      "worst_dynamic_torque_nm": 0.21872258409458373,
+      "static_fraction_of_stall": 0.3712013535432364
     },
     {
       "payload_kg": 0.05,
       "joint": "wrist_pitch",
       "stall_torque_nm": 0.1765197,
-      "worst_static_torque_nm": 0.07395860224575174,
-      "worst_dynamic_torque_nm": 0.25860708466065524,
-      "static_fraction_of_stall": 0.41898214332877143
+      "worst_static_torque_nm": 0.06656540433328109,
+      "worst_dynamic_torque_nm": 0.23938111910604784,
+      "static_fraction_of_stall": 0.3770990112337665
     },
     {
       "payload_kg": 0.1,
       "joint": "waist",
       "stall_torque_nm": 0.9218251,
-      "worst_static_torque_nm": 8.988555472190718e-17,
-      "worst_dynamic_torque_nm": 0.9142123168028342,
-      "static_fraction_of_stall": 9.750825261962078e-17
+      "worst_static_torque_nm": 6.978028952932059e-17,
+      "worst_dynamic_torque_nm": 0.8657879574268396,
+      "static_fraction_of_stall": 7.569797082908742e-17
     },
     {
       "payload_kg": 0.1,
       "joint": "shoulder",
       "stall_torque_nm": 0.9218251,
-      "worst_static_torque_nm": 0.6911153568129891,
-      "worst_dynamic_torque_nm": 1.8117449314457563,
-      "static_fraction_of_stall": 0.7497250365747137
+      "worst_static_torque_nm": 0.6542368763360032,
+      "worst_dynamic_torque_nm": 1.7140325538428922,
+      "static_fraction_of_stall": 0.7097190956679345
     },
     {
       "payload_kg": 0.1,
       "joint": "elbow",
       "stall_torque_nm": 0.9218251,
-      "worst_static_torque_nm": 0.37141100326771215,
-      "worst_dynamic_torque_nm": 1.1285383762611234,
-      "static_fraction_of_stall": 0.4029083209686004
+      "worst_static_torque_nm": 0.3381876294169672,
+      "worst_dynamic_torque_nm": 1.0533280931926372,
+      "static_fraction_of_stall": 0.3668674561117583
     },
     {
       "payload_kg": 0.1,
       "joint": "wrist_roll",
       "stall_torque_nm": 0.1765197,
-      "worst_static_torque_nm": 0.12591455917859487,
-      "worst_dynamic_torque_nm": 0.41946173974375983,
-      "static_fraction_of_stall": 0.7133173191354555
+      "worst_static_torque_nm": 0.11863613890791673,
+      "worst_dynamic_torque_nm": 0.40147543333059693,
+      "static_fraction_of_stall": 0.6720844127194683
     },
     {
       "payload_kg": 0.1,
       "joint": "wrist_pitch",
       "stall_torque_nm": 0.1765197,
-      "worst_static_torque_nm": 0.12791360224575177,
-      "worst_dynamic_torque_nm": 0.45943749202655865,
-      "static_fraction_of_stall": 0.7246420781689056
+      "worst_static_torque_nm": 0.12052040433328111,
+      "worst_dynamic_torque_nm": 0.4402115264719513,
+      "static_fraction_of_stall": 0.6827589460739005
     }
   ]
 }
