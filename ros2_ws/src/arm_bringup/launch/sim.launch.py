@@ -3,14 +3,15 @@
 from launch import LaunchDescription
 from launch.actions import (
     DeclareLaunchArgument,
-    IncludeLaunchDescription,
+    ExecuteProcess,
     RegisterEventHandler,
-    SetEnvironmentVariable,
+    Shutdown,
 )
 from launch.event_handlers import OnProcessExit
-from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import (
     Command,
+    EnvironmentVariable,
+    FindExecutable,
     LaunchConfiguration,
     PathJoinSubstitution,
     PythonExpression,
@@ -32,14 +33,21 @@ def generate_launch_description() -> LaunchDescription:
             PathJoinSubstitution([bringup, "config", "controllers.yaml"]),
         ]
     )
-    world = PathJoinSubstitution([bringup, "worlds", "table.sdf"])
-    gz_args = PythonExpression(["'-r ' + ('' if '", gui, "' == 'true' else '-s ') + '", world, "'"])
-
-    gazebo = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(
-            PathJoinSubstitution([FindPackageShare("ros_gz_sim"), "launch", "gz_sim.launch.py"])
-        ),
-        launch_arguments={"gz_args": gz_args, "on_exit_shutdown": "true"}.items(),
+    world = LaunchConfiguration("world")
+    # Started directly rather than through ros_gz_sim's launch file, which runs
+    # Gazebo under a shell that swallows the shutdown signal and leaves it running.
+    server_only = PythonExpression(["'' if '", gui, "' == 'true' else '-s'"])
+    gazebo = ExecuteProcess(
+        cmd=["ruby", FindExecutable(name="gz"), "sim", "-r", server_only, world],
+        output="screen",
+        additional_env={
+            # Where Gazebo looks for the ros2_control plugin and the meshes.
+            "GZ_SIM_SYSTEM_PLUGIN_PATH": EnvironmentVariable("LD_LIBRARY_PATH"),
+            "GZ_SIM_RESOURCE_PATH": PathJoinSubstitution(
+                [FindPackagePrefix("arm_description"), "share"]
+            ),
+        },
+        on_exit=Shutdown(),
     )
     spawn = Node(
         package="ros_gz_sim",
@@ -58,10 +66,9 @@ def generate_launch_description() -> LaunchDescription:
     return LaunchDescription(
         [
             DeclareLaunchArgument("gui", default_value="true"),
-            # So Gazebo can resolve package://arm_description/meshes/...
-            SetEnvironmentVariable(
-                "GZ_SIM_RESOURCE_PATH",
-                PathJoinSubstitution([FindPackagePrefix("arm_description"), "share"]),
+            DeclareLaunchArgument(
+                "world",
+                default_value=PathJoinSubstitution([bringup, "worlds", "table.sdf"]),
             ),
             gazebo,
             Node(

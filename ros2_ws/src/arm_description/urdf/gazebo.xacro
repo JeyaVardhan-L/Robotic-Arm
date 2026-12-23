@@ -22,8 +22,9 @@
     <xacro:position_joint name="elbow_joint" initial="${home[2]}"/>
     <xacro:position_joint name="wrist_roll_joint" initial="${home[3]}"/>
     <xacro:position_joint name="wrist_pitch_joint" initial="${home[4]}"/>
-    <xacro:position_joint name="finger_left_joint" initial="0.02"/>
-    <xacro:position_joint name="finger_right_joint" initial="0.02"/>
+    <!-- Just inside the 0.02 limit: a finger that touches it stays stuck. -->
+    <xacro:position_joint name="finger_left_joint" initial="0.019"/>
+    <xacro:position_joint name="finger_right_joint" initial="0.019"/>
   </ros2_control>
 
   <gazebo>
