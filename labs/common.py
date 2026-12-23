@@ -11,7 +11,7 @@ from typing import Any, Literal
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
-SOURCE_DIRS = ("robot", "armkit", "sim", "labs")
+SOURCE_DIRS = ("robot", "armkit", "sim", "labs", "ros2_ws")
 
 Label = Literal["calculated", "simulated", "measured on hardware"]
 
@@ -25,7 +25,7 @@ def source_digest() -> str:
     """Hash of the specification and code, which identifies them even before a commit."""
     digest = hashlib.sha256()
     for name in sorted(_git("ls-files", "--", *SOURCE_DIRS).splitlines()):
-        if name.endswith((".py", ".yaml")):
+        if name.endswith((".py", ".yaml", ".xacro", ".sdf")):
             digest.update(name.encode())
             digest.update((ROOT / name).read_bytes())
     return digest.hexdigest()[:16]
