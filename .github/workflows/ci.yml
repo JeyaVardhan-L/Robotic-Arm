@@ -21,3 +21,19 @@ jobs:
       - run: make setup
       - run: make test
       - run: make check-generated
+
+  ros:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t robotic-arm .
+      - name: Headless Gazebo and MoveIt tests
+        run: |
+          mkdir -p log
+          docker run --rm -v "$PWD/log:/repo/ros2_ws/log" robotic-arm
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ros-test-log
+          path: log/ros-test.log

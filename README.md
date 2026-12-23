@@ -74,6 +74,13 @@ ros2 launch arm_app demo.launch.py           # everything, then pick and place
 ros2 launch arm_app demo.launch.py fault_offset_m:=0.03   # watch it recover
 ```
 
+`make ros-test` runs the headless Gazebo tests. The same tests run in a container,
+which CI builds on every push:
+
+```sh
+docker build -t robotic-arm . && docker run --rm robotic-arm
+```
+
 ## Layout
 
 | Path | Contents |
