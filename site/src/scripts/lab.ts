@@ -1,0 +1,201 @@
+// Plays recorded simulations: tabs, transport controls and a live error trace.
+import * as THREE from 'three';
+import modelJson from '../../../robot/generated/model.json';
+import { loadArm } from '../lib/arm3d';
+import { forward, type Model } from '../lib/robot';
+import { createStage, reducedMotion } from '../lib/stage';
+
+const model = modelJson as unknown as Model;
+
+interface Replay {
+  fps: number;
+  q: number[][];
+  opening: number[];
+  commanded?: number[][];
+  object?: number[][];
+  place?: number[];
+  payload_kg?: number;
+  outcome?: string;
+}
+
+const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector(s) as unknown as T;
+
+async function start() {
+  const host = $('#lab-view');
+  const base = document.body.dataset.base!;
+  const stage = createStage(host, { position: [0.5, -0.68, 0.43], target: [0.11, 0, 0.09] });
+  const [arm, ghost] = await Promise.all([loadArm(model, base), loadArm(model, base, { ghost: true })]);
+  stage.scene.add(arm.group, ghost.group);
+
+  const cylinder = new THREE.CylinderGeometry(0.01, 0.01, 0.05, 32);
+  cylinder.rotateX(Math.PI / 2);
+  const object = new THREE.Mesh(
+    cylinder,
+    new THREE.MeshStandardMaterial({ color: 0x35d0a0, roughness: 0.4 }),
+  );
+  object.castShadow = true;
+  const goal = new THREE.Mesh(
+    new THREE.RingGeometry(0.018, 0.021, 48),
+    new THREE.MeshBasicMaterial({ color: 0xff7a3d, side: THREE.DoubleSide }),
+  );
+  const weight = new THREE.Mesh(
+    new THREE.SphereGeometry(0.022, 24, 16),
+    new THREE.MeshStandardMaterial({ color: 0xff7a3d, roughness: 0.35, metalness: 0.3 }),
+  );
+  stage.scene.add(object, goal, weight);
+
+  const trace = $<HTMLCanvasElement>('[data-trace]');
+  const scrub = $<HTMLInputElement>('[data-scrub]');
+  const play = $<HTMLButtonElement>('[data-play]');
+  const cache = new Map<string, Promise<Replay>>();
+
+  let replay: Replay | undefined;
+  let errors: number[] = [];
+  let time = 0;
+  let speed = 1;
+  let playing = !reducedMotion();
+  let wanted = '';
+  const setPlaying = (on: boolean) => {
+    playing = on;
+    play.textContent = on ? 'Pause' : 'Play';
+    play.setAttribute('aria-pressed', String(on));
+  };
+  setPlaying(playing);
+
+  const duration = () => (replay ? (replay.q.length - 1) / replay.fps : 0);
+
+  function drawTrace() {
+    const w = (trace.width = trace.clientWidth * devicePixelRatio);
+    const h = (trace.height = trace.clientHeight * devicePixelRatio);
+    const g = trace.getContext('2d')!;
+    g.clearRect(0, 0, w, h);
+    if (!errors.length) return;
+    const top = Math.max(...errors, 1) * 1.15;
+    const x = (i: number) => (i / (errors.length - 1)) * w;
+    g.beginPath();
+    errors.forEach((e, i) => g.lineTo(x(i), h - (e / top) * h));
+    g.strokeStyle = '#6fd6ff';
+    g.lineWidth = 1.5 * devicePixelRatio;
+    g.stroke();
+    const at = duration() ? time / duration() : 0;
+    g.fillStyle = '#ff7a3d';
+    g.fillRect(at * w - devicePixelRatio, 0, 2 * devicePixelRatio, h);
+    g.fillStyle = '#a3c6e6';
+    g.font = `${10 * devicePixelRatio}px "IBM Plex Mono", monospace`;
+    g.fillText(
+      `TOOL ERROR · PEAK ${Math.max(...errors).toFixed(1)} MM`,
+      8 * devicePixelRatio,
+      14 * devicePixelRatio,
+    );
+  }
+
+  async function load(name: string, label: string) {
+    wanted = name;
+    let data = cache.get(name);
+    if (!data) {
+      data = fetch(`${base}replays/${name}.json`).then((r) => r.json() as Promise<Replay>);
+      cache.set(name, data);
+    }
+    const next = await data;
+    if (wanted !== name) return; // another one was picked meanwhile
+    replay = next;
+    time = 0;
+    errors = (next.commanded ?? []).map((c, i) => {
+      const a = forward(model, next.q[i]!).position;
+      const b = forward(model, c).position;
+      return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) * 1000;
+    });
+    ghost.group.visible = !!next.commanded;
+    object.visible = !!next.object;
+    goal.visible = !!next.place;
+    if (next.place) goal.position.set(next.place[0]!, next.place[1]!, 0.001);
+    weight.visible = !!next.payload_kg;
+    trace.hidden = !errors.length;
+    $('[data-hud="name"]').textContent = label;
+    drawTrace();
+  }
+
+  const up = new THREE.Vector3(0, 0, 1);
+  const axis = new THREE.Vector3();
+  let shown = -1;
+  stage.onFrame((dt) => {
+    if (!replay) return;
+    const last = replay.q.length - 1;
+    if (playing) {
+      time += dt * speed;
+      // Hold the last frame for a second before starting again.
+      if (time > duration() + 1) time = 0;
+    }
+    const f = Math.min(last, time * replay.fps);
+    const i = Math.floor(f);
+    const j = Math.min(last, i + 1);
+    const mix = (rows: number[][]) => rows[i]!.map((v, k) => v + (rows[j]![k]! - v) * (f - i));
+    const q = mix(replay.q);
+    arm.setPose(q, replay.opening[i]!);
+    if (replay.commanded) ghost.setPose(mix(replay.commanded), replay.opening[i]!);
+    if (replay.object) {
+      const [x, y, z, ux, uy, uz] = mix(replay.object);
+      object.position.set(x!, y!, z!);
+      object.quaternion.setFromUnitVectors(up, axis.set(ux!, uy!, uz!).normalize());
+    }
+    if (weight.visible) weight.position.set(...forward(model, q).position);
+    if (f !== shown) {
+      shown = f;
+      scrub.value = String((f / last) * 1000);
+      $('[data-time]').textContent = `${(f / replay.fps).toFixed(2)} / ${duration().toFixed(2)} s`;
+      $('[data-hud="error"]').textContent = errors.length
+        ? `${errors[i]!.toFixed(1)} mm off command`
+        : (replay.outcome ?? '');
+      drawTrace();
+    }
+  });
+
+  const seek = (fraction: number) => {
+    time = Math.max(0, Math.min(1, fraction)) * duration();
+    setPlaying(false);
+  };
+  scrub.addEventListener('input', () => seek(+scrub.value / 1000));
+  const seekTrace = (e: PointerEvent) => {
+    const box = trace.getBoundingClientRect();
+    seek((e.clientX - box.left) / box.width);
+  };
+  trace.addEventListener('pointerdown', (e) => {
+    trace.setPointerCapture(e.pointerId);
+    seekTrace(e);
+  });
+  trace.addEventListener('pointermove', (e) => e.buttons && seekTrace(e));
+  play.addEventListener('click', () => setPlaying(!playing));
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-speed]'))
+    button.addEventListener('click', () => {
+      speed = Number(button.dataset.speed);
+      for (const other of document.querySelectorAll('[data-speed]'))
+        other.setAttribute('aria-pressed', String(other === button));
+    });
+
+  const press = (button: HTMLButtonElement) => {
+    for (const other of button.parentElement!.querySelectorAll('[data-replay]'))
+      other.setAttribute('aria-pressed', String(other === button));
+    setPlaying(!reducedMotion());
+    load(button.dataset.replay!, button.textContent!.trim());
+  };
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-replay]'))
+    button.addEventListener('click', () => press(button));
+
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+  function open(id: string) {
+    const tab = tabs.find((t) => t.dataset.tab === id) ?? tabs[0]!;
+    for (const t of tabs) t.setAttribute('aria-selected', String(t === tab));
+    for (const panel of document.querySelectorAll<HTMLElement>('[data-panel]'))
+      panel.hidden = panel.dataset.panel !== tab.dataset.tab;
+    press($(`[data-panel="${tab.dataset.tab}"] [data-replay]`));
+  }
+  for (const tab of tabs)
+    tab.addEventListener('click', () => {
+      history.replaceState(null, '', `#${tab.dataset.tab}`);
+      open(tab.dataset.tab!);
+    });
+  addEventListener('hashchange', () => open(location.hash.slice(1)));
+  open(location.hash.slice(1));
+}
+
+start();

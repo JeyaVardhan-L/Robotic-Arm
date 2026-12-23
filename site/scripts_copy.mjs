@@ -1,4 +1,10 @@
-// Copy the lab clips next to the pages. They live in results/ and are not duplicated in git.
-import { cpSync, mkdirSync } from 'node:fs';
-mkdirSync('public/clips', { recursive: true });
-cpSync('../results/clips', 'public/clips', { recursive: true });
+// Copy what the 3D views load: meshes of the arm and recorded simulations.
+import { cpSync, rmSync } from 'node:fs';
+
+for (const [from, to] of [
+  ['../robot/generated/meshes', 'public/meshes'],
+  ['../results/replays', 'public/replays'],
+]) {
+  rmSync(to, { recursive: true, force: true });
+  cpSync(from, to, { recursive: true });
+}

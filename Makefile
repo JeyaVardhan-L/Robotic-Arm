@@ -1,6 +1,6 @@
 UV := uv run --frozen
 
-.PHONY: setup lint types test generate check-generated labs site
+.PHONY: setup lint types test generate check-generated labs vectors site
 
 setup:
 	uv sync --frozen
@@ -37,5 +37,9 @@ labs:
 	$(UV) python -m labs.lab03_controllers
 	$(UV) python -m labs.lab04_pick_and_place
 
+# Reference answers the browser kinematics is tested against.
+vectors:
+	PYTHONPATH=. $(UV) python site/test/make_vectors.py
+
 site:
-	cd site && npm run check && npm run build
+	cd site && npm test && npm run check && npm run build

@@ -1,0 +1,224 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import workspaceSvg from '../../../results/plots/workspace.svg';
+import ik from '../../../results/ik_benchmark.json';
+import torque from '../../../results/torque_budget.json';
+import workspace from '../../../results/workspace.json';
+import agreement from '../../../results/model_agreement.json';
+import { repo } from '../lib/site';
+
+const sci = (x: number) => x.toExponential(0);
+const joints = ['shoulder', 'elbow', 'wrist_roll', 'wrist_pitch'];
+const loads = [...new Set(torque.rows.map((r) => r.payload_kg))];
+const share = (joint: string, load: number) =>
+  torque.rows.find((r) => r.joint === joint && r.payload_kg === load)!.static_fraction_of_stall;
+const solvers = [
+  { name: 'Closed form', r: ik.closed_form, median: '·' },
+  { name: 'Damped least squares, adaptive', r: ik.dls_adaptive_damping, median: ik.dls_adaptive_damping.median_iterations },
+  { name: 'Damped least squares, constant', r: ik.dls_constant_damping, median: ik.dls_constant_damping.median_iterations },
+];
+const problems = [
+  {
+    title: 'Five joints cannot take any pose',
+    body: 'A pose needs six numbers and the arm has five joints. So the target is a point plus the direction the tool points. The jaw rotation then follows and is reported, never promised.',
+  },
+  {
+    title: 'A closed form instead of a guess',
+    body: 'Step back along the tool to the wrist pitch axis. Only waist, shoulder and elbow move that point, so it becomes a waist angle and a two-link arm. Roll and pitch follow. Up to eight solutions, all found.',
+  },
+  {
+    title: 'A servo is not a torque source',
+    body: 'Textbook controllers command torque. A hobby servo takes a position. I model its inside and keep the two kinds of result apart, so nothing here claims the hardware can do what it cannot.',
+  },
+];
+---
+
+<Base
+  sheet={3}
+  title="Engineering: inverse kinematics, dynamics and verification"
+  description="How the arm is modelled: closed-form inverse kinematics for five joints, a torque budget, the reachable workspace and independent checks."
+>
+  <section class="intro">
+    <div class="wrap">
+      <span class="eyebrow">Engineering notes</span>
+      <h1 data-split>The reasoning behind the arm.</h1>
+      <p>
+        Written from scratch in NumPy, with other libraries used only to check it.{' '}
+        <a href={`${repo}/blob/main/docs/derivations.md`}>Full derivations</a>.
+      </p>
+      <div class="cards">
+        {
+          problems.map((p, i) => (
+            <article class="card" data-reveal>
+              <span class="label">Problem 0{i + 1}</span>
+              <h3>{p.title}</h3>
+              <p>{p.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap two">
+      <div>
+        <span class="eyebrow">Inverse kinematics</span>
+        <h2>Two solvers, measured.</h2>
+        <p>
+          The closed form is exact and fast. The iterative solver exists for geometry the closed form
+          cannot handle, and showed that damping which grows with the error matters.
+        </p>
+        <p class="label">calculated · fixed seed</p>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Solver</th><th>Solved</th><th>Worst error</th><th>Median steps</th></tr></thead>
+          <tbody>
+            {
+              solvers.map(({ name, r, median }) => (
+                <tr>
+                  <td>{name}</td>
+                  <td>{r.solved.toLocaleString('en-US')} / {r.targets.toLocaleString('en-US')}</td>
+                  <td>{sci(r.max_position_error_m)} m</td>
+                  <td>{median}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        <p class="fine">{ik.unreachable.closed_form_rejected} of {ik.unreachable.targets} unreachable targets correctly rejected.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap two">
+      <div>
+        <span class="eyebrow">Workspace</span>
+        <h2>Where it can actually work.</h2>
+        <p>
+          Pointing forward the arm covers {workspace.directions['pointing forward'].reachable_area_cm2} cm² of
+          a side slice. Pointing straight down, only {workspace.directions['pointing down'].reachable_area_cm2} cm².
+          That one fact sets where a pick-and-place task has to sit.
+        </p>
+        <p class="label">calculated · ignores self-collision</p>
+      </div>
+      <figure class="plot card corner">
+        <Image src={workspaceSvg} alt="Side view of the region the grasp point can reach, pointing forward and pointing down." />
+      </figure>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap two">
+      <div>
+        <span class="eyebrow">Torque budget</span>
+        <h2>The shoulder is the limit.</h2>
+        <p>
+          Worst holding torque over {torque.poses.toLocaleString('en-US')} poses, as a share of each
+          servo's stall torque. I treat {Math.round(torque.assumed_safe_fraction * 100)}% as the
+          continuous limit.
+        </p>
+        <p class="label">calculated · servo figures are the maker's</p>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr><th>Joint</th>{loads.map((l) => <th>{Math.round(l * 1000)} g</th>)}</tr>
+          </thead>
+          <tbody>
+            {
+              joints.map((joint) => (
+                <tr>
+                  <td>{joint.replace('_', ' ')}</td>
+                  {loads.map((l) => (
+                    <td class:list={{ over: share(joint, l) > torque.assumed_safe_fraction }}>
+                      {Math.round(share(joint, l) * 100)}%
+                    </td>
+                  ))}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">Verification</span>
+      <h2>Why the numbers can be trusted, and how far.</h2>
+      <div class="cards checks">
+        <article class="card" data-reveal>
+          <span class="big">{sci(agreement.max_tool_position_error_m)} m</span>
+          <p>Largest tool position difference between Pinocchio on the URDF and MuJoCo on the MJCF, {agreement.configurations} random poses.</p>
+        </article>
+        <article class="card" data-reveal>
+          <span class="big">CI</span>
+          <p>Every push runs lint, types and tests, and fails if a generated model is stale. The browser solver is tested against the Python one.</p>
+        </article>
+        <article class="card" data-reveal>
+          <span class="big">Limits</span>
+          <p>Link lengths, joint limits and servo internals are assumed. Nothing is measured on hardware yet, so read results as comparisons.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    padding-block: 56px 72px;
+  }
+  h1 {
+    margin-bottom: 20px;
+  }
+  h2 {
+    margin-bottom: 20px;
+  }
+  .cards {
+    margin-top: 36px;
+  }
+  article h3 {
+    margin: 10px 0 12px;
+    font-size: 1.25rem;
+  }
+  article p {
+    margin: 0;
+    font-size: 13.5px;
+  }
+  .two {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 40px;
+    align-items: center;
+  }
+  .plot {
+    margin: 0;
+    padding: 16px;
+    background: var(--deep);
+  }
+  /* The plot is drawn dark on white by the lab script; invert it for the sheet. */
+  .plot :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: invert(1) hue-rotate(180deg);
+    mix-blend-mode: screen;
+  }
+  td.over {
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .checks p {
+    margin-top: 10px;
+  }
+  @media (max-width: 900px) {
+    .two {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

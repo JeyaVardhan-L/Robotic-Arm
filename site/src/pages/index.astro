@@ -1,89 +1,394 @@
 ---
-import { Image } from 'astro:assets';
-import render from '../assets/arm.png';
+import Base from '../layouts/Base.astro';
 import model from '../../../robot/generated/model.json';
 import agreement from '../../../results/model_agreement.json';
-import Base from '../layouts/Base.astro';
-import { href } from '../lib/site';
+import ik from '../../../results/ik_benchmark.json';
+import pick from '../../../results/lab04_pick_and_place.json';
+import controllers from '../../../results/lab03_controllers.json';
+import spring from '../../../results/lab02_payload_and_spring.json';
+import { href, repo } from '../lib/site';
 
-const joints = model.joints.filter((joint) => joint.type === 'revolute');
-const degrees = (radians: number) => Math.round((radians * 180) / Math.PI);
+const joints = model.joints.filter((j) => j.type === 'revolute');
+const trials = Object.values(pick.conditions).reduce((n, c) => n + c.trials, 0);
+const [withOffset, without] = Object.values(pick.conditions);
+const pct = (x: number) => Math.round(x * 100);
+const error = (name: string) =>
+  controllers.rows.find((r) => r.controller === name && r.payload_kg === 0)!.rms_tool_error_mm;
+const band = spring.spring;
+const agreementText = agreement.max_tool_position_error_m.toExponential(0);
+
+const steps = [
+  { title: 'One specification', text: 'arm.yaml holds every length, limit and servo figure.' },
+  { title: 'Parametric CAD', text: 'Python draws each part and works out mass and inertia.' },
+  { title: 'Robot models', text: 'URDF, MJCF and web meshes are generated, never hand edited.' },
+  { title: 'My own maths', text: 'Kinematics, dynamics, trajectories and control in NumPy.' },
+  { title: 'Physics lab', text: 'MuJoCo with a model of what goes on inside a hobby servo.' },
+  { title: 'This site', text: 'Every figure is read from a result file in the repository.' },
+];
 ---
 
 <Base
-  title="Robotic-Arm: a five-joint hobby arm, rebuilt"
-  description="One robot specification, my own kinematics and dynamics code, and repeatable simulation experiments for a five-joint hobby arm."
+  sheet={1}
+  title="Robotic arm: kinematics, dynamics and simulation, built from scratch"
+  description="A five-joint hobby arm engineered end to end: parametric CAD, closed-form inverse kinematics, dynamics, control and physics simulation."
 >
-  <h1>A five-joint hobby arm, rebuilt as an engineering project</h1>
-  <p class="lead">
-    I built this arm from an online tutorial about five years ago. Now I am writing the software it
-    never had: one specification for the robot, my own kinematics and dynamics, and simulation
-    experiments anyone can rerun.
-  </p>
-  <p class="actions">
-    <a class="button" href="https://github.com/JeyaVardhan-L/Robotic-Arm">Read the code</a>
-    <a class="button secondary" href={href('story/')}>Where it came from</a>
-  </p>
-
-  <figure>
-    <Image
-      src={render}
-      alt="Rendering of the blue and white arm: a round base, two upright links and a two-finger gripper pointing down."
-      widths={[335, 520, 740]}
-      sizes="(max-width: 560px) 100vw, 520px"
-      class="hero"
-      loading="eager"
-    />
-    <figcaption>
-      Rendered in MuJoCo from the generated model. The shapes are my own parametric CAD, not the
-      tutorial's parts.
-    </figcaption>
-  </figure>
-
-  <h2>The model</h2>
-  <p>
-    <code>robot/arm.yaml</code> is the only place a dimension or limit is typed in. The URDF, the
-    MuJoCo model, the meshes and this page are generated from it.
-  </p>
-  <div class="grid">
-    <div class="card stat">
-      <strong>{joints.length} + gripper</strong>
-      joints
+  <section class="hero">
+    <div class="wrap">
+      <div class="copy">
+        <span class="eyebrow">01 · Robotics engineering</span>
+        <h1 data-split>A hobby arm, engineered like a real robot.</h1>
+        <p>
+          I 3D printed and built this five-joint arm. Then I gave it what it never had: a
+          specification, a mathematical model, controllers and a physics lab that tells me exactly
+          where it fails.
+        </p>
+        <p class="actions">
+          <a class="button" href="#drive">Drive the arm</a>
+          <a class="button ghost" href={href('lab/')}>Open the sim lab</a>
+        </p>
+        <p class="label">
+          {joints.length} joints + gripper · closed-form IK · MuJoCo · <a href={repo}>open source</a>
+        </p>
+      </div>
+      <figure class="stagebox">
+        <div class="view" id="hero-view" role="img" aria-label="3D model of the arm. Drag to turn it.">
+          <span class="note" data-at="upper_arm,60,-10,4" data-dx="-118" data-dy="-44">shoulder link</span>
+          <span class="note" data-at="forearm,-9,-40,0" data-dx="-96" data-dy="-70">MG996R servo</span>
+          <span class="note" data-at="finger_left,40,8,0" data-dx="6" data-dy="62">geared gripper</span>
+          <svg class="leaders" aria-hidden="true"></svg>
+        </div>
+        <figcaption>
+          <span class="label">Fig. 1 · generated from the specification · drag to turn</span>
+          <span class="chips">
+            <button class="chip" type="button" data-build="0" aria-pressed="false">Drawing</button>
+            <button class="chip" type="button" data-build="1" aria-pressed="true">As built</button>
+          </span>
+        </figcaption>
+      </figure>
     </div>
-    <div class="card stat">
-      <strong>{(model.totalMass * 1000).toFixed(0)} g</strong>
-      model mass, including the fixed base <span class="chip">calculated</span>
-    </div>
-    <div class="card stat">
-      <strong>{agreement.max_tool_position_error_m.toExponential(1)} m</strong>
-      largest URDF to MJCF tool position difference in {agreement.configurations} random poses
-      <span class="chip">calculated</span>
+  </section>
+
+  <div class="band">
+    <div class="wrap stats">
+      <div>
+        <strong><span data-count={ik.closed_form.solved}>{ik.closed_form.solved.toLocaleString('en-US')}</span></strong>
+        <span class="label">of {ik.closed_form.targets.toLocaleString('en-US')} IK targets solved</span>
+      </div>
+      <div>
+        <strong>{agreementText} m</strong>
+        <span class="label">URDF vs MJCF, {agreement.configurations} poses</span>
+      </div>
+      <div>
+        <strong><span data-count={trials}>{trials}</span></strong>
+        <span class="label">randomised pick-and-place trials</span>
+      </div>
+      <div>
+        <strong>{((error('servo: position commands') - error('servo: position commands with gravity offset')) / error('servo: position commands') * 100).toFixed(0)}%</strong>
+        <span class="label">less path error from a software fix, simulated</span>
+      </div>
     </div>
   </div>
 
-  <div class="table">
-    <table>
-      <thead>
-        <tr><th>Joint</th><th>Lower</th><th>Upper</th></tr>
-      </thead>
-      <tbody>
+  <section id="drive">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <span class="eyebrow">02 · Live inverse kinematics</span>
+          <h2>Drive it yourself.</h2>
+        </div>
+        <p>
+          Drag the orange target. My closed-form solver finds the joint angles in your browser, and
+          the meters show how hard each motor works to hold the pose.
+        </p>
+      </div>
+      <div class="playground">
+        <div class="view framed corner" id="play-view" aria-label="Drag the target to move the arm">
+          <span class="status label" data-status>reachable</span>
+        </div>
+        <div class="card panel">
+          <label><span class="label">Height <b data-out="z"></b></span>
+            <input type="range" data-in="z" min="10" max="330" value="90" /></label>
+          <label><span class="label">Reach <b data-out="r"></b></span>
+            <input type="range" data-in="r" min="60" max="360" value="190" /></label>
+          <label><span class="label">Turn <b data-out="h"></b></span>
+            <input type="range" data-in="h" min="-90" max="90" value="0" /></label>
+          <label><span class="label">Tool tilt <b data-out="t"></b></span>
+            <input type="range" data-in="t" min="0" max="90" value="60" /></label>
+          <label><span class="label">Payload <b data-out="m"></b></span>
+            <input type="range" data-in="m" min="0" max="150" step="10" value="0" /></label>
+          <div class="meters">
+            <span class="label">Holding torque, share of stall</span>
+            {
+              joints.map((j) => (
+                <div class="meter">
+                  <span>{j.name.replace('_', ' ')}</span>
+                  <i><u data-meter></u></i>
+                  <b data-value></b>
+                </div>
+              ))
+            }
+          </div>
+          <p class="fine">Orange above 30%, the limit I set for continuous holding. <code>calculated</code></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <span class="eyebrow">03 · System design</span>
+          <h2>One source of truth, all the way down.</h2>
+        </div>
+        <p>Change a dimension once. CAD, robot models, maths, simulations and this page follow.</p>
+      </div>
+      <ol class="pipeline">
         {
-          joints.map((joint) => (
-            <tr>
-              <td>{joint.name.replace('_', ' ')}</td>
-              <td>{degrees(joint.lower)}°</td>
-              <td>{degrees(joint.upper)}°</td>
-            </tr>
+          steps.map((s, i) => (
+            <li class="card" data-reveal>
+              <span class="label">Step {i + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
           ))
         }
-      </tbody>
-    </table>
-  </div>
+      </ol>
+    </div>
+  </section>
 
-  <h2>What is not known yet</h2>
-  <p>
-    I have not measured my arm. Link lengths and joint limits are assumed, the mass depends on an
-    assumed print density, and the servo figures are the maker's claims. Nothing on this site is
-    measured on hardware.
-  </p>
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <span class="eyebrow">04 · What the lab found</span>
+          <h2>Numbers that change the design.</h2>
+        </div>
+        <p>All simulated. The failures stay in, because they decide what to build next.</p>
+      </div>
+      <div class="cards">
+        <a class="card finding" href={href('lab/#control')} data-reveal>
+          <span class="label">Control</span>
+          <span class="big">{error('servo: position commands').toFixed(1)} → {error('servo: position commands with gravity offset').toFixed(1)} mm</span>
+          <p>Shifting each servo command by the expected gravity droop, on unchanged hardware.</p>
+        </a>
+        <a class="card finding" href={href('lab/#payload')} data-reveal>
+          <span class="label">Mechanics</span>
+          <span class="big">{pct(band.worst_static_fraction_without['0 g'])} → {pct(band.worst_static_fraction_with['0 g'])}%</span>
+          <p>Worst shoulder torque, as a share of stall, once a sized rubber band takes part of the weight.</p>
+        </a>
+        <a class="card finding" href={href('lab/#pick')} data-reveal>
+          <span class="label">Autonomy</span>
+          <span class="big">{pct(without!.success_rate)} → {pct(withOffset!.success_rate)}%</span>
+          <p>Open-loop pick-and-place. Still too low, and the failure data says why: no feedback during the final descent.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band next">
+    <div class="wrap">
+      <span class="eyebrow">05 · Next on the bench</span>
+      <h2>From simulation to hardware.</h2>
+      <ol class="cards">
+        <li class="card" data-reveal><h3>Identify the real servos</h3><p>Measure the arm, log its motion and fit the model to it.</p></li>
+        <li class="card" data-reveal><h3>ROS 2 and MoveIt</h3><p>Planning with collision avoidance on the same generated model.</p></li>
+        <li class="card" data-reveal><h3>Close the loop with vision</h3><p>Correct the final approach, the cause of most failed picks.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <script>
+    import '../scripts/hero';
+    import '../scripts/playground';
+  </script>
 </Base>
+
+<style>
+  .hero {
+    padding-block: 40px 56px;
+  }
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 24px;
+    align-items: center;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-block: 28px;
+  }
+  h1 {
+    margin-bottom: 24px;
+  }
+  .stagebox {
+    margin: 0;
+    min-width: 0;
+  }
+  .stagebox .view {
+    height: min(640px, 72vh);
+  }
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+  }
+  .note {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 0;
+    font: 500 22px var(--hand);
+    white-space: nowrap;
+    pointer-events: none;
+    text-shadow: 0 1px 6px var(--deep);
+  }
+  .leaders {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    overflow: visible;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.2;
+  }
+  .playground {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: 20px;
+  }
+  .playground .view {
+    min-height: 480px;
+    touch-action: pan-y;
+  }
+  .status {
+    position: absolute;
+    z-index: 2;
+    top: 18px;
+    left: 34px;
+    color: var(--cyan);
+  }
+  .status[data-bad] {
+    color: var(--accent);
+  }
+  .panel {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+  .panel label span {
+    display: flex;
+    justify-content: space-between;
+  }
+  .panel b {
+    color: var(--ink);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .meters {
+    display: grid;
+    gap: 6px;
+    border-top: 1px dashed var(--line);
+    padding-top: 14px;
+  }
+  .meter {
+    display: grid;
+    grid-template-columns: 90px 1fr 42px;
+    gap: 10px;
+    align-items: center;
+    font-size: 12px;
+  }
+  .meter i {
+    height: 8px;
+    background: var(--faint);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .meter u {
+    display: block;
+    height: 100%;
+    background: var(--cyan);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  .meter b {
+    text-align: right;
+  }
+  .pipeline {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 28px 34px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    counter-reset: step;
+  }
+  .pipeline li:not(:nth-child(3n))::after {
+    content: '→';
+    position: absolute;
+    right: -26px;
+    top: 45%;
+    color: var(--accent);
+  }
+  .pipeline h3,
+  .next h3 {
+    margin: 8px 0 10px;
+    font-size: 1.2rem;
+  }
+  .pipeline p,
+  .next p,
+  .finding p {
+    margin: 0;
+    font-size: 13px;
+  }
+  .finding {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+    text-decoration: none;
+    transition:
+      transform 200ms var(--ease-out),
+      border-color 200ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .finding:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+  }
+  .next ol {
+    list-style: none;
+    padding: 0;
+    margin: 32px 0 0;
+  }
+  @media (max-width: 900px) {
+    .hero .wrap,
+    .playground,
+    .pipeline {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pipeline li::after {
+      display: none;
+    }
+    .stagebox .view {
+      height: 440px;
+      min-height: 0;
+    }
+    .playground .view {
+      min-height: 380px;
+    }
+    .note,
+    .leaders {
+      display: none;
+    }
+  }
+</style>

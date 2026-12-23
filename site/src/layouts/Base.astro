@@ -1,14 +1,20 @@
 ---
-import '@fontsource-variable/inter';
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/700.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/caveat/500.css';
 import '../styles/global.css';
-import { href, pages } from '../lib/site';
+import { author, credit, href, pages, repo } from '../lib/site';
 
 interface Props {
   title: string;
   description: string;
+  sheet: number;
 }
-const { title, description } = Astro.props;
+const { title, description, sheet } = Astro.props;
 const here = Astro.url.pathname;
+const drawn = new Date().toISOString().slice(0, 10);
 ---
 
 <!doctype html>
@@ -18,12 +24,21 @@ const here = Astro.url.pathname;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#0d3b63" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={new URL(href('og.png'), Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href={href('favicon.svg')} type="image/svg+xml" />
   </head>
-  <body>
-    <header>
+  <body data-base={href('')}>
+    <header class="top">
       <div class="wrap">
-        <a class="brand" href={href('')}>Robotic-Arm</a>
+        <a class="brand" href={href('')}>
+          <img src={href('favicon.svg')} alt="" width="34" height="34" />
+          <span><b>ROBOTIC ARM</b><small>{author}</small></span>
+        </a>
         <nav aria-label="Main">
           {
             pages.map((page) => (
@@ -32,22 +47,30 @@ const here = Astro.url.pathname;
               </a>
             ))
           }
+          <a class="button small" href={repo}>Source</a>
         </nav>
       </div>
     </header>
-    <main class="wrap">
+    <main>
       <slot />
     </main>
     <footer>
       <div class="wrap">
-        <p>
-          Original arm design by Dejan,{' '}
-          <a href="https://howtomechatronics.com/projects/diy-arduino-robot-arm-with-smartphone-control/"
-            >How To Mechatronics</a
-          >. Software in this project by me.{' '}
-          <a href="https://github.com/JeyaVardhan-L/Robotic-Arm">Source code</a>.
+        <dl class="titleblock">
+          <div><dt>Project</dt><dd>Five-joint robot arm</dd></div>
+          <div><dt>Drawn</dt><dd>{author}</dd></div>
+          <div><dt>Date</dt><dd>{drawn}</dd></div>
+          <div><dt>Sheet</dt><dd>{sheet} of {pages.length}</dd></div>
+        </dl>
+        <p class="fine">
+          Mechanical design based on <a href={credit}>Dejan's How To Mechatronics arm</a>. CAD models,
+          software and simulations are mine. Results are calculated or simulated; arm dimensions are
+          not yet measured.
         </p>
       </div>
     </footer>
+    <script>
+      import '../scripts/motion';
+    </script>
   </body>
 </html>

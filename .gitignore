@@ -11,4 +11,6 @@ node_modules/
 site/.astro/
 site/public/model/
 MUJOCO_LOG.TXT
-site/public/clips/
+site/public/meshes/
+site/public/replays/
+site/.test/

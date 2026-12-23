@@ -1,0 +1,370 @@
+---
+import Base from '../layouts/Base.astro';
+import servo from '../../../results/lab01_step_and_tracking.json';
+import load from '../../../results/lab02_payload_and_spring.json';
+import control from '../../../results/lab03_controllers.json';
+import pick from '../../../results/lab04_pick_and_place.json';
+import { repo } from '../lib/site';
+
+const recorded = import.meta.glob<{ outcome: string }>('../../../results/replays/lab04_*.json', {
+  eager: true,
+});
+const sentence = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const pickReplays = Object.entries(recorded).map(([path, data]) => ({
+  file: path.split('/').pop()!.replace('.json', ''),
+  label: sentence(data.outcome),
+}));
+
+const tracking = servo.tracking;
+const ideal = tracking['ideal gears'].rms_tool_error_mm;
+const real = tracking['with deadband and backlash'].rms_tool_error_mm;
+const [offset, plain] = Object.values(pick.conditions);
+const empty = control.rows.filter((r) => r.payload_kg === 0);
+const loaded = control.rows.filter((r) => r.payload_kg > 0);
+const worst = Math.max(...control.rows.map((r) => r.rms_tool_error_mm));
+const names = [
+  'Position commands',
+  'Position + gravity offset',
+  'PID',
+  'PID + gravity compensation',
+  'Computed torque',
+];
+const failures = Object.entries(offset!.outcomes).filter(([name]) => name !== 'success');
+const worstFailure = Math.max(...failures.map(([, n]) => n));
+const pct = (x: number) => Math.round(x * 100);
+
+const experiments = [
+  {
+    id: 'servo',
+    tab: 'Servo tracking',
+    title: 'How closely does a hobby servo follow?',
+    replays: [{ file: 'lab01_tracking', label: 'Path with deadband and backlash' }],
+    script: 'lab01_step_and_tracking',
+  },
+  {
+    id: 'payload',
+    tab: 'Payload',
+    title: 'What can it hold before it gives way?',
+    replays: [
+      { file: 'lab02_overload', label: '200 g overload' },
+      { file: 'lab02_hold', label: 'Empty' },
+    ],
+    script: 'lab02_payload_and_spring',
+  },
+  {
+    id: 'control',
+    tab: 'Controllers',
+    title: 'What would better control buy?',
+    replays: names.map((label, i) => ({ file: `lab03_${i}`, label })),
+    script: 'lab03_controllers',
+  },
+  {
+    id: 'pick',
+    tab: 'Pick and place',
+    title: 'How often does it work when nothing is exact?',
+    replays: pickReplays,
+    script: 'lab04_pick_and_place',
+  },
+];
+---
+
+<Base
+  sheet={2}
+  title="Sim lab: four experiments on a simulated robot arm"
+  description="Replay servo tracking, payload limits, a controller comparison and randomised pick-and-place in 3D, with the data behind each."
+>
+  <section class="intro">
+    <div class="wrap">
+      <span class="eyebrow">Sim lab · MuJoCo</span>
+      <h1 data-split>Four experiments you can replay.</h1>
+      <p>
+        These are the recorded joint angles from the simulations, played back in 3D. Turn the arm,
+        slow it down, scrub to the moment it goes wrong. The orange outline is where it was told to
+        be.
+      </p>
+      <div class="chips tabs" role="tablist" aria-label="Experiment">
+        {
+          experiments.map((e, i) => (
+            <button
+              class="chip"
+              type="button"
+              role="tab"
+              id={`tab-${e.id}`}
+              aria-controls={`panel-${e.id}`}
+              aria-selected={i === 0}
+              data-tab={e.id}
+            >
+              0{i + 1} · {e.tab}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap bench">
+    <div class="player">
+      <div class="view framed corner" id="lab-view">
+        <div class="hud label">
+          <span data-hud="name"></span>
+          <span data-hud="error"></span>
+        </div>
+      </div>
+      <canvas class="trace" data-trace aria-label="Tool error over the recording"></canvas>
+      <div class="transport">
+        <button class="chip" type="button" data-play aria-pressed="true">Pause</button>
+        <input type="range" data-scrub min="0" max="1000" value="0" aria-label="Time" />
+        <span class="label" data-time></span>
+        <span class="chips" data-speeds>
+          <button class="chip" type="button" data-speed="0.25" aria-pressed="false">¼×</button>
+          <button class="chip" type="button" data-speed="1" aria-pressed="true">1×</button>
+        </span>
+      </div>
+    </div>
+
+    <div class="side">
+      {
+        experiments.map((e, i) => (
+          <article
+            class="card"
+            role="tabpanel"
+            id={`panel-${e.id}`}
+            aria-labelledby={`tab-${e.id}`}
+            data-panel={e.id}
+            hidden={i !== 0}
+          >
+            <span class="label">Experiment 0{i + 1} · simulated</span>
+            <h2>{e.title}</h2>
+            <div class="chips replays">
+              {e.replays.map((r, n) => (
+                <button class="chip" type="button" data-replay={r.file} aria-pressed={n === 0}>
+                  {r.label}
+                </button>
+              ))}
+            </div>
+
+            {e.id === 'servo' && (
+              <>
+                <p>
+                  A servo only takes a position. Inside it there is a speed limit, a deadband, gear
+                  play and a torque-speed line, and I model each one.
+                </p>
+                <div class="pair">
+                  <div><span class="big">{ideal.toFixed(1)} mm</span><span class="label">RMS tool error, ideal gears</span></div>
+                  <div><span class="big">{real.toFixed(1)} mm</span><span class="label">with play and deadband</span></div>
+                </div>
+                <p><b>Takeaway:</b> deadband and gear play add {(real - ideal).toFixed(1)} mm of error that planning alone cannot remove.</p>
+              </>
+            )}
+
+            {e.id === 'payload' && (
+              <>
+                <div class="scroll">
+                  <table>
+                    <thead><tr><th>Pose</th><th>Holds</th><th>Fails first</th></tr></thead>
+                    <tbody>
+                      {Object.entries(load.payload).map(([pose, r]) => (
+                        <tr>
+                          <td>{sentence(pose)}</td>
+                          <td>{Math.round((r.largest_payload_held_kg ?? 0) * 1000)} g</td>
+                          <td>{r.first_joint_to_give?.replace('_', ' ')}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <div class="pair">
+                  <div><span class="big">{pct(load.spring.worst_static_fraction_without['0 g'])}%</span><span class="label">worst shoulder load, of stall</span></div>
+                  <div><span class="big">{pct(load.spring.worst_static_fraction_with['0 g'])}%</span><span class="label">with a sized rubber band</span></div>
+                </div>
+                <p><b>Takeaway:</b> “holds” means settling within {load.hold_limit_deg}° for a moment. It says nothing about heat, so working payload is lower.</p>
+              </>
+            )}
+
+            {e.id === 'control' && (
+              <>
+                <p>RMS tool error on the same path, in mm. A plain hobby servo can run only the first two.</p>
+                {[
+                  { title: 'Empty', rows: empty },
+                  { title: `${loaded[0]!.payload_kg * 1000} g the controller does not know about`, rows: loaded },
+                ].map((set) => (
+                  <div class="bars">
+                    <span class="label">{set.title}</span>
+                    {set.rows.map((r, n) => (
+                      <div class="bar">
+                        <span>{names[n]}{!r.runs_on_hobby_servo && ' · needs torque control'}</span>
+                        <i class:list={{ hot: r.runs_on_hobby_servo }} style={`width:${Math.max(1, (100 * r.rms_tool_error_mm) / worst)}%`} data-grow />
+                        <b>{r.rms_tool_error_mm.toFixed(r.rms_tool_error_mm < 1 ? 2 : 1)}</b>
+                      </div>
+                    ))}
+                  </div>
+                ))}
+                <p><b>Takeaway:</b> computed torque is near perfect only because it knows the exact model. Give it an unknown load and it does worst.</p>
+              </>
+            )}
+
+            {e.id === 'pick' && (
+              <>
+                <p>
+                  {offset!.trials} trials each, with random positions, mass, friction, sensing error
+                  and servo quality. Pick an ending above and watch it happen.
+                </p>
+                <div class="pair">
+                  <div><span class="big">{pct(offset!.success_rate)}%</span><span class="label">with gravity offset ({pct(offset!.interval_95[0]!)}–{pct(offset!.interval_95[1]!)}%)</span></div>
+                  <div><span class="big">{pct(plain!.success_rate)}%</span><span class="label">plain commands ({pct(plain!.interval_95[0]!)}–{pct(plain!.interval_95[1]!)}%)</span></div>
+                </div>
+                <div class="bars">
+                  <span class="label">Why it failed, with gravity offset</span>
+                  {failures.filter(([, n]) => n > 0).map(([name, n]) => (
+                    <div class="bar">
+                      <span>{sentence(name)}</span>
+                      <i class="hot" style={`width:${(100 * n) / worstFailure}%`} data-grow />
+                      <b>{n}</b>
+                    </div>
+                  ))}
+                </div>
+                <p><b>Takeaway:</b> open loop is not enough. The next step is correcting the final approach with vision.</p>
+              </>
+            )}
+
+            <p class="run label">
+              Rerun it: <code>python -m labs.{e.script}</code> ·{' '}
+              <a href={`${repo}/blob/main/labs/${e.script}.py`}>source</a>
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+
+  <script>
+    import '../scripts/lab';
+  </script>
+</Base>
+
+<style>
+  .intro {
+    padding-block: 28px 20px;
+  }
+  h1 {
+    margin-bottom: 10px;
+    font-size: clamp(2rem, 3.6vw, 3rem);
+  }
+  .intro p {
+    margin: 0;
+    max-width: 90ch;
+    font-size: 13.5px;
+  }
+  .tabs {
+    margin-top: 18px;
+  }
+  .tabs .chip {
+    padding: 10px 18px;
+    font-size: 13px;
+  }
+  .bench {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 20px;
+    align-items: start;
+    margin-bottom: 72px;
+  }
+  .player {
+    position: sticky;
+    top: 76px;
+    display: grid;
+    gap: 12px;
+  }
+  .view {
+    height: min(620px, calc(100vh - 240px));
+  }
+  .hud {
+    position: absolute;
+    z-index: 2;
+    inset: 18px 34px auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    pointer-events: none;
+  }
+  .hud span:last-child {
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .trace {
+    width: 100%;
+    height: 72px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--deep);
+    cursor: ew-resize;
+    touch-action: none;
+  }
+  .trace[hidden] {
+    display: none;
+  }
+  .transport {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .transport input {
+    flex: 1;
+    min-width: 120px;
+    width: auto;
+  }
+  .transport .label {
+    min-width: 92px;
+    font-variant-numeric: tabular-nums;
+  }
+  article {
+    display: grid;
+    gap: 18px;
+  }
+  article[hidden] {
+    display: none;
+  }
+  article h2 {
+    font-size: 1.7rem;
+  }
+  article p {
+    margin: 0;
+    font-size: 13.5px;
+  }
+  article b {
+    color: var(--ink);
+  }
+  .bar b {
+    font-weight: 500;
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .pair div {
+    display: grid;
+    gap: 2px;
+    align-content: start;
+  }
+  .run {
+    border-top: 1px dashed var(--line);
+    padding-top: 14px;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  @media (max-width: 900px) {
+    .bench {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .player {
+      position: static;
+    }
+    .view {
+      height: 400px;
+      min-height: 0;
+    }
+  }
+</style>

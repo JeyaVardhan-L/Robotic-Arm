@@ -20,8 +20,9 @@ The software in this repository was written now, years after the build. See
 
 Done: the robot specification and generated models; forward and inverse
 kinematics, dynamics and trajectory planning; and four MuJoCo experiments on
-servo behaviour, payload, control and pick-and-place. The figures are on the
-website and in `results/`.
+servo behaviour, payload, control and pick-and-place. The website plays the
+simulations back in 3D and lets you drive the arm with the same inverse
+kinematics; the data is in `results/`.
 
 Not done: ROS 2, MoveIt, Gazebo, CoppeliaSim, firmware, a hardware interface
 and vision.
@@ -68,5 +69,6 @@ make generate   # rebuild URDF, MJCF, meshes and website model from robot/arm.ya
 | `armkit/` | Kinematics, dynamics, trajectories and control, written with NumPy |
 | `sim/` | Simulator interface, MuJoCo adapter, hobby servo model |
 | `labs/` | Experiments that write to `results/` |
-| `results/` | Data, plots and clips, with seed, versions and commit |
+| `results/` | Data, plots and replays, with seed, versions and commit |
+| `site/` | The website (Astro, three.js, GSAP) |
 | `docs/` | [Derivations](docs/derivations.md), decisions, [hardware to-do](docs/hardware-todo.md) |
