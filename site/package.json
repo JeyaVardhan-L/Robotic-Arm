@@ -3,6 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node scripts_copy.mjs",
+    "prebuild": "node scripts_copy.mjs",
     "dev": "astro dev",
     "check": "astro check",
     "build": "astro build",

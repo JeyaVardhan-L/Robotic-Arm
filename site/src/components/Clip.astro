@@ -1,0 +1,12 @@
+---
+import { href } from '../lib/site';
+
+const { name, caption } = Astro.props as { name: string; caption: string };
+---
+
+<figure>
+  <video controls muted playsinline preload="none" width="640" height="480" poster={href(`clips/${name}.jpg`)}>
+    <source src={href(`clips/${name}.mp4`)} type="video/mp4" />
+  </video>
+  <figcaption>{caption} <span class="chip">simulated</span></figcaption>
+</figure>

@@ -1,0 +1,115 @@
+{
+  "label": "simulated",
+  "seed": 0,
+  "commit": "fae6cbba3115b0122cc0351ed001475a1822236e",
+  "uncommitted_changes": true,
+  "source_digest": "9becadeb1fad96c4",
+  "python": "3.12.16",
+  "versions": {
+    "mujoco": "4.2.0",
+    "numpy": "2.5.5"
+  },
+  "step_deg": 20.0,
+  "step_response": {
+    "waist": {
+      "ideal gears": {
+        "rise_time_s": 0.05800000000000005,
+        "overshoot_percent": 5.443949335374132,
+        "final_error_deg": -1.2022496695932093e-12
+      },
+      "with deadband and backlash": {
+        "rise_time_s": 0.06000000000000005,
+        "overshoot_percent": 2.605936205375481,
+        "final_error_deg": -0.04461042439217185
+      }
+    },
+    "shoulder": {
+      "ideal gears": {
+        "rise_time_s": 0.07300000000000006,
+        "overshoot_percent": 8.506899605031926,
+        "final_error_deg": -0.280878518157388
+      },
+      "with deadband and backlash": {
+        "rise_time_s": 0.07600000000000007,
+        "overshoot_percent": 5.561716298699881,
+        "final_error_deg": -1.2792943375639005
+      }
+    },
+    "elbow": {
+      "ideal gears": {
+        "rise_time_s": 0.07100000000000006,
+        "overshoot_percent": 1.143390402762523,
+        "final_error_deg": -0.651637444953539
+      },
+      "with deadband and backlash": {
+        "rise_time_s": 0.07400000000000007,
+        "overshoot_percent": 0.0,
+        "final_error_deg": -1.4548141316563012
+      }
+    },
+    "wrist_roll": {
+      "ideal gears": {
+        "rise_time_s": 0.03400000000000003,
+        "overshoot_percent": 0.3854513101802626,
+        "final_error_deg": -0.09770814770507605
+      },
+      "with deadband and backlash": {
+        "rise_time_s": 0.03600000000000003,
+        "overshoot_percent": 0.0,
+        "final_error_deg": -0.8823264505499382
+      }
+    },
+    "wrist_pitch": {
+      "ideal gears": {
+        "rise_time_s": 0.040000000000000036,
+        "overshoot_percent": 0.0,
+        "final_error_deg": -0.5543702803311331
+      },
+      "with deadband and backlash": {
+        "rise_time_s": 0.04500000000000004,
+        "overshoot_percent": 0.0,
+        "final_error_deg": -1.5238123446099439
+      }
+    }
+  },
+  "tracking": {
+    "ideal gears": {
+      "duration_s": 5.000432682172204,
+      "rms_joint_error_deg": [
+        1.0873309104859372,
+        1.3726605471615152,
+        1.4506847680413275,
+        1.145898835054002,
+        1.0593782353765502
+      ],
+      "max_joint_error_deg": [
+        2.8629190471355925,
+        3.0987170795084613,
+        4.376241135853059,
+        3.3104317343937817,
+        3.172312319104177
+      ],
+      "rms_tool_error_mm": 10.807973692200116,
+      "max_tool_error_mm": 19.945230980379026
+    },
+    "with deadband and backlash": {
+      "duration_s": 5.000432682172204,
+      "rms_joint_error_deg": [
+        1.685630582186295,
+        1.9312832776753233,
+        1.9789778727100578,
+        1.8343142157840653,
+        1.8244216833521296
+      ],
+      "max_joint_error_deg": [
+        3.808226698786349,
+        3.9258738744185777,
+        5.233077458284797,
+        4.421216162734815,
+        4.28407424384399
+      ],
+      "rms_tool_error_mm": 16.641030040364157,
+      "max_tool_error_mm": 27.78192979793289
+    }
+  }
+}

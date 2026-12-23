@@ -1,0 +1,38 @@
+---
+import trackingPlot from '../../../results/plots/lab01_tracking.svg?url';
+import stepPlot from '../../../results/plots/lab01_step.svg?url';
+import lab1 from '../../../results/lab01_step_and_tracking.json';
+import Lab from '../components/Lab.astro';
+import Figure from '../components/Figure.astro';
+import Clip from '../components/Clip.astro';
+import Base from '../layouts/Base.astro';
+
+const ideal = lab1.tracking['ideal gears'];
+const real = lab1.tracking['with deadband and backlash'];
+---
+
+<Base title="Simulation labs: Robotic-Arm" description="MuJoCo experiments on servo behaviour, payload, control and pick-and-place.">
+  <h1>Simulation labs</h1>
+  <p class="lead">One experiment in MuJoCo. All results here are simulated.</p>
+  <p>
+    A hobby servo takes a position command and nothing else. I model what happens inside it: a speed
+    limit, a deadband, finite stiffness, gear backlash and a torque-speed line. Stall torque and
+    speed come from the maker; the other values are my assumptions and have not been measured.
+  </p>
+
+  <Lab
+    title="1. How closely does a servo follow?"
+    question="How far is the arm from where it was told to be?"
+    method="Step each joint by 20 degrees, then follow a path through several poses, with and without deadband and backlash."
+    limitation="The servo's internal controller is a guess. Until the real arm is measured these numbers show sensitivity, not performance."
+    command="python -m labs.lab01_step_and_tracking"
+  >
+    <p>
+      Over the path, the root mean square tool error is {real.rms_tool_error_mm.toFixed(1)} mm with
+      deadband and backlash and {ideal.rms_tool_error_mm.toFixed(1)} mm without them.
+    </p>
+    <Figure src={trackingPlot} alt="Tracking error of the shoulder and wrist pitch over time, with and without gear play." />
+    <Figure src={stepPlot} alt="Step responses of the five joints." />
+    <Clip name="lab01_tracking" caption="The path with deadband and backlash." />
+  </Lab>
+</Base>
