@@ -27,6 +27,8 @@ def connect(port: int = PORT, timeout_s: float = 60.0) -> Any:
 
     client = RemoteAPIClient(port=port)
     client.socket.setsockopt(zmq.RCVTIMEO, int(timeout_s * 1000))
+    # Otherwise closing the client waits forever to deliver a request to a dead server.
+    client.socket.setsockopt(zmq.LINGER, 0)
     return client
 
 
