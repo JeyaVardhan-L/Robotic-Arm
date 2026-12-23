@@ -1,7 +1,10 @@
 ---
 import trackingPlot from '../../../results/plots/lab01_tracking.svg?url';
 import stepPlot from '../../../results/plots/lab01_step.svg?url';
+import payloadPlot from '../../../results/plots/lab02_payload.svg?url';
+import springPlot from '../../../results/plots/lab02_spring.svg?url';
 import lab1 from '../../../results/lab01_step_and_tracking.json';
+import lab2 from '../../../results/lab02_payload_and_spring.json';
 import Lab from '../components/Lab.astro';
 import Figure from '../components/Figure.astro';
 import Clip from '../components/Clip.astro';
@@ -9,11 +12,13 @@ import Base from '../layouts/Base.astro';
 
 const ideal = lab1.tracking['ideal gears'];
 const real = lab1.tracking['with deadband and backlash'];
+const pct = (x: number) => `${(100 * x).toFixed(0)}%`;
+const spring = lab2.spring;
 ---
 
 <Base title="Simulation labs: Robotic-Arm" description="MuJoCo experiments on servo behaviour, payload, control and pick-and-place.">
   <h1>Simulation labs</h1>
-  <p class="lead">One experiment in MuJoCo. All results here are simulated.</p>
+  <p class="lead">Two experiments in MuJoCo. All results here are simulated.</p>
   <p>
     A hobby servo takes a position command and nothing else. I model what happens inside it: a speed
     limit, a deadband, finite stiffness, gear backlash and a torque-speed line. Stall torque and
@@ -34,5 +39,39 @@ const real = lab1.tracking['with deadband and backlash'];
     <Figure src={trackingPlot} alt="Tracking error of the shoulder and wrist pitch over time, with and without gear play." />
     <Figure src={stepPlot} alt="Step responses of the five joints." />
     <Clip name="lab01_tracking" caption="The path with deadband and backlash." />
+  </Lab>
+
+  <Lab
+    title="2. Payload, and the shoulder rubber band"
+    question="How much can it hold, and does the tutorial's rubber band help?"
+    method={`Hold three demanding poses with a growing mass at the grasp point. A joint counts as holding if it settles within ${lab2.hold_limit_deg} degrees. Size a band from the calculated gravity torque, then simulate it.`}
+    limitation="Holding for a moment says nothing about heat: a servo near stall will overheat. A real rubber band is not a linear spring and relaxes with time."
+    command="python -m labs.lab02_payload_and_spring"
+  >
+    <div class="table">
+      <table>
+        <thead><tr><th>Pose</th><th>Largest payload held</th><th>Gives way first</th></tr></thead>
+        <tbody>
+          {
+            Object.entries(lab2.payload).map(([pose, study]) => (
+              <tr>
+                <td>{pose}</td>
+                <td>{Math.round(study.largest_payload_held_kg * 1000)} g</td>
+                <td>{study.first_joint_to_give.replace('_', ' ')}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p>
+      With the band the worst holding torque on the shoulder, empty, falls from
+      {' '}{pct(spring.worst_static_fraction_without['0 g'])} to {pct(spring.worst_static_fraction_with['0 g'])} of
+      stall torque (calculated over random poses). It does nothing for the wrist, which is what gives
+      way first when the arm is stretched out.
+    </p>
+    <Figure src={payloadPlot} alt="Joint error against payload for three poses." />
+    <Figure src={springPlot} alt="Shoulder torque needed, supplied by the band, and left for the servo." />
+    <Clip name="lab02_overload" caption="Commanded to stay stretched out with a 200 g load." />
   </Lab>
 </Base>
