@@ -19,13 +19,14 @@ The software in this repository was written now, years after the build. See
 ## What works, and what does not yet
 
 Done: the robot specification and generated models; forward and inverse
-kinematics, dynamics and trajectory planning; and four MuJoCo experiments on
-servo behaviour, payload, control and pick-and-place. The website plays the
-simulations back in 3D and lets you drive the arm with the same inverse
-kinematics; the data is in `results/`.
+kinematics, dynamics and trajectory planning; four MuJoCo experiments on servo
+behaviour, payload, control and pick-and-place; and a ROS 2 demo in Gazebo with
+ros2_control, MoveIt and a pick-and-place state machine that notices a failed
+grasp and tries again. The website plays the simulations back in 3D and lets you
+drive the arm with the same inverse kinematics; the data is in `results/`.
 
-Not done: ROS 2, MoveIt, Gazebo, CoppeliaSim, firmware, a hardware interface
-and vision.
+Not done: CoppeliaSim and the comparison between simulators, firmware, a
+hardware interface and vision.
 
 Limitations worth knowing before reading any result:
 

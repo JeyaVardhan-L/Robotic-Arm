@@ -5,6 +5,7 @@ import servo from '../../../results/lab01_step_and_tracking.json';
 import load from '../../../results/lab02_payload_and_spring.json';
 import control from '../../../results/lab03_controllers.json';
 import pick from '../../../results/lab04_pick_and_place.json';
+import ros from '../../../results/ros_pick_and_place.json';
 import { repo } from '../lib/site';
 
 const recorded = import.meta.glob<{ outcome: string }>('../../../results/replays/lab04_*.json', {
@@ -66,20 +67,27 @@ const experiments = [
     replays: pickReplays,
     script: 'lab04_pick_and_place',
   },
+  {
+    id: 'ros',
+    tab: 'ROS 2 demo',
+    title: 'Can it notice a mistake and fix it?',
+    replays: [{ file: 'ros_demo', label: 'A misread object, caught and retried' }],
+    script: 'ros_demo',
+  },
 ];
 ---
 
 <Base
   sheet={2}
-  title="Sim lab: four experiments on a simulated robot arm"
-  description="Replay servo tracking, payload limits, a controller comparison and randomised pick-and-place in 3D, with the data behind each."
+  title="Sim lab: experiments on a simulated robot arm"
+  description="Replay servo tracking, payload limits, a controller comparison and randomised pick-and-place in 3D, with a ROS 2 demo and the data behind each."
 >
-  <Banner as="h1" text="FOUR EXPERIMENTS, REPLAYED" size={62} label="Sim lab: four experiments, replayed" />
+  <Banner as="h1" text="EVERY EXPERIMENT, REPLAYED" size={62} label="Sim lab: every experiment, replayed" />
 
   <section class="intro">
     <div class="wrap">
       <p>
-        Recorded joint angles from my MuJoCo simulations, played back in 3D. Turn the arm, slow it
+        Recorded joint angles from my MuJoCo and Gazebo simulations, played back in 3D. Turn the arm, slow it
         down, scrub to the moment it goes wrong. The orange outline is where it was told to be.
       </p>
       <div class="chips tabs" role="tablist" aria-label="Experiment">
@@ -224,6 +232,21 @@ const experiments = [
                   ))}
                 </div>
                 <p><b>Takeaway:</b> open loop is not enough. The next step is correcting the final approach with vision.</p>
+              </>
+            )}
+
+            {e.id === 'ros' && (
+              <>
+                <p>
+                  Gazebo, ros2_control and MoveIt 2 with a state machine that checks every step. In
+                  this recording the object is first read 30 mm from where it is. The fingers close on
+                  nothing, the arm goes home, looks again and places it.
+                </p>
+                <div class="pair">
+                  <div><span class="big">{ros.succeeded}/{ros.trials}</span><span class="label">random trials placed, {ros.first_attempt} first time</span></div>
+                  <div><span class="big">{ros.place_error_mm.median.toFixed(1)} mm</span><span class="label">median placing error, worst {ros.place_error_mm.max.toFixed(1)}</span></div>
+                </div>
+                <p><b>Takeaway:</b> Gazebo's joints follow commands far better than a hobby servo, and the object's pose is read from the simulator. This tests planning, grasping and recovery, not the hardware.</p>
               </>
             )}
 

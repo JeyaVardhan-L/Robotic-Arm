@@ -7,7 +7,8 @@ import ik from '../../../results/ik_benchmark.json';
 import torque from '../../../results/torque_budget.json';
 import workspace from '../../../results/workspace.json';
 import agreement from '../../../results/model_agreement.json';
-import { repo } from '../lib/site';
+import ros from '../../../results/ros_pick_and_place.json';
+import { href, repo } from '../lib/site';
 
 const sci = (x: number) => x.toExponential(0);
 const joints = ['shoulder', 'elbow', 'wrist_roll', 'wrist_pitch'];
@@ -148,6 +149,20 @@ const problems = [
           </tbody>
         </table>
       </div>
+    </div>
+  </section>
+
+  <section class="ruled">
+    <div class="wrap">
+      <span class="label">Robot software · simulated</span>
+      <h2>A system that checks its own work.</h2>
+      <p>
+        The arm runs in Gazebo under ros2_control, MoveIt 2 plans the free moves, and a state machine
+        verifies each step: did the fingers close on something, did it come up, did it land where it
+        should. If not, it goes home and tries again. It placed the object in {ros.succeeded} of
+        {ros.trials} random trials, with the object's pose read from the simulator.
+        <a href={href('lab/#ros')}>Watch it recover.</a>
+      </p>
     </div>
   </section>
 
