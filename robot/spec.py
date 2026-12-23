@@ -10,7 +10,7 @@ import yaml
 SPEC_PATH = Path(__file__).with_name("arm.yaml")
 
 KGF_CM_TO_NM = 0.0980665
-UNIT_SCALE = {"m": 1.0, "kg": 1.0, "s": 1.0, "V": 1.0, "kg/m^3": 1.0}
+UNIT_SCALE = {"m": 1.0, "kg": 1.0, "s": 1.0, "V": 1.0, "kg/m^3": 1.0, "kg*m^2": 1.0, "ratio": 1.0}
 UNIT_SCALE |= {"deg": math.pi / 180.0, "kgf_cm": KGF_CM_TO_NM}
 
 #: Joints that move the tool, base to tip.

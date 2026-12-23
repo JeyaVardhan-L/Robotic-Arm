@@ -47,12 +47,22 @@ measure it, put it in the `current` profile of `robot/arm.yaml` and set
 | `joints.wrist_roll.servo` | sg90 | tutorial |
 | `joints.wrist_roll.upper` | 90 deg | assumed |
 | `printing.effective_density` | 620 kg/m^3 | assumed |
+| `servos.mg996r.armature` | 0.001 kg*m^2 | assumed |
+| `servos.mg996r.backlash` | 1.0 deg | assumed |
+| `servos.mg996r.damping_ratio` | 1.0 ratio | assumed |
+| `servos.mg996r.deadband` | 0.5 deg | assumed |
+| `servos.mg996r.full_torque_error` | 5 deg | assumed |
 | `servos.mg996r.height` | 0.0429 m | assumed |
 | `servos.mg996r.length` | 0.0407 m | assumed |
 | `servos.mg996r.mass` | 0.055 kg | datasheet |
 | `servos.mg996r.stall_torque` | 9.4 kgf_cm | datasheet |
 | `servos.mg996r.time_per_60deg` | 0.19 s | datasheet |
 | `servos.mg996r.width` | 0.0197 m | assumed |
+| `servos.sg90.armature` | 0.0002 kg*m^2 | assumed |
+| `servos.sg90.backlash` | 1.5 deg | assumed |
+| `servos.sg90.damping_ratio` | 1.0 ratio | assumed |
+| `servos.sg90.deadband` | 0.5 deg | assumed |
+| `servos.sg90.full_torque_error` | 5 deg | assumed |
 | `servos.sg90.height` | 0.029 m | assumed |
 | `servos.sg90.length` | 0.023 m | assumed |
 | `servos.sg90.mass` | 0.009 kg | datasheet |

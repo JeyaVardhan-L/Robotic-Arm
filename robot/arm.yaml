@@ -60,6 +60,11 @@ profiles:
         length: {value: 0.0407, unit: m, source: assumed, verified: false}
         width: {value: 0.0197, unit: m, source: assumed, verified: false}
         height: {value: 0.0429, unit: m, source: assumed, verified: false}
+        deadband: {value: 0.5, unit: deg, source: assumed, verified: false, note: "the datasheet's 1 us is about 0.1 deg; clones are worse"}
+        full_torque_error: {value: 5, unit: deg, source: assumed, verified: false, note: "position error at which the motor gives stall torque"}
+        backlash: {value: 1.0, unit: deg, source: assumed, verified: false, note: "total play at the output"}
+        damping_ratio: {value: 1.0, unit: ratio, source: assumed, verified: false}
+        armature: {value: 0.001, unit: kg*m^2, source: assumed, verified: false, note: "rotor inertia seen through the gears"}
       sg90:
         stall_torque: {value: 1.8, unit: kgf_cm, source: datasheet, verified: false, note: "at 4.8 V"}
         time_per_60deg: {value: 0.1, unit: s, source: datasheet, verified: false, note: "at 4.8 V, no load"}
@@ -67,6 +72,11 @@ profiles:
         length: {value: 0.023, unit: m, source: assumed, verified: false}
         width: {value: 0.0122, unit: m, source: assumed, verified: false}
         height: {value: 0.029, unit: m, source: assumed, verified: false}
+        deadband: {value: 0.5, unit: deg, source: assumed, verified: false}
+        full_torque_error: {value: 5, unit: deg, source: assumed, verified: false}
+        backlash: {value: 1.5, unit: deg, source: assumed, verified: false}
+        damping_ratio: {value: 1.0, unit: ratio, source: assumed, verified: false}
+        armature: {value: 0.0002, unit: kg*m^2, source: assumed, verified: false}
     gripper:
       horn_radius: {value: 0.012, unit: m, source: assumed, verified: false, note: "servo horn driving the fingers"}
     printing:
