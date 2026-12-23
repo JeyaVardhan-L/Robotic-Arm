@@ -59,12 +59,12 @@ const steps = [
           <span class="note" data-at="finger_left,40,8,0" data-dx="6" data-dy="62">geared gripper</span>
           <svg class="leaders" aria-hidden="true"></svg>
         </div>
-        <figcaption>
-          <span class="caption">Plate I. The arm, generated from its specification.</span>
-          <span class="chips">
-            <button class="chip" type="button" data-build="0" aria-pressed="false">Drawing</button>
-            <button class="chip" type="button" data-build="1" aria-pressed="true">As built</button>
-          </span>
+        <span class="chips looks">
+          <button class="chip" type="button" data-build="0" aria-pressed="false">Drawing</button>
+          <button class="chip" type="button" data-build="1" aria-pressed="true">As built</button>
+        </span>
+        <figcaption class="caption">
+          Plate I. The arm, generated from its specification. Drag to turn it.
         </figcaption>
       </figure>
       <aside class="stamp" aria-label="About this work">
@@ -237,7 +237,7 @@ const steps = [
     align-items: start;
   }
   h1 {
-    font-size: clamp(2.5rem, 4.1vw, 3.8rem);
+    font-size: clamp(2.3rem, 3.5vw, 3.6rem);
     margin-bottom: 22px;
   }
   .dropcap::first-letter {
@@ -252,19 +252,25 @@ const steps = [
     margin-block: 26px;
   }
   .stagebox {
+    position: relative;
     margin: 0;
     min-width: 0;
   }
   .stagebox .view {
-    height: min(620px, 72vh);
+    /* Fits under the masthead on a laptop screen. */
+    height: clamp(400px, calc(100vh - 17vw - 130px), 640px);
     box-shadow: var(--shadow);
   }
+  .looks {
+    position: absolute;
+    z-index: 3;
+    top: 12px;
+    right: 12px;
+  }
+  .looks .chip:not([aria-pressed='true']) {
+    background: var(--parchment);
+  }
   figcaption {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
     padding-top: 14px;
   }
   .caption {

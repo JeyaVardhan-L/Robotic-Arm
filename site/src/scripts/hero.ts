@@ -46,8 +46,7 @@ async function start(host: HTMLElement) {
   // A slow idle motion around the home pose.
   let time = 0;
   const screen = new THREE.Vector3();
-  stage.onFrame((dt) => {
-    time += still ? 0 : dt;
+  const pose = (time: number) => {
     const s = (rate: number, phase = 0) => Math.sin(time * rate + phase);
     const d = Math.PI / 180;
     arm.setPose(
@@ -60,6 +59,18 @@ async function start(host: HTMLElement) {
       ],
       0.02 + 0.014 * s(0.9),
     );
+  };
+  // Centre on everything the idle motion sweeps through, so it never drifts off.
+  const swept: THREE.Vector3[] = [];
+  for (let t = 0; t < 36; t += 1.5) {
+    pose(t);
+    swept.push(...arm.corners());
+  }
+  stage.frame(swept);
+
+  stage.onFrame((dt) => {
+    time += still ? 0 : dt;
+    pose(time);
     for (const note of notes) {
       screen.copy(arm.point(note.link, ...note.at)).project(stage.camera);
       const x = ((screen.x + 1) / 2) * host.clientWidth;

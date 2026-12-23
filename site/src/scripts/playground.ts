@@ -14,6 +14,16 @@ async function start(host: HTMLElement) {
   const stage = createStage(host, { position: [0.4, -0.55, 0.36], target: [0.08, 0, 0.1] });
   const arm = await loadArm(model, document.body.dataset.base!);
   stage.scene.add(arm.group);
+  arm.setPose(model.home, 0.03);
+  // The arm plus the region the target can be dragged through.
+  const reach = [
+    [0.36, 0, 0],
+    [0.34, 0, 0.22],
+    [0.05, 0, 0.36],
+    [0.1, 0.2, 0.1],
+    [0.1, -0.2, 0.1],
+  ].map(([x, y, z]) => new THREE.Vector3(x, y, z));
+  stage.frame([...arm.corners(), ...reach]);
 
   const marker = new THREE.Group();
   const orange = new THREE.MeshBasicMaterial({ color: 0xc03f13, depthTest: false });

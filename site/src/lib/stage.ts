@@ -11,6 +11,8 @@ export interface Stage {
   canvas: HTMLCanvasElement;
   /** Called before each frame with the seconds since the last one. */
   onFrame(callback: (dt: number) => void): void;
+  /** Centre these world points in the view and fit them, now and after resizes. */
+  frame(points: THREE.Vector3[]): void;
 }
 
 export function createStage(
@@ -81,14 +83,48 @@ export function createStage(
     renderer.render(scene, camera);
   };
 
+  let framed: THREE.Vector3[] = [];
+  const fit = () => {
+    if (!framed.length) return;
+    const direction = camera.position.clone().sub(controls.target).normalize();
+    const target = new THREE.Box3().setFromPoints(framed).getCenter(new THREE.Vector3());
+    const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    const seen = new THREE.Box2();
+    const point = new THREE.Vector3();
+    const right = new THREE.Vector3();
+    const up = new THREE.Vector3();
+    let distance = 1;
+    for (let i = 0; i < 12; i++) {
+      camera.position.copy(target).addScaledVector(direction, distance);
+      camera.lookAt(target);
+      camera.updateMatrixWorld();
+      seen.makeEmpty();
+      for (const p of framed) {
+        point.copy(p).project(camera);
+        seen.expandByPoint(new THREE.Vector2(point.x, point.y));
+      }
+      const centre = seen.getCenter(new THREE.Vector2());
+      const size = seen.getSize(new THREE.Vector2());
+      right.setFromMatrixColumn(camera.matrixWorld, 0);
+      up.setFromMatrixColumn(camera.matrixWorld, 1);
+      target
+        .addScaledVector(right, centre.x * distance * tan * camera.aspect)
+        .addScaledVector(up, centre.y * distance * tan);
+      // Leave a small margin on the tighter side.
+      distance *= Math.max(size.x, size.y) / 2 / 0.9;
+    }
+    controls.target.copy(target);
+    camera.position.copy(target).addScaledVector(direction, distance);
+    controls.update();
+  };
+
   new ResizeObserver(() => {
     const { clientWidth: w, clientHeight: h } = host;
     if (!w || !h) return;
     renderer.setSize(w, h);
     camera.aspect = w / h;
-    // Keep the whole arm in view on narrow screens.
-    camera.fov = w < h ? 44 : 32;
     camera.updateProjectionMatrix();
+    fit();
     renderer.render(scene, camera);
   }).observe(host);
 
@@ -103,6 +139,10 @@ export function createStage(
     controls,
     canvas: renderer.domElement,
     onFrame: (callback) => callbacks.push(callback),
+    frame: (points) => {
+      framed = points;
+      fit();
+    },
   };
 }
 

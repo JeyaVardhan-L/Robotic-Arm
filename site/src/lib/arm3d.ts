@@ -39,6 +39,8 @@ export interface ArmView {
   setBuild(t: number): void;
   /** World position of a point given in millimetres in a link's frame. */
   point(link: string, x: number, y: number, z: number): THREE.Vector3;
+  /** World corners of every part's bounding box in the current pose. */
+  corners(): THREE.Vector3[];
 }
 
 export interface ArmOptions {
@@ -70,6 +72,7 @@ export async function loadArm(model: Model, base: string, options: ArmOptions = 
     return material;
   };
 
+  const boxes: [THREE.Object3D, THREE.Box3][] = [];
   const addShape = (parent: THREE.Object3D, shape: THREE.BufferGeometry, material: string) => {
     const edges = new THREE.EdgesGeometry(shape, 24);
     if (options.ghost) {
@@ -82,12 +85,25 @@ export async function loadArm(model: Model, base: string, options: ArmOptions = 
     parent.add(mesh, new THREE.LineSegments(edges, line()));
   };
 
+  const corners = () =>
+    boxes.flatMap(([parent, { min, max }]) =>
+      [0, 1, 2, 3, 4, 5, 6, 7].map((i) =>
+        parent.localToWorld(
+          new THREE.Vector3(i & 1 ? max.x : min.x, i & 2 ? max.y : min.y, i & 4 ? max.z : min.z),
+        ),
+      ),
+    );
+
   for (const link of model.links) links.set(link.name, new THREE.Group());
   await Promise.all(
     model.links.flatMap((link) =>
       link.meshes.map(async (m) =>
-        addShape(links.get(link.name)!, await geometry(`${base}meshes/${m.file}`), m.material),
-      ),
+      {
+        const shape = await geometry(`${base}meshes/${m.file}`);
+        shape.computeBoundingBox();
+        boxes.push([links.get(link.name)!, shape.boundingBox!]);
+        addShape(links.get(link.name)!, shape, m.material);
+      }),
     ),
   );
 
@@ -163,6 +179,7 @@ export async function loadArm(model: Model, base: string, options: ArmOptions = 
   const view: ArmView = {
     group,
     point,
+    corners,
     setPose(q, opening) {
       const key = `${q.map((a) => a.toFixed(4))}|${opening.toFixed(4)}`;
       if (key === previous) return;

@@ -89,6 +89,7 @@ async function start() {
     );
   }
 
+  let shown = -1;
   async function load(name: string, label: string) {
     wanted = name;
     let data = cache.get(name);
@@ -110,6 +111,18 @@ async function start() {
     goal.visible = !!next.place;
     if (next.place) goal.position.set(next.place[0]!, next.place[1]!, 0.001);
     weight.visible = !!next.payload_kg;
+    // Frame the whole recording, not just its first pose.
+    const swept: THREE.Vector3[] = [];
+    const step = Math.max(1, Math.floor(next.q.length / 20));
+    for (let i = 0; i < next.q.length; i += step) {
+      arm.setPose(next.q[i]!, next.opening[i]!);
+      swept.push(...arm.corners());
+      const o = next.object?.[i];
+      if (o) swept.push(new THREE.Vector3(o[0], o[1], o[2]));
+    }
+    if (next.place) swept.push(new THREE.Vector3(next.place[0], next.place[1], 0));
+    stage.frame(swept);
+    shown = -1;
     trace.hidden = !errors.length;
     $('[data-hud="name"]').textContent = label;
     drawTrace();
@@ -117,7 +130,6 @@ async function start() {
 
   const up = new THREE.Vector3(0, 0, 1);
   const axis = new THREE.Vector3();
-  let shown = -1;
   stage.onFrame((dt) => {
     if (!replay) return;
     const last = replay.q.length - 1;

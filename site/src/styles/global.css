@@ -136,6 +136,7 @@ nav {
   gap: 6px 22px;
 }
 nav a {
+  padding-block: 6px;
   text-decoration: none;
   border-bottom: 1px solid transparent;
 }
@@ -153,6 +154,9 @@ nav a[aria-current='page'] {
   margin: 0;
   padding: clamp(12px, 2vw, 28px) clamp(10px, 1.6vw, 24px);
   background: var(--ink);
+  /* The glyph boxes are taller than the banner and would swallow header clicks. */
+  overflow: hidden;
+  pointer-events: none;
 }
 .banner svg {
   display: block;

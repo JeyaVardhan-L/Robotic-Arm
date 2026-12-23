@@ -74,18 +74,14 @@ const experiments = [
   title="Sim lab: four experiments on a simulated robot arm"
   description="Replay servo tracking, payload limits, a controller comparison and randomised pick-and-place in 3D, with the data behind each."
 >
-  <Banner as="h1" text="THE SIM LAB" size={146} label="Sim lab: four experiments you can replay" />
+  <Banner as="h1" text="FOUR EXPERIMENTS, REPLAYED" size={62} label="Sim lab: four experiments, replayed" />
 
   <section class="intro">
     <div class="wrap">
-      <div class="lede">
-        <h2>Four experiments you can replay.</h2>
-        <p>
-          These are the recorded joint angles from the MuJoCo simulations, played back in 3D. Turn
-          the arm, slow it down, scrub to the moment it goes wrong. The orange outline is where it
-          was told to be.
-        </p>
-      </div>
+      <p>
+        Recorded joint angles from my MuJoCo simulations, played back in 3D. Turn the arm, slow it
+        down, scrub to the moment it goes wrong. The orange outline is where it was told to be.
+      </p>
       <div class="chips tabs" role="tablist" aria-label="Experiment">
         {
           experiments.map((e, i) => (
@@ -250,8 +246,10 @@ const experiments = [
   .intro {
     padding-block: 0 22px;
   }
-  .intro .lede {
-    padding-block: 22px;
+  .intro p {
+    max-width: none;
+    padding-block: 12px;
+    margin: 0;
   }
   .tabs {
     border-block: 1px solid var(--ink);
