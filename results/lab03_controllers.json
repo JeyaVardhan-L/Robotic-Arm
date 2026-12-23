@@ -1,0 +1,96 @@
+{
+  "label": "simulated",
+  "seed": 0,
+  "commit": "81e1b7a6a5ed36eda1996ca8bb329602c436e1b2",
+  "uncommitted_changes": true,
+  "source_digest": "6f9f92e0e6a844d3",
+  "python": "3.12.16",
+  "versions": {
+    "mujoco": "4.2.0",
+    "numpy": "2.5.5"
+  },
+  "control_period_s": 0.005,
+  "natural_frequency_rad_s": 25.0,
+  "rows": [
+    {
+      "controller": "servo: position commands",
+      "runs_on_hobby_servo": true,
+      "payload_kg": 0.0,
+      "rms_joint_error_deg": 1.8519175746442826,
+      "rms_tool_error_mm": 16.612660819462644,
+      "max_tool_error_mm": 27.781929798437048
+    },
+    {
+      "controller": "servo: position commands",
+      "runs_on_hobby_servo": true,
+      "payload_kg": 0.05,
+      "rms_joint_error_deg": 2.289566915957408,
+      "rms_tool_error_mm": 24.288549063078875,
+      "max_tool_error_mm": 33.69869214170542
+    },
+    {
+      "controller": "servo: position commands with gravity offset",
+      "runs_on_hobby_servo": true,
+      "payload_kg": 0.0,
+      "rms_joint_error_deg": 1.6367090694390678,
+      "rms_tool_error_mm": 11.13838827425629,
+      "max_tool_error_mm": 24.44657763903976
+    },
+    {
+      "controller": "servo: position commands with gravity offset",
+      "runs_on_hobby_servo": true,
+      "payload_kg": 0.05,
+      "rms_joint_error_deg": 1.9533486404935256,
+      "rms_tool_error_mm": 17.68571949352532,
+      "max_tool_error_mm": 29.08035291772626
+    },
+    {
+      "controller": "torque: PID",
+      "runs_on_hobby_servo": false,
+      "payload_kg": 0.0,
+      "rms_joint_error_deg": 0.7191032470832815,
+      "rms_tool_error_mm": 7.401998386972179,
+      "max_tool_error_mm": 31.256586322626422
+    },
+    {
+      "controller": "torque: PID",
+      "runs_on_hobby_servo": false,
+      "payload_kg": 0.05,
+      "rms_joint_error_deg": 2.1019434145140488,
+      "rms_tool_error_mm": 18.081399426727817,
+      "max_tool_error_mm": 72.83304711572765
+    },
+    {
+      "controller": "torque: PID with gravity compensation",
+      "runs_on_hobby_servo": false,
+      "payload_kg": 0.0,
+      "rms_joint_error_deg": 0.3934873033688105,
+      "rms_tool_error_mm": 3.5997805318952647,
+      "max_tool_error_mm": 9.411899608732869
+    },
+    {
+      "controller": "torque: PID with gravity compensation",
+      "runs_on_hobby_servo": false,
+      "payload_kg": 0.05,
+      "rms_joint_error_deg": 1.7099001227804314,
+      "rms_tool_error_mm": 13.730057732108852,
+      "max_tool_error_mm": 43.240351445504004
+    },
+    {
+      "controller": "torque: computed torque",
+      "runs_on_hobby_servo": false,
+      "payload_kg": 0.0,
+      "rms_joint_error_deg": 0.009715869010926553,
+      "rms_tool_error_mm": 0.049399353090150804,
+      "max_tool_error_mm": 0.12081310744052201
+    },
+    {
+      "controller": "torque: computed torque",
+      "runs_on_hobby_servo": false,
+      "payload_kg": 0.05,
+      "rms_joint_error_deg": 4.050692921423795,
+      "rms_tool_error_mm": 26.58439154529354,
+      "max_tool_error_mm": 32.180944249044074
+    }
+  ]
+}

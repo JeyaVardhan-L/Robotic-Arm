@@ -3,8 +3,10 @@ import trackingPlot from '../../../results/plots/lab01_tracking.svg?url';
 import stepPlot from '../../../results/plots/lab01_step.svg?url';
 import payloadPlot from '../../../results/plots/lab02_payload.svg?url';
 import springPlot from '../../../results/plots/lab02_spring.svg?url';
+import controllersPlot from '../../../results/plots/lab03_controllers.svg?url';
 import lab1 from '../../../results/lab01_step_and_tracking.json';
 import lab2 from '../../../results/lab02_payload_and_spring.json';
+import lab3 from '../../../results/lab03_controllers.json';
 import Lab from '../components/Lab.astro';
 import Figure from '../components/Figure.astro';
 import Clip from '../components/Clip.astro';
@@ -18,7 +20,7 @@ const spring = lab2.spring;
 
 <Base title="Simulation labs: Robotic-Arm" description="MuJoCo experiments on servo behaviour, payload, control and pick-and-place.">
   <h1>Simulation labs</h1>
-  <p class="lead">Two experiments in MuJoCo. All results here are simulated.</p>
+  <p class="lead">Three experiments in MuJoCo. All results here are simulated.</p>
   <p>
     A hobby servo takes a position command and nothing else. I model what happens inside it: a speed
     limit, a deadband, finite stiffness, gear backlash and a torque-speed line. Stall torque and
@@ -73,5 +75,38 @@ const spring = lab2.spring;
     <Figure src={payloadPlot} alt="Joint error against payload for three poses." />
     <Figure src={springPlot} alt="Shoulder torque needed, supplied by the band, and left for the servo." />
     <Clip name="lab02_overload" caption="Commanded to stay stretched out with a 200 g load." />
+  </Lab>
+
+  <Lab
+    title="3. What would better control buy?"
+    question="How much error is control, and how much is hardware?"
+    method="Follow the same path with torque controllers on ideal torque sources limited like the servos, and with position commands on the servo model."
+    limitation="Computed torque uses the very model being simulated, so its result with no payload is a best case that no real arm would reach."
+    command="python -m labs.lab03_controllers"
+  >
+    <p>
+      <strong>A plain hobby servo cannot run PID, gravity compensation or computed torque</strong> as
+      written here, because it does not accept torque commands. It can run position commands, shifted
+      to cancel the expected droop.
+    </p>
+    <div class="table">
+      <table>
+        <thead><tr><th>Controller</th><th>Hobby servo?</th><th>Payload</th><th>RMS tool error</th></tr></thead>
+        <tbody>
+          {
+            lab3.rows.map((row) => (
+              <tr>
+                <td>{row.controller}</td>
+                <td>{row.runs_on_hobby_servo ? 'yes' : 'no'}</td>
+                <td>{row.payload_kg * 1000} g</td>
+                <td>{row.rms_tool_error_mm.toFixed(row.rms_tool_error_mm < 1 ? 2 : 1)} mm</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p>The payload is unknown to every controller.</p>
+    <Figure src={controllersPlot} alt="Bar chart of tool error for each controller." />
   </Lab>
 </Base>
