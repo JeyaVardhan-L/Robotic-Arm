@@ -14,6 +14,10 @@ from numpy.typing import NDArray
 Array = NDArray[np.float64]
 
 
+#: Friction in the finger slides, N s/m. Without it the free fingers wander.
+FINGER_DAMPING = 2.0
+
+
 @dataclass(frozen=True)
 class Cylinder:
     """An upright cylinder standing on the floor, to be picked up."""
@@ -24,6 +28,7 @@ class Cylinder:
     height: float = 0.050
     mass: float = 0.020
     friction: float = 1.0
+    drop: float = 0.0  # starts this far above the floor
 
 
 @dataclass(frozen=True)
@@ -33,6 +38,8 @@ class Scene:
     floor: bool = True
     objects: tuple[Cylinder, ...] = field(default_factory=tuple)
     armature: tuple[float, ...] = (0.0, 0.0, 0.0, 0.0, 0.0)  # reflected rotor inertia, kg m^2
+    #: Fold the armature into the link inertias, as engines without it have to.
+    lumped_armature: bool = False
 
 
 class Simulator(Protocol):

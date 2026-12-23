@@ -8,6 +8,9 @@ requires-python = ">=3.12,<3.13"
 dependencies = ["build123d", "matplotlib", "mujoco", "numpy", "pillow", "pyyaml"]
 
 [dependency-groups]
+coppelia = [
+    "coppeliasim-zmqremoteapi-client==2.0.4",
+]
 dev = ["hypothesis", "mypy", "pin", "pytest", "ruff", "types-pyyaml"]
 
 [tool.uv]
@@ -33,5 +36,8 @@ files = ["armkit", "labs", "robot", "sim", "tests"]
 mypy_path = "ros2_ws/src/arm_app"
 
 [[tool.mypy.overrides]]
-module = ["mujoco", "mujoco.*", "pinocchio", "PIL", "PIL.*"]
+module = [
+    "mujoco", "mujoco.*", "pinocchio", "PIL", "PIL.*",
+    "gz", "gz.*", "coppeliasim_zmqremoteapi_client", "zmq",
+]
 ignore_missing_imports = true
