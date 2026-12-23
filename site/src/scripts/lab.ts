@@ -31,16 +31,16 @@ async function start() {
   cylinder.rotateX(Math.PI / 2);
   const object = new THREE.Mesh(
     cylinder,
-    new THREE.MeshStandardMaterial({ color: 0x35d0a0, roughness: 0.4 }),
+    new THREE.MeshStandardMaterial({ color: 0xc03f13, roughness: 0.4 }),
   );
   object.castShadow = true;
   const goal = new THREE.Mesh(
     new THREE.RingGeometry(0.018, 0.021, 48),
-    new THREE.MeshBasicMaterial({ color: 0xff7a3d, side: THREE.DoubleSide }),
+    new THREE.MeshBasicMaterial({ color: 0x1d1d1b, side: THREE.DoubleSide }),
   );
   const weight = new THREE.Mesh(
     new THREE.SphereGeometry(0.022, 24, 16),
-    new THREE.MeshStandardMaterial({ color: 0xff7a3d, roughness: 0.35, metalness: 0.3 }),
+    new THREE.MeshStandardMaterial({ color: 0x1d1d1b, roughness: 0.35, metalness: 0.3 }),
   );
   stage.scene.add(object, goal, weight);
 
@@ -70,18 +70,18 @@ async function start() {
     const g = trace.getContext('2d')!;
     g.clearRect(0, 0, w, h);
     if (!errors.length) return;
-    const top = Math.max(...errors, 1) * 1.15;
+    const top = Math.max(...errors, 1) * 1.5;
     const x = (i: number) => (i / (errors.length - 1)) * w;
     g.beginPath();
     errors.forEach((e, i) => g.lineTo(x(i), h - (e / top) * h));
-    g.strokeStyle = '#6fd6ff';
+    g.strokeStyle = '#1d1d1b';
     g.lineWidth = 1.5 * devicePixelRatio;
     g.stroke();
     const at = duration() ? time / duration() : 0;
-    g.fillStyle = '#ff7a3d';
+    g.fillStyle = '#c03f13';
     g.fillRect(at * w - devicePixelRatio, 0, 2 * devicePixelRatio, h);
-    g.fillStyle = '#a3c6e6';
-    g.font = `${10 * devicePixelRatio}px "IBM Plex Mono", monospace`;
+    g.fillStyle = '#5b5651';
+    g.font = `${10 * devicePixelRatio}px "Source Serif 4", serif`;
     g.fillText(
       `TOOL ERROR · PEAK ${Math.max(...errors).toFixed(1)} MM`,
       8 * devicePixelRatio,

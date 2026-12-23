@@ -14,8 +14,8 @@ media.add('(prefers-reduced-motion: no-preference)', () => {
   document.fonts.ready.then(() => {
     const title = document.querySelector('[data-split]');
     if (!title) return;
-    const split = SplitText.create(title, { type: 'lines', mask: 'lines' });
-    gsap.from(split.lines, { yPercent: 105, duration: 0.9, stagger: 0.09, ease });
+    const split = SplitText.create(title, { type: 'lines' });
+    gsap.from(split.lines, { y: 28, autoAlpha: 0, duration: 0.9, stagger: 0.09, ease });
   });
 
   if (document.querySelector('[data-reveal]')) gsap.set('[data-reveal]', { autoAlpha: 0, y: 24 });

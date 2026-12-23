@@ -54,7 +54,7 @@ export async function loadArm(model: Model, base: string, options: ArmOptions = 
   const meshes: THREE.Mesh[] = [];
 
   const ghostLine = new THREE.LineBasicMaterial({
-    color: 0xff9a62,
+    color: 0xc03f13,
     transparent: true,
     opacity: 0.55,
   });
@@ -65,7 +65,7 @@ export async function loadArm(model: Model, base: string, options: ArmOptions = 
     return material;
   };
   const line = () => {
-    const material = new THREE.LineBasicMaterial({ color: 0xdcefff, transparent: true });
+    const material = new THREE.LineBasicMaterial({ color: 0x1d1d1b, transparent: true });
     lines.push(material);
     return material;
   };
@@ -204,7 +204,7 @@ export async function loadArm(model: Model, base: string, options: ArmOptions = 
         m.opacity = t;
         m.depthWrite = t > 0.5;
       }
-      for (const m of lines) m.opacity = THREE.MathUtils.lerp(0.95, 0.16, t);
+      for (const m of lines) m.opacity = THREE.MathUtils.lerp(0.95, 0.12, t);
       for (const mesh of meshes) mesh.castShadow = t > 0.5;
     },
   };

@@ -12,9 +12,10 @@
     "test": "esbuild test/robot.test.ts --bundle --platform=node --format=esm --log-level=warning --outfile=.test/robot.mjs && node --test .test/robot.mjs"
   },
   "dependencies": {
-    "@fontsource/caveat": "5.3.1",
-    "@fontsource/ibm-plex-mono": "5.3.2",
-    "@fontsource/space-grotesk": "5.3.1",
+    "@fontsource/bodoni-moda": "5.3.1",
+    "@fontsource/pirata-one": "5.3.1",
+    "@fontsource/playfair-display": "5.3.1",
+    "@fontsource/source-serif-4": "5.3.2",
     "astro": "7.4.1",
     "gsap": "3.15.1",
     "three": "0.188.0"

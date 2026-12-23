@@ -1,0 +1,17 @@
+---
+// One line of poster type stretched to the full width, like a woodblock masthead.
+interface Props {
+  text: string;
+  size: number;
+  as?: 'h1' | 'h2' | 'div';
+  label?: string;
+}
+const { text, size, as: Tag = 'h2', label = text } = Astro.props;
+const height = Math.round(size * 0.77);
+---
+
+<Tag class="banner" aria-label={Tag === 'div' ? undefined : label} aria-hidden={Tag === 'div'}>
+  <svg viewBox={`0 0 1000 ${height}`} aria-hidden="true">
+    <text x="0" y={height - size * 0.02} font-size={size} textLength="1000" lengthAdjust="spacingAndGlyphs">{text}</text>
+  </svg>
+</Tag>

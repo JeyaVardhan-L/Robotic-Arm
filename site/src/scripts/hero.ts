@@ -10,7 +10,7 @@ const model = modelJson as unknown as Model;
 const host = document.getElementById('hero-view');
 
 async function start(host: HTMLElement) {
-  const stage = createStage(host, { position: [0.25, -0.47, 0.25], target: [0.065, 0, 0.125] });
+  const stage = createStage(host, { position: [0.28, -0.53, 0.27], target: [0.075, 0, 0.12] });
   const arm = await loadArm(model, document.body.dataset.base!);
   stage.scene.add(arm.group);
   const still = reducedMotion();

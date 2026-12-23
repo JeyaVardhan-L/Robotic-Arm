@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import Banner from '../components/Banner.astro';
 import Base from '../layouts/Base.astro';
 import workspaceSvg from '../../../results/plots/workspace.svg';
 import ik from '../../../results/ik_benchmark.json';
@@ -39,19 +40,22 @@ const problems = [
   title="Engineering: inverse kinematics, dynamics and verification"
   description="How the arm is modelled: closed-form inverse kinematics for five joints, a torque budget, the reachable workspace and independent checks."
 >
+  <Banner as="h1" text="ENGINEERING" size={146} label="Engineering: the reasoning behind the arm" />
+
   <section class="intro">
     <div class="wrap">
-      <span class="eyebrow">Engineering notes</span>
-      <h1 data-split>The reasoning behind the arm.</h1>
-      <p>
-        Written from scratch in NumPy, with other libraries used only to check it.{' '}
-        <a href={`${repo}/blob/main/docs/derivations.md`}>Full derivations</a>.
-      </p>
+      <div class="lede">
+        <h2>The reasoning behind the arm.</h2>
+        <p>
+          Written from scratch in NumPy, with other libraries used only to check it.{' '}
+          <a href={`${repo}/blob/main/docs/derivations.md`}>Full derivations</a>.
+        </p>
+      </div>
       <div class="cards">
         {
           problems.map((p, i) => (
             <article class="card" data-reveal>
-              <span class="label">Problem 0{i + 1}</span>
+              <span class="label">Problem {i + 1}</span>
               <h3>{p.title}</h3>
               <p>{p.body}</p>
             </article>
@@ -61,10 +65,10 @@ const problems = [
     </div>
   </section>
 
-  <section class="band">
+  <section class="ruled">
     <div class="wrap two">
       <div>
-        <span class="eyebrow">Inverse kinematics</span>
+        <span class="label">Inverse kinematics</span>
         <h2>Two solvers, measured.</h2>
         <p>
           The closed form is exact and fast. The iterative solver exists for geometry the closed form
@@ -96,7 +100,7 @@ const problems = [
   <section>
     <div class="wrap two">
       <div>
-        <span class="eyebrow">Workspace</span>
+        <span class="label">Workspace</span>
         <h2>Where it can actually work.</h2>
         <p>
           Pointing forward the arm covers {workspace.directions['pointing forward'].reachable_area_cm2} cm² of
@@ -105,16 +109,16 @@ const problems = [
         </p>
         <p class="label">calculated · ignores self-collision</p>
       </div>
-      <figure class="plot card corner">
+      <figure class="plot">
         <Image src={workspaceSvg} alt="Side view of the region the grasp point can reach, pointing forward and pointing down." />
       </figure>
     </div>
   </section>
 
-  <section class="band">
+  <section class="ruled">
     <div class="wrap two">
       <div>
-        <span class="eyebrow">Torque budget</span>
+        <span class="label">Torque budget</span>
         <h2>The shoulder is the limit.</h2>
         <p>
           Worst holding torque over {torque.poses.toLocaleString('en-US')} poses, as a share of each
@@ -149,7 +153,7 @@ const problems = [
 
   <section>
     <div class="wrap">
-      <span class="eyebrow">Verification</span>
+      <span class="label">Verification</span>
       <h2>Why the numbers can be trusted, and how far.</h2>
       <div class="cards checks">
         <article class="card" data-reveal>
@@ -171,50 +175,49 @@ const problems = [
 
 <style>
   .intro {
-    padding-block: 56px 72px;
-  }
-  h1 {
-    margin-bottom: 20px;
+    padding-block: 0 43px;
   }
   h2 {
-    margin-bottom: 20px;
+    margin-bottom: 17px;
   }
-  .cards {
-    margin-top: 36px;
+  .lede h2 {
+    margin: 0;
   }
   article h3 {
     margin: 10px 0 12px;
-    font-size: 1.25rem;
   }
   article p {
     margin: 0;
-    font-size: 13.5px;
+  }
+  .ruled,
+  section:not(.intro) {
+    border-top: 1px solid var(--ink);
   }
   .two {
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    gap: 40px;
+    gap: 43px;
     align-items: center;
   }
   .plot {
     margin: 0;
-    padding: 16px;
-    background: var(--deep);
   }
-  /* The plot is drawn dark on white by the lab script; invert it for the sheet. */
+  /* The plot is drawn on white; multiplying lets the paper show through. */
   .plot :global(img) {
     display: block;
     width: 100%;
     height: auto;
-    filter: invert(1) hue-rotate(180deg);
-    mix-blend-mode: screen;
+    mix-blend-mode: multiply;
   }
   td.over {
-    color: var(--accent);
-    font-weight: 500;
+    color: var(--ember);
+    font-weight: 400;
+  }
+  .checks {
+    margin-top: 29px;
   }
   .checks p {
-    margin-top: 10px;
+    margin-top: 12px;
   }
   @media (max-width: 900px) {
     .two {

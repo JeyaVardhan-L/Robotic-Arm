@@ -16,14 +16,14 @@ async function start(host: HTMLElement) {
   stage.scene.add(arm.group);
 
   const marker = new THREE.Group();
-  const orange = new THREE.MeshBasicMaterial({ color: 0xff7a3d, depthTest: false });
+  const orange = new THREE.MeshBasicMaterial({ color: 0xc03f13, depthTest: false });
   const ball = new THREE.Mesh(new THREE.SphereGeometry(0.008, 20, 14), orange);
   const ring = new THREE.Mesh(new THREE.TorusGeometry(0.018, 0.0012, 8, 48), orange);
   marker.add(ball, ring);
   marker.renderOrder = ball.renderOrder = ring.renderOrder = 10;
   const drop = new THREE.Line(
     new THREE.BufferGeometry(),
-    new THREE.LineDashedMaterial({ color: 0xff7a3d, dashSize: 0.008, gapSize: 0.006 }),
+    new THREE.LineDashedMaterial({ color: 0xc03f13, dashSize: 0.008, gapSize: 0.006 }),
   );
   stage.scene.add(marker, drop);
 
@@ -118,7 +118,7 @@ async function start(host: HTMLElement) {
     holdingTorque(model, q, +inputs.m.value / 1000).forEach((torque, i) => {
       const share = Math.abs(torque) / joints[i]!.effort;
       meters[i]!.style.transform = `scaleX(${Math.min(1, share)})`;
-      meters[i]!.style.background = share > SAFE ? 'var(--accent)' : 'var(--cyan)';
+      meters[i]!.style.background = share > SAFE ? 'var(--ember)' : 'var(--ink)';
       values[i]!.textContent = `${Math.round(share * 100)}%`;
     });
   });

@@ -60,15 +60,15 @@ export function createStage(
 
   const floor = new THREE.Mesh(
     new THREE.PlaneGeometry(2, 2),
-    new THREE.ShadowMaterial({ opacity: 0.28 }),
+    new THREE.ShadowMaterial({ opacity: 0.22 }),
   );
   floor.receiveShadow = true;
   scene.add(floor);
-  const grid = new THREE.GridHelper(0.8, 16, 0x8fc4ee, 0x8fc4ee);
+  const grid = new THREE.GridHelper(0.8, 16, 0x1d1d1b, 0x1d1d1b);
   grid.rotation.x = Math.PI / 2;
   const gridMaterial = grid.material as THREE.LineBasicMaterial;
   gridMaterial.transparent = true;
-  gridMaterial.opacity = 0.22;
+  gridMaterial.opacity = 0.16;
   scene.add(grid);
 
   const callbacks: ((dt: number) => void)[] = [];

@@ -1,4 +1,5 @@
 ---
+import Banner from '../components/Banner.astro';
 import Base from '../layouts/Base.astro';
 import servo from '../../../results/lab01_step_and_tracking.json';
 import load from '../../../results/lab02_payload_and_spring.json';
@@ -73,15 +74,18 @@ const experiments = [
   title="Sim lab: four experiments on a simulated robot arm"
   description="Replay servo tracking, payload limits, a controller comparison and randomised pick-and-place in 3D, with the data behind each."
 >
+  <Banner as="h1" text="THE SIM LAB" size={146} label="Sim lab: four experiments you can replay" />
+
   <section class="intro">
     <div class="wrap">
-      <span class="eyebrow">Sim lab · MuJoCo</span>
-      <h1 data-split>Four experiments you can replay.</h1>
-      <p>
-        These are the recorded joint angles from the simulations, played back in 3D. Turn the arm,
-        slow it down, scrub to the moment it goes wrong. The orange outline is where it was told to
-        be.
-      </p>
+      <div class="lede">
+        <h2>Four experiments you can replay.</h2>
+        <p>
+          These are the recorded joint angles from the MuJoCo simulations, played back in 3D. Turn
+          the arm, slow it down, scrub to the moment it goes wrong. The orange outline is where it
+          was told to be.
+        </p>
+      </div>
       <div class="chips tabs" role="tablist" aria-label="Experiment">
         {
           experiments.map((e, i) => (
@@ -104,7 +108,7 @@ const experiments = [
 
   <div class="wrap bench">
     <div class="player">
-      <div class="view framed corner" id="lab-view">
+      <div class="view framed" id="lab-view">
         <div class="hud label">
           <span data-hud="name"></span>
           <span data-hud="error"></span>
@@ -244,23 +248,18 @@ const experiments = [
 
 <style>
   .intro {
-    padding-block: 28px 20px;
+    padding-block: 0 22px;
   }
-  h1 {
-    margin-bottom: 10px;
-    font-size: clamp(2rem, 3.6vw, 3rem);
-  }
-  .intro p {
-    margin: 0;
-    max-width: 90ch;
-    font-size: 13.5px;
+  .intro .lede {
+    padding-block: 22px;
   }
   .tabs {
-    margin-top: 18px;
+    border-block: 1px solid var(--ink);
+    padding-block: 12px;
   }
   .tabs .chip {
-    padding: 10px 18px;
-    font-size: 13px;
+    padding: 9px 18px;
+    font-size: 17px;
   }
   .bench {
     display: grid;
@@ -271,12 +270,12 @@ const experiments = [
   }
   .player {
     position: sticky;
-    top: 76px;
+    top: 14px;
     display: grid;
     gap: 12px;
   }
   .view {
-    height: min(620px, calc(100vh - 240px));
+    height: min(640px, calc(100vh - 170px));
   }
   .hud {
     position: absolute;
@@ -289,15 +288,14 @@ const experiments = [
     pointer-events: none;
   }
   .hud span:last-child {
-    color: var(--accent);
+    color: var(--ember);
     font-variant-numeric: tabular-nums;
   }
   .trace {
     width: 100%;
     height: 72px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--deep);
+    border: 1px solid var(--ink);
+    background: var(--parchment);
     cursor: ew-resize;
     touch-action: none;
   }
@@ -327,13 +325,20 @@ const experiments = [
     display: none;
   }
   article h2 {
-    font-size: 1.7rem;
+    font-size: 2rem;
+  }
+  .bar i:not(.hot) {
+    background: var(--charcoal);
   }
   article p {
     margin: 0;
-    font-size: 13.5px;
+    font-size: 16px;
   }
   article b {
+    font-weight: 400;
+    font-style: italic;
+  }
+  article .label {
     color: var(--ink);
   }
   .bar b {
@@ -350,7 +355,7 @@ const experiments = [
     align-content: start;
   }
   .run {
-    border-top: 1px dashed var(--line);
+    border-top: 1px solid var(--ink);
     padding-top: 14px;
     text-transform: none;
     letter-spacing: 0;
