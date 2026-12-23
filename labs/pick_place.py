@@ -14,7 +14,6 @@ from armkit.ik_analytic import solve
 from armkit.model import Arm, Array
 from armkit.trajectory import plan
 from sim.base import Cylinder, Scene, Simulator
-from sim.mujoco import MujocoSimulator
 from sim.rollout import Observer
 from sim.servo import FRAME_S, ServoBank, ServoParams
 
@@ -191,7 +190,11 @@ def execute(
     except Unreachable:
         return Outcome("unreachable")
     actual = vary(params, trial)
-    sim = sim or MujocoSimulator(make_scene(trial, actual))
+    if sim is None:
+        # Imported here so that other engines can run under a Python without MuJoCo.
+        from sim.mujoco import MujocoSimulator
+
+        sim = MujocoSimulator(make_scene(trial, actual))
     sim.reset(arm.home)
     bank = ServoBank(actual, arm.home)
     start = np.array([trial.pick[0], trial.pick[1]])
