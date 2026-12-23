@@ -29,7 +29,7 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["armkit", "labs", "robot", "tests"]
+files = ["armkit", "labs", "robot", "sim", "tests"]
 
 [[tool.mypy.overrides]]
 module = ["mujoco", "mujoco.*", "pinocchio", "PIL", "PIL.*"]
