@@ -4,9 +4,11 @@ import stepPlot from '../../../results/plots/lab01_step.svg?url';
 import payloadPlot from '../../../results/plots/lab02_payload.svg?url';
 import springPlot from '../../../results/plots/lab02_spring.svg?url';
 import controllersPlot from '../../../results/plots/lab03_controllers.svg?url';
+import failuresPlot from '../../../results/plots/lab04_failures.svg?url';
 import lab1 from '../../../results/lab01_step_and_tracking.json';
 import lab2 from '../../../results/lab02_payload_and_spring.json';
 import lab3 from '../../../results/lab03_controllers.json';
+import lab4 from '../../../results/lab04_pick_and_place.json';
 import Lab from '../components/Lab.astro';
 import Figure from '../components/Figure.astro';
 import Clip from '../components/Clip.astro';
@@ -14,13 +16,16 @@ import Base from '../layouts/Base.astro';
 
 const ideal = lab1.tracking['ideal gears'];
 const real = lab1.tracking['with deadband and backlash'];
+const gravityOffset = lab4.conditions['with gravity offset'];
+const plain = lab4.conditions['position commands only'];
 const pct = (x: number) => `${(100 * x).toFixed(0)}%`;
+const interval = (c: typeof plain) => `${pct(c.interval_95[0]!)} to ${pct(c.interval_95[1]!)}`;
 const spring = lab2.spring;
 ---
 
 <Base title="Simulation labs: Robotic-Arm" description="MuJoCo experiments on servo behaviour, payload, control and pick-and-place.">
   <h1>Simulation labs</h1>
-  <p class="lead">Three experiments in MuJoCo. All results here are simulated.</p>
+  <p class="lead">Four experiments in MuJoCo. All results here are simulated.</p>
   <p>
     A hobby servo takes a position command and nothing else. I model what happens inside it: a speed
     limit, a deadband, finite stiffness, gear backlash and a torque-speed line. Stall torque and
@@ -108,5 +113,33 @@ const spring = lab2.spring;
     </div>
     <p>The payload is unknown to every controller.</p>
     <Figure src={controllersPlot} alt="Bar chart of tool error for each controller." />
+  </Lab>
+
+  <Lab
+    title="4. Pick-and-place under uncertainty"
+    question="How often does it work when nothing is exactly as expected?"
+    method={`${gravityOffset.trials} trials with random positions, object mass and friction, sensing error and servo parameters. No feedback from the object: the arm moves to where it thinks the object is.`}
+    limitation="One object shape, a flat floor, no self-collision, and a gripper modelled as a force-limited slide, not a servo linkage."
+    command="python -m labs.lab04_pick_and_place"
+  >
+    <div class="grid">
+      <div class="card stat">
+        <strong>{pct(gravityOffset.success_rate)}</strong>
+        success with gravity offset (95% interval {interval(gravityOffset)})
+      </div>
+      <div class="card stat">
+        <strong>{pct(plain.success_rate)}</strong>
+        success with plain position commands (95% interval {interval(plain)})
+      </div>
+    </div>
+    <p>
+      This is not a reliable pick-and-place. The most common failure is knocking the object over, and
+      with the gravity offset {gravityOffset.knocked_over_during.descend} of
+      {' '}{gravityOffset.outcomes['knocked over while approaching']} knock-overs happen during the final
+      descent: the fingers have only 10 mm to spare on each side and nothing corrects the position.
+    </p>
+    <Figure src={failuresPlot} alt="Bar chart of failure causes for both conditions." />
+    <Clip name="lab04_success" caption="A successful trial." />
+    <Clip name="lab04_failure" caption={`A failed trial: ${lab4.recorded_failure}.`} />
   </Lab>
 </Base>

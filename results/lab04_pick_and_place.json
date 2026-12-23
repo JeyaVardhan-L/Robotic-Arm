@@ -1,0 +1,59 @@
+{
+  "label": "simulated",
+  "seed": 0,
+  "commit": "8c480439b8c0ddea2b247be3e5e9700e3f2b233a",
+  "uncommitted_changes": true,
+  "source_digest": "113aef289138b4da",
+  "python": "3.12.16",
+  "versions": {
+    "mujoco": "4.2.0",
+    "numpy": "2.5.5"
+  },
+  "recorded_failure": "dropped while carrying",
+  "conditions": {
+    "with gravity offset": {
+      "trials": 300,
+      "successes": 168,
+      "success_rate": 0.56,
+      "interval_95": [
+        0.5034220379912525,
+        0.6150608054381704
+      ],
+      "outcomes": {
+        "success": 168,
+        "unreachable": 0,
+        "knocked over while approaching": 56,
+        "missed grasp": 34,
+        "dropped while carrying": 17,
+        "toppled when released": 19,
+        "placed off target": 6
+      },
+      "knocked_over_during": {
+        "descend": 56
+      },
+      "median_place_error_mm": 3.174132005059912
+    },
+    "position commands only": {
+      "trials": 300,
+      "successes": 122,
+      "success_rate": 0.4066666666666667,
+      "interval_95": [
+        0.35260175945134964,
+        0.4630915952139927
+      ],
+      "outcomes": {
+        "success": 122,
+        "unreachable": 0,
+        "knocked over while approaching": 67,
+        "missed grasp": 61,
+        "dropped while carrying": 19,
+        "toppled when released": 16,
+        "placed off target": 15
+      },
+      "knocked_over_during": {
+        "descend": 67
+      },
+      "median_place_error_mm": 3.150374282650693
+    }
+  }
+}

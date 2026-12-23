@@ -16,6 +16,23 @@ later replaced the motors, controller and other parts.
 The software in this repository was written now, years after the build. See
 [CREDITS.md](CREDITS.md).
 
+## What works, and what does not yet
+
+Done: the robot specification and generated models; forward and inverse
+kinematics, dynamics and trajectory planning; and four MuJoCo experiments on
+servo behaviour, payload, control and pick-and-place. The figures are on the
+website and in `results/`.
+
+Not done: ROS 2, MoveIt, Gazebo, CoppeliaSim, firmware, a hardware interface
+and vision.
+
+Limitations worth knowing before reading any result:
+
+- No dimension, servo parameter or result has been checked against the real arm.
+- Deadband, stiffness, backlash and rotor inertia of the servos are assumptions.
+- The arm does not collide with itself in simulation.
+- Open-loop pick-and-place in simulation fails often; see lab 4.
+
 ## How to read the numbers
 
 Every number comes from a script in this repository, and every result is
@@ -38,6 +55,7 @@ Needs [uv](https://docs.astral.sh/uv/), Node 22 and `make`.
 make setup
 make test
 make site       # build the website
+make labs       # rerun every experiment (needs EGL and ffmpeg)
 make generate   # rebuild URDF, MJCF, meshes and website model from robot/arm.yaml
 ```
 
@@ -47,4 +65,8 @@ make generate   # rebuild URDF, MJCF, meshes and website model from robot/arm.ya
 | --- | --- |
 | `robot/arm.yaml` | The one place dimensions, limits and servo data are written |
 | `robot/` | Parametric CAD and the generators; output in `robot/generated/` |
+| `armkit/` | Kinematics, dynamics, trajectories and control, written with NumPy |
+| `sim/` | Simulator interface, MuJoCo adapter, hobby servo model |
 | `labs/` | Experiments that write to `results/` |
+| `results/` | Data, plots and clips, with seed, versions and commit |
+| `docs/` | [Derivations](docs/derivations.md), decisions, [hardware to-do](docs/hardware-todo.md) |
