@@ -1,6 +1,6 @@
 UV := uv run --frozen
 
-.PHONY: setup lint types test generate check-generated labs vectors site ros-build
+.PHONY: setup lint types test generate check-generated labs vectors site ros-build ros-test
 
 setup:
 	uv sync --frozen
@@ -49,3 +49,10 @@ ROS_SETUP ?= /opt/ros/lyrical/setup.bash
 # Build the ROS 2 workspace against the system Python (not the uv environment).
 ros-build:
 	bash -c 'source $(ROS_SETUP) && cd ros2_ws && colcon build --symlink-install'
+
+# Headless launch tests against Gazebo, with the output kept in ros2_ws/log.
+ros-test: ros-build
+	bash -c 'set -o pipefail; source $(ROS_SETUP) && source ros2_ws/install/setup.bash && \
+	  mkdir -p ros2_ws/log && \
+	  for t in motion demo; do launch_test ros2_ws/src/arm_app/test/test_$$t.py || exit 1; done \
+	  2>&1 | tee ros2_ws/log/ros-test.log'
