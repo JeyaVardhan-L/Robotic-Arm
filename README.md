@@ -70,6 +70,8 @@ source /opt/ros/lyrical/setup.bash && source ros2_ws/install/setup.bash
 ros2 launch arm_description view.launch.py   # RViz with a slider per joint
 ros2 launch arm_bringup sim.launch.py        # Gazebo with ros2_control; gui:=false for no window
 ros2 launch arm_moveit move_group.launch.py rviz:=true   # MoveIt, with the simulation running
+ros2 launch arm_app demo.launch.py           # everything, then pick and place
+ros2 launch arm_app demo.launch.py fault_offset_m:=0.03   # watch it recover
 ```
 
 ## Layout

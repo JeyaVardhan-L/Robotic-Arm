@@ -15,7 +15,7 @@ package = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
+pythonpath = [".", "ros2_ws/src/arm_app"]
 addopts = "-q"
 
 [tool.ruff]
@@ -30,6 +30,7 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 python_version = "3.12"
 strict = true
 files = ["armkit", "labs", "robot", "sim", "tests"]
+mypy_path = "ros2_ws/src/arm_app"
 
 [[tool.mypy.overrides]]
 module = ["mujoco", "mujoco.*", "pinocchio", "PIL", "PIL.*"]

@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>arm_app</name>
+  <version>0.4.0</version>
+  <description>Pick-and-place with checks and recovery, on MoveIt and Gazebo</description>
+  <maintainer email="JeyaVardhan-L@users.noreply.github.com">JeyaVardhan-L</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>ament_cmake_python</buildtool_depend>
+  <exec_depend>arm_bringup</exec_depend>
+  <exec_depend>arm_moveit</exec_depend>
+  <exec_depend>control_msgs</exec_depend>
+  <exec_depend>moveit_msgs</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
