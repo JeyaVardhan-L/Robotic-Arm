@@ -1,0 +1,166 @@
+{
+  "label": "simulated",
+  "seed": 0,
+  "commit": "16612cc3037fd4f1c5fc9fbd4251be6a6fce484f",
+  "uncommitted_changes": true,
+  "source_digest": "006bb155e4703ae4",
+  "python": "3.12.16",
+  "versions": {
+    "mujoco": "4.2.0",
+    "numpy": "2.5.5"
+  },
+  "engines": {
+    "mujoco": {
+      "timestep_ms": {
+        "0.5": {
+          "rms_tool_error_mm": 14.980045168256204,
+          "energy_J": 4.201942332033371,
+          "drop_penetration_mm": 3.066359946132972,
+          "pick_successes": 17,
+          "pick_trials": 20
+        },
+        "1.0": {
+          "rms_tool_error_mm": 14.805802936158962,
+          "energy_J": 4.448700273366275,
+          "drop_penetration_mm": 2.997397560213541,
+          "pick_successes": 15,
+          "pick_trials": 20
+        },
+        "2.0": {
+          "rms_tool_error_mm": 14.207491048333814,
+          "energy_J": 5.2994909328013176,
+          "drop_penetration_mm": 3.252519485287195,
+          "pick_successes": 17,
+          "pick_trials": 20
+        },
+        "4.0": {
+          "rms_tool_error_mm": 13.85887260763324,
+          "energy_J": 7.801400801009395,
+          "drop_penetration_mm": 2.205935727252077,
+          "pick_successes": 16,
+          "pick_trials": 20
+        }
+      },
+      "friction_successes": {
+        "0.3": 29,
+        "0.5": 26,
+        "0.8": 27,
+        "1.2": 26
+      },
+      "friction_trials": 40,
+      "solver": {
+        "implicitfast, elliptic": {
+          "rms_tool_error_mm": 14.805802936158962,
+          "energy_J": 4.448700273366275,
+          "drop_penetration_mm": 2.997397560213541,
+          "pick_successes": 15,
+          "pick_trials": 20
+        },
+        "implicitfast, pyramidal": {
+          "rms_tool_error_mm": 14.805802936158962,
+          "energy_J": 4.448700273366275,
+          "drop_penetration_mm": 2.929186661675756,
+          "pick_successes": 11,
+          "pick_trials": 20
+        },
+        "euler, elliptic": {
+          "rms_tool_error_mm": 14.805802936158962,
+          "energy_J": 4.448700273366275,
+          "drop_penetration_mm": 2.997397560213541,
+          "pick_successes": 14,
+          "pick_trials": 20
+        },
+        "euler, pyramidal": {
+          "rms_tool_error_mm": 14.805802936158962,
+          "energy_J": 4.448700273366275,
+          "drop_penetration_mm": 2.9291866616757147,
+          "pick_successes": 13,
+          "pick_trials": 20
+        },
+        "rk4, elliptic": {
+          "rms_tool_error_mm": 14.784700728154304,
+          "energy_J": 4.442715462523032,
+          "drop_penetration_mm": 3.1994594408668933,
+          "pick_successes": 13,
+          "pick_trials": 20
+        },
+        "rk4, pyramidal": {
+          "rms_tool_error_mm": 14.784700728154304,
+          "energy_J": 4.442715462523032,
+          "drop_penetration_mm": 3.1320403958955794,
+          "pick_successes": 12,
+          "pick_trials": 20
+        }
+      },
+      "contact_time_ms": {
+        "4.0": {
+          "rms_tool_error_mm": 14.805802936158962,
+          "energy_J": 4.448700273366275,
+          "drop_penetration_mm": 0.45392657860061913,
+          "pick_successes": 14,
+          "pick_trials": 20
+        },
+        "10.0": {
+          "rms_tool_error_mm": 14.805802936158962,
+          "energy_J": 4.448700273366275,
+          "drop_penetration_mm": 1.4057339764968342,
+          "pick_successes": 15,
+          "pick_trials": 20
+        },
+        "20.0": {
+          "rms_tool_error_mm": 14.805802936158962,
+          "energy_J": 4.448700273366275,
+          "drop_penetration_mm": 2.997397560213541,
+          "pick_successes": 15,
+          "pick_trials": 20
+        },
+        "40.0": {
+          "rms_tool_error_mm": 14.805802936158962,
+          "energy_J": 4.448700273366275,
+          "drop_penetration_mm": 6.207937842449666,
+          "pick_successes": 5,
+          "pick_trials": 20
+        }
+      }
+    },
+    "gazebo": {
+      "timestep_ms": {
+        "0.5": {
+          "rms_tool_error_mm": 14.961830430294066,
+          "energy_J": 4.294897176770594,
+          "drop_penetration_mm": 0.03274999999999459,
+          "pick_successes": 15,
+          "pick_trials": 20
+        },
+        "1.0": {
+          "rms_tool_error_mm": 14.790448420234908,
+          "energy_J": 4.664805550544706,
+          "drop_penetration_mm": 0.14299999999999036,
+          "pick_successes": 17,
+          "pick_trials": 20
+        },
+        "2.0": {
+          "rms_tool_error_mm": 14.194559530243895,
+          "energy_J": 5.792265951927486,
+          "drop_penetration_mm": 0.819200000000006,
+          "pick_successes": 19,
+          "pick_trials": 20
+        },
+        "4.0": {
+          "rms_tool_error_mm": 14.040187040946671,
+          "energy_J": 14.654583613966654,
+          "drop_penetration_mm": 0.34879999999999634,
+          "pick_successes": 9,
+          "pick_trials": 20
+        }
+      },
+      "friction_successes": {
+        "0.3": 27,
+        "0.5": 28,
+        "0.8": 27,
+        "1.2": 30
+      },
+      "friction_trials": 40
+    }
+  }
+}
