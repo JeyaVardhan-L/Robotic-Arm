@@ -1,0 +1,97 @@
+---
+// The same three trials, filmed by each simulator's own camera.
+import index from '../../../results/sim_replays.json';
+import { href } from '../lib/site';
+
+const engines = [
+  { id: 'mujoco', name: 'MuJoCo' },
+  { id: 'gazebo', name: 'Gazebo' },
+  { id: 'coppelia-bullet', name: 'CoppeliaSim' },
+] as const;
+const titles: Record<string, string> = {
+  '4': 'Only MuJoCo knocks it over',
+  '1': 'Only Gazebo lets it topple',
+  '0': 'All three place it',
+};
+const rows = ['4', '1', '0'].map((n) => ({
+  n,
+  title: titles[n]!,
+  outcomes: index.trials[n as keyof typeof index.trials],
+}));
+---
+
+<section class="ruled" id="footage">
+  <div class="wrap">
+    <span class="label">Footage · simulated</span>
+    <h2>Straight from the simulators’ cameras.</h2>
+    <p>
+      Each clip was rendered by the engine that ran the physics, with the same arm model, commands and
+      camera position. These are recordings of the simulators, not of the real arm.
+    </p>
+    {
+      rows.map((row) => (
+        <div class="row">
+          <h3>{row.title}</h3>
+          <div class="clips">
+            {engines.map((e) => (
+              <figure>
+                <video
+                  src={href(`footage/${e.id}_${row.n}.mp4`)}
+                  poster={href(`footage/${e.id}_${row.n}.jpg`)}
+                  width="640"
+                  height="480"
+                  muted
+                  loop
+                  playsinline
+                  controls
+                  preload="none"
+                  data-clip
+                  aria-label={`${e.name}, trial ${row.n}: ${row.outcomes[e.id]}`}
+                />
+                <figcaption>
+                  <b>{e.name}</b> {row.outcomes[e.id]}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .row {
+    margin-top: 28px;
+  }
+  h3 {
+    margin: 0 0 10px;
+  }
+  .clips {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  figure {
+    margin: 0;
+  }
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--ink);
+  }
+  figcaption {
+    padding-top: 6px;
+    font-size: 15px;
+  }
+  figcaption b {
+    font-weight: 600;
+    margin-right: 6px;
+  }
+  @media (max-width: 700px) {
+    .clips {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

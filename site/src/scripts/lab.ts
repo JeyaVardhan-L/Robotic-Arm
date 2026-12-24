@@ -16,7 +16,23 @@ interface Replay {
   place?: number[];
   payload_kg?: number;
   outcome?: string;
+  /** Several engines' versions of one trial, drawn side by side. */
+  runs?: Run[];
 }
+
+interface Run {
+  engine: string;
+  outcome: string;
+  q: number[][];
+  opening: number[];
+  object: number[][];
+}
+
+const ENGINE_NAMES: Record<string, string> = {
+  mujoco: 'MuJoCo',
+  gazebo: 'Gazebo',
+  'coppelia-bullet': 'CoppeliaSim',
+};
 
 const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector(s) as unknown as T;
 
@@ -43,6 +59,23 @@ async function start() {
     new THREE.MeshStandardMaterial({ color: 0x1d1d1b, roughness: 0.35, metalness: 0.3 }),
   );
   stage.scene.add(object, goal, weight);
+
+  // One arm, object and target per engine, spread across the camera's view.
+  const across = new THREE.Vector3(0.867, 0.497, 0);
+  const rigs = await Promise.all(
+    [-1, 0, 1].map(async (side) => {
+      const rig = new THREE.Group();
+      rig.position.copy(across).multiplyScalar(side * 0.4);
+      const view = await loadArm(model, base);
+      const item = object.clone();
+      const ring = goal.clone();
+      rig.add(view.group, item, ring);
+      rig.visible = false;
+      stage.scene.add(rig);
+      return { rig, view, item, ring };
+    }),
+  );
+  const legend = $('[data-engines]');
 
   const trace = $<HTMLCanvasElement>('[data-trace]');
   const scrub = $<HTMLInputElement>('[data-scrub]');
@@ -99,8 +132,40 @@ async function start() {
     }
     const next = await data;
     if (wanted !== name) return; // another one was picked meanwhile
-    replay = next;
+    const { runs } = next;
+    // A comparison has its timeline in its runs.
+    replay = runs ? { ...next, q: runs[0]!.q, opening: runs[0]!.opening } : next;
     time = 0;
+    for (const { rig } of rigs) rig.visible = !!runs;
+    arm.group.visible = !runs;
+    legend.hidden = !runs;
+    if (runs) {
+      legend.replaceChildren(
+        ...runs.map((run) => {
+          const cell = document.createElement('span');
+          cell.textContent = `${ENGINE_NAMES[run.engine]} · ${run.outcome}`;
+          return cell;
+        }),
+      );
+      const seen: THREE.Vector3[] = [];
+      runs.forEach((run, n) => {
+        const { rig, view, ring } = rigs[n]!;
+        ring.position.set(next.place![0]!, next.place![1]!, 0.001);
+        const step = Math.max(1, Math.floor(run.q.length / 12));
+        for (let i = 0; i < run.q.length; i += step) {
+          view.setPose(run.q[i]!, run.opening[i]!);
+          rig.updateMatrixWorld(true);
+          seen.push(...view.corners());
+        }
+      });
+      errors = [];
+      ghost.group.visible = object.visible = goal.visible = weight.visible = false;
+      stage.frame(seen);
+      shown = -1;
+      trace.hidden = true;
+      $('[data-hud="name"]').textContent = label;
+      return;
+    }
     errors = (next.commanded ?? []).map((c, i) => {
       const a = forward(model, next.q[i]!).position;
       const b = forward(model, c).position;
@@ -130,6 +195,21 @@ async function start() {
 
   const up = new THREE.Vector3(0, 0, 1);
   const axis = new THREE.Vector3();
+  // Footage plays only while it is on screen.
+  if (!reducedMotion()) {
+    const watch = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          const clip = target as HTMLVideoElement;
+          if (isIntersecting) clip.play().catch(() => {});
+          else clip.pause();
+        }
+      },
+      { threshold: 0.5 },
+    );
+    for (const clip of document.querySelectorAll('[data-clip]')) watch.observe(clip);
+  }
+
   stage.onFrame((dt) => {
     if (!replay) return;
     const last = replay.q.length - 1;
@@ -144,6 +224,13 @@ async function start() {
     const mix = (rows: number[][]) => rows[i]!.map((v, k) => v + (rows[j]![k]! - v) * (f - i));
     const q = mix(replay.q);
     arm.setPose(q, replay.opening[i]!);
+    replay.runs?.forEach((run, n) => {
+      const { view, item } = rigs[n]!;
+      view.setPose(mix(run.q), run.opening[i]!);
+      const [x, y, z, ux, uy, uz] = mix(run.object);
+      item.position.set(x!, y!, z!);
+      item.quaternion.setFromUnitVectors(up, axis.set(ux!, uy!, uz!).normalize());
+    });
     if (replay.commanded) ghost.setPose(mix(replay.commanded), replay.opening[i]!);
     if (replay.object) {
       const [x, y, z, ux, uy, uz] = mix(replay.object);

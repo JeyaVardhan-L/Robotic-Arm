@@ -1,0 +1,187 @@
+---
+// Charts for the sensitivity and identification studies, drawn from their result files.
+import study from '../../../results/lab06_sensitivity.json';
+import ident from '../../../results/lab07_identification.json';
+
+const { mujoco, gazebo } = study.engines;
+const steps = ['0.5', '1.0', '2.0', '4.0'] as const;
+const engines = [
+  { name: 'MuJoCo', data: mujoco.timestep_ms, hot: true },
+  { name: 'Gazebo', data: gazebo.timestep_ms, hot: false },
+];
+const maxEnergy = Math.max(...engines.flatMap((e) => steps.map((s) => e.data[s].energy_J)));
+const byStep = (value: 'energy_J' | 'pick_successes') =>
+  steps.map((s) => ({
+    step: s,
+    bars: engines.map((e) => ({ name: e.name, hot: e.hot, value: e.data[s][value] })),
+  }));
+const timestepCharts = [
+  {
+    title: 'Energy spent on the same path, J',
+    note: 'The motion is identical in intent, so the growth is numerical error.',
+    groups: byStep('energy_J'),
+    max: maxEnergy,
+    places: 2,
+  },
+  {
+    title: 'Successful picks out of 20',
+    note: 'Twenty trials is noisy; only the large drop means anything.',
+    groups: byStep('pick_successes'),
+    max: 20,
+    places: 0,
+  },
+];
+const contact = (['4.0', '10.0', '20.0', '40.0'] as const).map((t) => ({
+  t,
+  ...mujoco.contact_time_ms[t],
+}));
+const maxSink = Math.max(...contact.map((c) => c.drop_penetration_mm));
+const { nominal, fitted } = ident.held_out_rms_deg;
+const held = [
+  { name: 'Before fitting (assumed values)', value: nominal, hot: false },
+  { name: 'After fitting', value: fitted, hot: true },
+  { name: 'Noise floor (best possible)', value: ident.noise_floor_deg, hot: false },
+];
+const joints = Object.entries(ident.recovered);
+---
+
+<section class="ruled" id="sensitivity">
+  <div class="wrap">
+    <span class="label">Sensitivity study · simulated</span>
+    <h2>How much the settings decide the answer.</h2>
+    <p>
+      A simulator returns a number whatever its settings. This is what happens to the numbers when
+      they change.
+    </p>
+    <div class="charts">
+      {
+        timestepCharts.map((chart) => (
+          <div class="chart">
+            <h3>{chart.title}, by timestep</h3>
+            {chart.groups.map((g) => (
+              <div class="group">
+                <span class="label">{g.step} ms</span>
+                {g.bars.map((b) => (
+                  <div class="line">
+                    <span>{b.name}</span>
+                    <span class="track">
+                      <i class:list={{ hot: b.hot }} style={`width:${(100 * b.value) / chart.max}%`} data-grow />
+                    </span>
+                    <b>{b.value.toFixed(chart.places)}</b>
+                  </div>
+                ))}
+              </div>
+            ))}
+            <p class="note">{chart.note}</p>
+          </div>
+        ))
+      }
+      <div class="chart">
+        <h3>MuJoCo contact softness: how far a dropped object sinks, mm</h3>
+        {
+          contact.map((c) => (
+            <div class="line">
+              <span>{c.t} ms</span>
+              <span class="track">
+                <i class="hot" style={`width:${(100 * c.drop_penetration_mm) / maxSink}%`} data-grow />
+              </span>
+              <b>{c.drop_penetration_mm.toFixed(2)}</b>
+            </div>
+          ))
+        }
+        <p class="note">
+          Successful picks out of 20 at those settings:{' '}
+          {contact.map((c) => `${c.t} ms → ${c.pick_successes}`).join(', ')}.
+        </p>
+      </div>
+      <div class="chart">
+        <h3>Fitting the servo model: error on an unseen motion, degrees</h3>
+        {
+          held.map((h) => (
+            <div class="group">
+              <span class="label">{h.name}</span>
+              <div class="line">
+                <span />
+                <span class="track">
+                  <i class:list={{ hot: h.hot }} style={`width:${(100 * h.value) / nominal}%`} data-grow />
+                </span>
+                <b>{h.value.toFixed(2)}</b>
+              </div>
+            </div>
+          ))
+        }
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr><th>Recovery error, %</th>{joints.map(([j]) => <th>{j.replace('_', ' ')}</th>)}</tr>
+            </thead>
+            <tbody>
+              {
+                (['stiffness', 'damping', 'deadband', 'backlash'] as const).map((p) => (
+                  <tr>
+                    <td>{p}</td>
+                    {joints.map(([, v]) => <td>{v[p].error_percent.toFixed(1)}</td>)}
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .charts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 34px 40px;
+    margin-top: 24px;
+  }
+  .chart {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+    border-top: 1px solid var(--ink);
+    padding-top: 14px;
+  }
+  h3 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+  .group {
+    display: grid;
+    gap: 3px;
+  }
+  .line {
+    display: grid;
+    grid-template-columns: 74px minmax(0, 1fr) 52px;
+    gap: 10px;
+    align-items: center;
+    font-size: 15px;
+  }
+  i {
+    display: block;
+    height: 10px;
+    background: var(--charcoal);
+  }
+  i.hot {
+    background: var(--ember);
+  }
+  b {
+    font-weight: 500;
+    text-align: right;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  .note {
+    margin: 0;
+    font-size: 15px;
+    color: var(--charcoal);
+  }
+  @media (max-width: 800px) {
+    .charts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,11 +1,14 @@
 ---
 import Banner from '../components/Banner.astro';
+import Footage from '../components/Footage.astro';
+import Sensitivity from '../components/Sensitivity.astro';
 import Base from '../layouts/Base.astro';
 import servo from '../../../results/lab01_step_and_tracking.json';
 import load from '../../../results/lab02_payload_and_spring.json';
 import control from '../../../results/lab03_controllers.json';
 import pick from '../../../results/lab04_pick_and_place.json';
 import ros from '../../../results/ros_pick_and_place.json';
+import bench from '../../../results/lab05_simulators.json';
 import { repo } from '../lib/site';
 
 const recorded = import.meta.glob<{ outcome: string }>('../../../results/replays/lab04_*.json', {
@@ -35,7 +38,24 @@ const failures = Object.entries(offset!.outcomes).filter(([name]) => name !== 's
 const worstFailure = Math.max(...failures.map(([, n]) => n));
 const pct = (x: number) => Math.round(x * 100);
 
+const sims = [
+  { id: 'mujoco', name: 'MuJoCo' },
+  { id: 'gazebo', name: 'Gazebo (DART)' },
+  { id: 'coppelia-bullet', name: 'CoppeliaSim (Bullet)' },
+] as const;
+
 const experiments = [
+  {
+    id: 'sims',
+    tab: 'Three simulators',
+    title: 'Same task, three physics engines',
+    replays: [
+      { file: 'sims_4', label: 'MuJoCo fails' },
+      { file: 'sims_1', label: 'Gazebo fails' },
+      { file: 'sims_0', label: 'All three succeed' },
+    ],
+    script: 'sim_replays',
+  },
   {
     id: 'servo',
     tab: 'Servo tracking',
@@ -87,8 +107,9 @@ const experiments = [
   <section class="intro">
     <div class="wrap">
       <p>
-        Recorded joint angles from my MuJoCo and Gazebo simulations, played back in 3D. Turn the arm, slow it
-        down, scrub to the moment it goes wrong. The orange outline is where it was told to be.
+        Recorded joint angles from my MuJoCo, Gazebo and CoppeliaSim runs, played back in 3D. Turn the arm,
+        slow it down, scrub to the moment it goes wrong. Below the player are the simulators’ own camera
+        footage and the sensitivity charts.
       </p>
       <div class="chips tabs" role="tablist" aria-label="Experiment">
         {
@@ -117,6 +138,7 @@ const experiments = [
           <span data-hud="name"></span>
           <span data-hud="error"></span>
         </div>
+        <div class="engines label" data-engines hidden></div>
       </div>
       <canvas class="trace" data-trace aria-label="Tool error over the recording"></canvas>
       <div class="transport">
@@ -150,6 +172,30 @@ const experiments = [
                 </button>
               ))}
             </div>
+
+            {e.id === 'sims' && (
+              <>
+                <p>
+                  Left to right: MuJoCo, Gazebo, CoppeliaSim. Each arm replays what that engine
+                  computed for the same object, commands and servo model.
+                </p>
+                <div class="scroll">
+                  <table>
+                    <thead><tr><th>Engine</th><th>Picks of 20</th><th>Path error</th></tr></thead>
+                    <tbody>
+                      {sims.map((s) => (
+                        <tr>
+                          <td>{s.name}</td>
+                          <td>{bench.engines[s.id].pick_and_place.successes}</td>
+                          <td>{bench.engines[s.id].tracking.rms_tool_error_mm.toFixed(2)} mm</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p><b>Takeaway:</b> free motion agrees to a few hundredths of a millimetre. Contact does not, so a success rate from one simulator is not a promise about the real arm.</p>
+              </>
+            )}
 
             {e.id === 'servo' && (
               <>
@@ -260,6 +306,9 @@ const experiments = [
     </div>
   </div>
 
+  <Footage />
+  <Sensitivity />
+
   <script>
     import '../scripts/lab';
   </script>
@@ -307,6 +356,20 @@ const experiments = [
     flex-wrap: wrap;
     gap: 4px 16px;
     pointer-events: none;
+  }
+  .engines {
+    position: absolute;
+    z-index: 2;
+    inset: auto 12px 14px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    text-align: center;
+    color: var(--ink);
+    pointer-events: none;
+  }
+  .engines[hidden] {
+    display: none;
   }
   .hud span:last-child {
     color: var(--ember);
