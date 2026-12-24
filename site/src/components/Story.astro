@@ -1,0 +1,258 @@
+---
+// The front page: the arm is put together one problem at a time. The 3D plate
+// stays on screen while the chapters scroll past it.
+import ik from '../../../results/ik_benchmark.json';
+import pick from '../../../results/lab04_pick_and_place.json';
+import spring from '../../../results/lab02_payload_and_spring.json';
+import { href, repo } from '../lib/site';
+
+const percent = (x: number) => Math.round(x * 100);
+const shoulderLoad = percent(spring.spring.worst_static_fraction_without['0 g']);
+const picked = percent(Object.values(pick.conditions)[0]!.success_rate);
+const count = (n: number) => n.toLocaleString('en-US');
+
+const chapters = [
+  {
+    short: 'Two motors',
+    title: 'Two sticks and two motors.',
+    text: 'It looks like an arm already. It can barely lift itself: small motors spin quickly and push weakly.',
+  },
+  {
+    short: 'Gears',
+    title: 'So, gears.',
+    text: `Every servo hides a gear train that trades speed for strength. Even then, just holding the arm can take ${shoulderLoad}% of the shoulder's stall torque.`,
+    tag: 'simulated',
+  },
+  {
+    short: 'Angles',
+    title: 'Where is it?',
+    text: 'Each servo reads its own shaft and corrects itself, but never reports back. My software only knows what it asked for, so it has to model the error.',
+  },
+  {
+    short: 'Base and wrist',
+    title: 'Out of the flat plane.',
+    text: 'A turning base and a two-joint wrist make five joints. That is one short of reaching a point from any direction, and my inverse kinematics is built around the gap.',
+  },
+  {
+    short: 'Gripper',
+    title: 'Something to hold with.',
+    text: `One micro servo drives two geared fingers. In randomised pick-and-place it succeeds ${picked}% of the time, which is not yet good enough.`,
+    tag: 'simulated',
+  },
+  {
+    short: 'No brakes',
+    title: 'Now cut the power.',
+    text: 'This arm has no brakes. Without supply only friction in the gears resists, so it slumps. The fall shown here is an illustration, not a simulation.',
+  },
+  {
+    short: 'Controller',
+    title: 'Tell it where to go.',
+    text: `You pick where the hand goes and the solver works out every joint angle. In testing it solved ${count(ik.closed_form.solved)} of ${count(ik.closed_form.targets)} targets.`,
+    tag: 'calculated',
+  },
+  {
+    short: 'Turn it on',
+    title: 'Wires in. Turn it on.',
+    text: 'That is the arm. Behind it are a specification, CAD, the maths, controllers and three simulators, all of which you can rerun.',
+  },
+];
+---
+
+<section class="story" aria-label="How the arm is put together">
+  <div class="wrap">
+    <div class="columns">
+      <figure class="plate">
+        <div class="view framed" id="story-view" role="img" aria-label="3D model of the arm being assembled. Drag to turn it.">
+          <span class="counter" aria-hidden="true" data-counter>1</span>
+          <span class="readout label" data-readout></span>
+          <button class="chip power" type="button" data-power hidden>Power back on</button>
+        </div>
+        <nav class="rail" aria-label="Chapters">
+          {
+            chapters.map((c, i) => (
+              <button type="button" data-go={i} aria-label={`Chapter ${i + 1}: ${c.short}`} title={c.short}>
+                <i />
+              </button>
+            ))
+          }
+        </nav>
+      </figure>
+
+      <ol class="chapters">
+        {
+          chapters.map((c, i) => (
+            <li data-chapter={i}>
+              {i === 0 && (
+                <div class="intro">
+                  <h1 data-split>A hobby arm, engineered like a real robot.</h1>
+                  <p>
+                    My five-joint arm started as a 3D print. Scroll to put it together, one problem
+                    at a time, and see where each part falls short.
+                  </p>
+                  <p class="actions">
+                    <button class="button" type="button" data-play>Play the build</button>
+                    <a class="button ghost" href="#drive">Drive the arm</a>
+                  </p>
+                </div>
+              )}
+              <span class="label">
+                {i + 1} of {chapters.length} · {c.short}
+              </span>
+              <h2>{c.title}</h2>
+              <p>{c.text}</p>
+              {c.tag && <code class="badge">{c.tag}</code>}
+              {i === chapters.length - 1 && (
+                <p class="actions">
+                  <a class="button" href="#drive">Drive it yourself</a>
+                  <a class="button ghost" href={href('lab/')}>Open the sim lab</a>
+                  <a class="button ghost" href={repo}>Source</a>
+                </p>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .story {
+    padding-block: 0 43px;
+  }
+  .intro {
+    margin-bottom: 26px;
+    padding-bottom: 26px;
+    border-bottom: 1px solid var(--ink);
+  }
+  h1 {
+    font-size: clamp(2.3rem, 3.4vw, 3.4rem);
+    margin-bottom: 18px;
+  }
+  .intro p {
+    margin-bottom: 16px;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0;
+  }
+  button.button {
+    cursor: pointer;
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: 43px;
+    align-items: start;
+  }
+  .plate {
+    position: sticky;
+    top: 0;
+    margin: 0;
+    padding-block: 22px 12px;
+    min-width: 0;
+  }
+  .plate .view {
+    height: min(82vh, 760px);
+    min-height: 0;
+    box-shadow: var(--shadow);
+  }
+  .counter {
+    position: absolute;
+    top: 6px;
+    left: 20px;
+    z-index: 2;
+    font: 900 clamp(5rem, 11vw, 10rem)/1 var(--poster);
+    pointer-events: none;
+  }
+  .readout {
+    position: absolute;
+    z-index: 2;
+    left: 20px;
+    right: 20px;
+    bottom: 14px;
+    color: var(--ink);
+    font-variant-numeric: lining-nums tabular-nums;
+    pointer-events: none;
+  }
+  .readout[data-bad] {
+    color: var(--ember);
+  }
+  .power {
+    position: absolute;
+    z-index: 3;
+    top: 16px;
+    right: 16px;
+    background: var(--parchment);
+  }
+  .rail {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .rail button {
+    padding: 10px 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .rail i {
+    display: block;
+    height: 4px;
+    background: var(--line);
+  }
+  .rail button[data-done] i {
+    background: var(--ink);
+  }
+  .rail button[aria-current='step'] i {
+    background: var(--ember);
+  }
+  .chapters {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .chapters li {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 85vh;
+    transition: opacity 250ms ease;
+  }
+  /* The headline shares the first screen with the arm. */
+  .chapters li:first-child {
+    justify-content: flex-start;
+    padding-top: 22px;
+  }
+  .chapters li:first-child:not([data-active]) {
+    opacity: 1;
+  }
+  .chapters h2 {
+    margin-block: 10px 16px;
+  }
+  .chapters p {
+    font-size: 1.15rem;
+  }
+  .chapters li:not([data-active]) {
+    opacity: 0.3;
+  }
+  @media (max-width: 900px) {
+    .columns {
+      display: block;
+    }
+    .plate {
+      z-index: 4;
+      padding-block: 8px 0;
+      background: var(--parchment);
+    }
+    .plate .view {
+      height: 52vh;
+    }
+    .chapters li {
+      min-height: 48vh;
+    }
+  }
+</style>
