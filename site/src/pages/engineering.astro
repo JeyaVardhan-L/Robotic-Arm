@@ -8,9 +8,18 @@ import torque from '../../../results/torque_budget.json';
 import workspace from '../../../results/workspace.json';
 import agreement from '../../../results/model_agreement.json';
 import ros from '../../../results/ros_pick_and_place.json';
+import bench from '../../../results/lab05_simulators.json';
+import ident from '../../../results/lab07_identification.json';
 import { href, repo } from '../lib/site';
 
 const sci = (x: number) => x.toExponential(0);
+const engines = Object.entries({
+  mujoco: 'MuJoCo',
+  'mujoco-lumped': 'MuJoCo, inertia folded',
+  gazebo: 'Gazebo (DART)',
+  'coppelia-bullet': 'CoppeliaSim (Bullet)',
+  'coppelia-ode': 'CoppeliaSim (ODE)',
+}).map(([id, name]) => ({ name, ...bench.engines[id as keyof typeof bench.engines] }));
 const joints = ['shoulder', 'elbow', 'wrist_roll', 'wrist_pitch'];
 const loads = [...new Set(torque.rows.map((r) => r.payload_kg))];
 const share = (joint: string, load: number) =>
@@ -159,9 +168,64 @@ const problems = [
       <p>
         The arm runs in Gazebo under ros2_control, MoveIt 2 plans the free moves, and a state machine
         verifies each step: did the fingers close on something, did it come up, did it land where it
-        should. If not, it goes home and tries again. It placed the object in {ros.succeeded} of
-        {ros.trials} random trials, with the object's pose read from the simulator.
+        should. If not, it goes home and tries again. It placed the object in {ros.succeeded} of{' '}
+        {ros.trials} random trials, with the object's pose read from the simulator.{' '}
         <a href={href('lab/#ros')}>Watch it recover.</a>
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="label">Cross-check · simulated</span>
+      <h2>Three simulators, one benchmark.</h2>
+      <p>
+        The same model, servo code and trajectories run in MuJoCo, Gazebo and CoppeliaSim. Free
+        motion agrees closely. Contact does not. The largest gap in the step response came from a
+        rotor inertia only MuJoCo can express, shown by folding it away there too.{' '}
+        <a href={`${repo}/blob/main/docs/simulators.md`}>The full comparison.</a>
+      </p>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Engine</th><th>Path error</th><th>Shoulder overshoot</th><th>Drop penetration</th>
+              <th>Picks of {engines[0]!.pick_and_place.trials}</th><th>Speed, × real time</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              engines.map((e) => (
+                <tr>
+                  <td>{e.name}</td>
+                  <td>{e.tracking.rms_tool_error_mm.toFixed(2)} mm</td>
+                  <td>{e.step.shoulder.overshoot_percent.toFixed(1)}%</td>
+                  <td>{e.drop.max_penetration_mm.toFixed(2)} mm</td>
+                  <td>{e.pick_and_place.successes}</td>
+                  <td>{e.tracking.real_time_factor.toFixed(e.tracking.real_time_factor < 1 ? 2 : 1)}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Twenty picks is too few to rank engines. CoppeliaSim's speed reflects driving it value by
+        value over a socket with its window open.
+      </p>
+    </div>
+  </section>
+
+  <section class="ruled">
+    <div class="wrap">
+      <span class="label">System identification · simulated</span>
+      <h2>Ready for the real servos.</h2>
+      <p>
+        Fitting servo parameters to a noisy log with hidden values cuts the error on an unseen motion
+        from {ident.held_out_rms_deg.nominal.toFixed(2)}° to {ident.held_out_rms_deg.fitted.toFixed(2)}°,
+        against a noise floor of {ident.noise_floor_deg}°. Damping and deadband come back within about
+        8%; stiffness and backlash are partly confounded and can be off by about
+        {Math.round(ident.recovered.wrist_pitch.backlash.error_percent)}%.
       </p>
     </div>
   </section>
