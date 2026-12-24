@@ -1,0 +1,120 @@
+{
+  "label": "simulated",
+  "seed": 0,
+  "commit": "de79d824f887085b989d5b3812d9e2d2c654a21f",
+  "uncommitted_changes": true,
+  "source_digest": "006bb155e4703ae4",
+  "python": "3.12.16",
+  "versions": {
+    "mujoco": "4.2.0",
+    "numpy": "2.5.5"
+  },
+  "noise_deg": 0.3,
+  "fit_rms_deg": [
+    0.9122985698647668,
+    0.5440349624490792,
+    0.4036263443817498,
+    0.3530741106624671,
+    0.3433668070110937,
+    0.33424323161401387,
+    0.3297544605492623,
+    0.3218550378580027,
+    0.32112610913191186
+  ],
+  "final_rms_deg_by_start": [
+    0.32161774965141066,
+    0.32702081230855007,
+    0.32112610913191186,
+    0.3237175037399879
+  ],
+  "held_out_rms_deg": {
+    "nominal": 0.6756575547933273,
+    "fitted": 0.3330959587220859
+  },
+  "noise_floor_deg": 0.3,
+  "recovered": {
+    "shoulder": {
+      "stiffness": {
+        "true_factor": 1.2369616873214544,
+        "found_factor": 1.4073099799384963,
+        "error_percent": 13.77150920380712
+      },
+      "damping": {
+        "true_factor": 0.8697867137638703,
+        "found_factor": 0.8846965020199926,
+        "error_percent": 1.7141890098093748
+      },
+      "deadband": {
+        "true_factor": 0.6409735239361947,
+        "found_factor": 0.655278164210793,
+        "error_percent": 2.2317053264156783
+      },
+      "backlash": {
+        "true_factor": 0.6165276355285291,
+        "found_factor": 0.7376586956551433,
+        "error_percent": 19.64730421577494
+      }
+    },
+    "elbow": {
+      "stiffness": {
+        "true_factor": 1.4132702392002723,
+        "found_factor": 1.160103559545529,
+        "error_percent": 17.913536465467704
+      },
+      "damping": {
+        "true_factor": 1.5127555772777217,
+        "found_factor": 1.5198359944425708,
+        "error_percent": 0.46804766554493504
+      },
+      "deadband": {
+        "true_factor": 1.2066357757671797,
+        "found_factor": 1.1924574763251015,
+        "error_percent": 1.175027272257334
+      },
+      "backlash": {
+        "true_factor": 1.3294965609839984,
+        "found_factor": 1.0422643369464155,
+        "error_percent": 21.604585710623738
+      }
+    },
+    "wrist_pitch": {
+      "stiffness": {
+        "true_factor": 1.1436249914654228,
+        "found_factor": 1.1533216012141798,
+        "error_percent": 0.8478836874954876
+      },
+      "damping": {
+        "true_factor": 1.5350724237877682,
+        "found_factor": 1.410085615362149,
+        "error_percent": 8.142078933136986
+      },
+      "deadband": {
+        "true_factor": 1.415853554121532,
+        "found_factor": 1.3968367710564285,
+        "error_percent": 1.3431320640292177
+      },
+      "backlash": {
+        "true_factor": 0.6027385001701481,
+        "found_factor": 0.7885830186496233,
+        "error_percent": 30.833357820516348
+      }
+    }
+  },
+  "lost_motion": {
+    "shoulder": {
+      "true_deg": 0.6287505797323618,
+      "found_deg": 0.6964684299329681,
+      "error_percent": 10.770224693777863
+    },
+    "elbow": {
+      "true_deg": 1.268066168375589,
+      "found_deg": 1.1173609066357584,
+      "error_percent": 11.884652827926656
+    },
+    "wrist_pitch": {
+      "true_deg": 1.1599806521883773,
+      "found_deg": 1.2898556495154316,
+      "error_percent": 11.19630720409317
+    }
+  }
+}

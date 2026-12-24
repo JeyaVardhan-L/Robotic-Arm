@@ -36,6 +36,9 @@ labs:
 	$(UV) python -m labs.lab02_payload_and_spring
 	$(UV) python -m labs.lab03_controllers
 	$(UV) python -m labs.lab04_pick_and_place
+	$(UV) --group coppelia python -m labs.lab05_simulators  # over an hour; see the file
+	$(UV) python -m labs.lab06_sensitivity
+	$(UV) python -m labs.lab07_identification
 
 # Reference answers the browser kinematics is tested against.
 vectors:
