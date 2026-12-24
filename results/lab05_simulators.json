@@ -1,0 +1,401 @@
+{
+  "label": "simulated",
+  "seed": 0,
+  "commit": "16612cc3037fd4f1c5fc9fbd4251be6a6fce484f",
+  "uncommitted_changes": true,
+  "source_digest": "006bb155e4703ae4",
+  "python": "3.12.16",
+  "versions": {
+    "mujoco": "4.2.0",
+    "numpy": "2.5.5"
+  },
+  "engines": {
+    "mujoco": {
+      "step": {
+        "waist": {
+          "settling_time_s": 0.1050000000000001,
+          "overshoot_percent": 1.3955097897486501,
+          "final_error_deg": 0.05286773789733473
+        },
+        "shoulder": {
+          "settling_time_s": 0.2350000000000002,
+          "overshoot_percent": 6.154212253502189,
+          "final_error_deg": -1.0972882328480997
+        },
+        "elbow": {
+          "settling_time_s": 0.14500000000000013,
+          "overshoot_percent": 0.0,
+          "final_error_deg": -1.2404668815830522
+        },
+        "wrist_roll": {
+          "settling_time_s": 0.07000000000000006,
+          "overshoot_percent": 0.0,
+          "final_error_deg": -0.9488647421975653
+        },
+        "wrist_pitch": {
+          "settling_time_s": 0.07000000000000006,
+          "overshoot_percent": 0.0,
+          "final_error_deg": -1.3554730412972555
+        }
+      },
+      "tracking": {
+        "duration_s": 5.000432682172204,
+        "rms_tool_error_mm": 14.805802936158962,
+        "max_tool_error_mm": 26.37077845130874,
+        "energy_J": 4.448700273366275,
+        "model_mismatch_mm": 1.642041997679149e-13,
+        "real_time_factor": 22.180429205458278,
+        "rms_difference_from_mujoco_deg": 0.0
+      },
+      "drop": {
+        "time_to_land_s": 0.045,
+        "max_penetration_mm": 2.997397560213541,
+        "rebound_mm": 0.0,
+        "resting_height_error_mm": -0.1421529999907356
+      },
+      "pick_and_place": {
+        "trials": 20,
+        "successes": 15,
+        "outcomes": {
+          "success": 15,
+          "knocked over while approaching": 3,
+          "placed off target": 1,
+          "dropped while carrying": 1
+        },
+        "per_trial": [
+          "success",
+          "success",
+          "success",
+          "success",
+          "knocked over while approaching",
+          "success",
+          "knocked over while approaching",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "knocked over while approaching",
+          "success",
+          "success",
+          "placed off target",
+          "success",
+          "dropped while carrying"
+        ],
+        "median_place_error_mm": 3.428389069443139
+      }
+    },
+    "mujoco-lumped": {
+      "step": {
+        "waist": {
+          "settling_time_s": 0.16500000000000015,
+          "overshoot_percent": 5.451374272083287,
+          "final_error_deg": -0.13916960592233316
+        },
+        "shoulder": {
+          "settling_time_s": 0.2500000000000002,
+          "overshoot_percent": 9.740307777458558,
+          "final_error_deg": -0.9376956332964764
+        },
+        "elbow": {
+          "settling_time_s": 0.20500000000000018,
+          "overshoot_percent": 0.0,
+          "final_error_deg": -1.3132448998972845
+        },
+        "wrist_roll": {
+          "settling_time_s": 0.19000000000000017,
+          "overshoot_percent": 0.0,
+          "final_error_deg": -1.2345203375570428
+        },
+        "wrist_pitch": {
+          "settling_time_s": 0.07500000000000007,
+          "overshoot_percent": 0.0,
+          "final_error_deg": -1.1206911206910681
+        }
+      },
+      "tracking": {
+        "duration_s": 5.000432682172204,
+        "rms_tool_error_mm": 14.7986792702336,
+        "max_tool_error_mm": 26.57292030317651,
+        "energy_J": 4.664197864048108,
+        "model_mismatch_mm": 2.3754946299780604e-13,
+        "real_time_factor": 22.540400801905754,
+        "rms_difference_from_mujoco_deg": 0.10178117485690912
+      },
+      "drop": {
+        "time_to_land_s": 0.045,
+        "max_penetration_mm": 2.997397560213541,
+        "rebound_mm": 0.0,
+        "resting_height_error_mm": -0.1421529999907356
+      },
+      "pick_and_place": {
+        "trials": 20,
+        "successes": 15,
+        "outcomes": {
+          "success": 15,
+          "knocked over while approaching": 5
+        },
+        "per_trial": [
+          "success",
+          "success",
+          "knocked over while approaching",
+          "success",
+          "success",
+          "success",
+          "knocked over while approaching",
+          "success",
+          "knocked over while approaching",
+          "success",
+          "knocked over while approaching",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "knocked over while approaching"
+        ],
+        "median_place_error_mm": 2.519237440949992
+      }
+    },
+    "gazebo": {
+      "step": {
+        "waist": {
+          "settling_time_s": 0.16500000000000004,
+          "overshoot_percent": 5.449896947205657,
+          "final_error_deg": -0.13262171762024783
+        },
+        "shoulder": {
+          "settling_time_s": 0.25,
+          "overshoot_percent": 9.752652048086418,
+          "final_error_deg": -0.9354693098292204
+        },
+        "elbow": {
+          "settling_time_s": 0.20499999999999996,
+          "overshoot_percent": 0.0,
+          "final_error_deg": -1.31057535521776
+        },
+        "wrist_roll": {
+          "settling_time_s": 0.19000000000000006,
+          "overshoot_percent": 0.0,
+          "final_error_deg": -1.2176112535508714
+        },
+        "wrist_pitch": {
+          "settling_time_s": 0.07500000000000007,
+          "overshoot_percent": 0.0,
+          "final_error_deg": -1.119115482433601
+        }
+      },
+      "tracking": {
+        "duration_s": 5.000432682172204,
+        "rms_tool_error_mm": 14.790448420234908,
+        "max_tool_error_mm": 26.584089432572718,
+        "energy_J": 4.664805550544706,
+        "model_mismatch_mm": 0.00015832962078922932,
+        "real_time_factor": 6.948283513987691,
+        "rms_difference_from_mujoco_deg": 0.10172554804883234
+      },
+      "drop": {
+        "time_to_land_s": 0.043000000000000003,
+        "max_penetration_mm": 0.14299999999999036,
+        "rebound_mm": 0.0,
+        "resting_height_error_mm": -0.0011099076925175089
+      },
+      "pick_and_place": {
+        "trials": 20,
+        "successes": 17,
+        "outcomes": {
+          "success": 17,
+          "toppled when released": 2,
+          "missed grasp": 1
+        },
+        "per_trial": [
+          "success",
+          "toppled when released",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "missed grasp",
+          "success",
+          "success",
+          "toppled when released",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success"
+        ],
+        "median_place_error_mm": 4.341260250777387
+      }
+    },
+    "coppelia-bullet": {
+      "step": {
+        "waist": {
+          "settling_time_s": 0.16500000000000004,
+          "overshoot_percent": 5.4722272690329365,
+          "final_error_deg": -0.12457817060352165
+        },
+        "shoulder": {
+          "settling_time_s": 0.25,
+          "overshoot_percent": 9.737267667610361,
+          "final_error_deg": -0.9383496026536292
+        },
+        "elbow": {
+          "settling_time_s": 0.20499999999999996,
+          "overshoot_percent": 0.0,
+          "final_error_deg": -1.3131947117271643
+        },
+        "wrist_roll": {
+          "settling_time_s": 0.18000000000000005,
+          "overshoot_percent": 0.0,
+          "final_error_deg": -1.1001210467063594
+        },
+        "wrist_pitch": {
+          "settling_time_s": 0.07500000000000007,
+          "overshoot_percent": 0.0,
+          "final_error_deg": -1.120286200788839
+        }
+      },
+      "tracking": {
+        "duration_s": 5.000432682172204,
+        "rms_tool_error_mm": 14.795738250659472,
+        "max_tool_error_mm": 26.56329761816096,
+        "energy_J": 4.664090116766649,
+        "model_mismatch_mm": 0.6761386657299082,
+        "real_time_factor": 0.12826733630806825,
+        "rms_difference_from_mujoco_deg": 0.10291767373300803
+      },
+      "drop": {
+        "time_to_land_s": 0.045,
+        "max_penetration_mm": 0.1533504343032878,
+        "rebound_mm": 0.609579683452547,
+        "resting_height_error_mm": 0.23709433611692615
+      },
+      "pick_and_place": {
+        "trials": 20,
+        "successes": 20,
+        "outcomes": {
+          "success": 20
+        },
+        "per_trial": [
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success"
+        ],
+        "median_place_error_mm": 5.425851383630713
+      }
+    },
+    "coppelia-ode": {
+      "step": {
+        "waist": {
+          "settling_time_s": 0.16500000000000004,
+          "overshoot_percent": 5.450233402728588,
+          "final_error_deg": -0.13494926896441117
+        },
+        "shoulder": {
+          "settling_time_s": 0.25,
+          "overshoot_percent": 9.737681126912756,
+          "final_error_deg": -0.9381974082172221
+        },
+        "elbow": {
+          "settling_time_s": 0.20499999999999996,
+          "overshoot_percent": 0.0,
+          "final_error_deg": -1.3131555309607827
+        },
+        "wrist_roll": {
+          "settling_time_s": 0.19000000000000006,
+          "overshoot_percent": 0.0,
+          "final_error_deg": -1.2231443999403677
+        },
+        "wrist_pitch": {
+          "settling_time_s": 0.07500000000000007,
+          "overshoot_percent": 0.0,
+          "final_error_deg": -1.120135249783044
+        }
+      },
+      "tracking": {
+        "duration_s": 5.000432682172204,
+        "rms_tool_error_mm": 14.794802545903329,
+        "max_tool_error_mm": 26.581724922512116,
+        "energy_J": 4.668062336832401,
+        "model_mismatch_mm": 0.001291882979449661,
+        "real_time_factor": 0.13516226154158156,
+        "rms_difference_from_mujoco_deg": 0.10165092255123875
+      },
+      "drop": {
+        "time_to_land_s": 0.044,
+        "max_penetration_mm": 0.15335115671067864,
+        "rebound_mm": 0.0,
+        "resting_height_error_mm": -0.1533510884786267
+      },
+      "pick_and_place": {
+        "trials": 20,
+        "successes": 20,
+        "outcomes": {
+          "success": 20
+        },
+        "per_trial": [
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success",
+          "success"
+        ],
+        "median_place_error_mm": 3.0002433086401483
+      }
+    }
+  },
+  "crashes": {
+    "coppelia-bullet": 1,
+    "coppelia-ode": 1
+  },
+  "not_run": [],
+  "notes": [
+    "Gazebo and CoppeliaSim have no joint armature, so it is folded into the link inertias. 'mujoco-lumped' does the same in MuJoCo.",
+    "Real-time factor includes the Python servo model; for CoppeliaSim it also includes one network round trip per value and the open window.",
+    "CoppeliaSim's Bullet is version 2.83: with the default 2.78 the fingers close through the object.",
+    "CoppeliaSim's Bullet does not repeat exactly: the same trial gives a different placing error from one run to the next."
+  ]
+}
