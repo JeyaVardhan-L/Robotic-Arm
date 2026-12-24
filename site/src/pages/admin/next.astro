@@ -7,8 +7,8 @@ const steps = [
   { box: 'Measure', title: 'Measure the lengths', text: 'Between joint axes, not along the plastic. Base height, shoulder height, upper arm, forearm, wrist, tool.' },
   { box: 'Parts', title: 'Name the electronics', text: 'Each motor model, the servo driver, the power supply. You started on an ESP32 and moved to a Raspberry Pi 4B.' },
   { box: 'Update', title: 'Put them in arm.yaml', text: 'Set each as verified, regenerate, rerun the labs.', code: 'make generate && make labs' },
-  { box: 'Phase 6', title: 'Firmware and interface', text: 'Written and tested without moving the arm, and marked "not yet verified on hardware".' },
-  { box: 'Phase 7', title: 'Vision', text: 'Look again during the final approach, where most picks fail.' },
+  { box: 'Phase 6', title: 'Firmware, interface and vision', text: 'Serial protocol, firmware tested against an emulator, the ROS 2 link, calibration, and picking tagged objects with a simulated camera. The arm is not moved, and it is all marked "not yet verified on hardware".' },
+  { box: 'Phase 7', title: 'Finish and release', text: 'Website completion and checks, build and wiring guides with photo slots, final README and limitations, then v1.0.0.' },
   { box: 'Measure', title: 'Test on the real arm', text: 'Log slow motions, fit the servos, compare with simulation. Only now may a result be called measured.' },
 ];
 const questions = [
