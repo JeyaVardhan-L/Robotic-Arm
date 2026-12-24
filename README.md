@@ -19,14 +19,15 @@ The software in this repository was written now, years after the build. See
 ## What works, and what does not yet
 
 Done: the robot specification and generated models; forward and inverse
-kinematics, dynamics and trajectory planning; four MuJoCo experiments on servo
-behaviour, payload, control and pick-and-place; and a ROS 2 demo in Gazebo with
+kinematics, dynamics and trajectory planning; MuJoCo experiments on servo
+behaviour, payload, control and pick-and-place; a ROS 2 demo in Gazebo with
 ros2_control, MoveIt and a pick-and-place state machine that notices a failed
-grasp and tries again. The website plays the simulations back in 3D and lets you
-drive the arm with the same inverse kinematics; the data is in `results/`.
+grasp and tries again; one benchmark across MuJoCo, Gazebo and CoppeliaSim
+([where they disagree](docs/simulators.md)); and servo identification from noisy
+simulated logs. The website plays simulations back in 3D and lets you drive the
+arm with the same inverse kinematics; the data is in `results/`.
 
-Not done: CoppeliaSim and the comparison between simulators, firmware, a
-hardware interface and vision.
+Not done: firmware, a hardware interface and vision.
 
 Limitations worth knowing before reading any result:
 
@@ -57,7 +58,7 @@ Needs [uv](https://docs.astral.sh/uv/), Node 22 and `make`.
 make setup
 make test
 make site       # build the website
-make labs       # rerun every experiment
+make labs       # rerun every experiment (lab 5 needs COPPELIASIM_ROOT)
 make generate   # rebuild URDF, MJCF, meshes and website model from robot/arm.yaml
 ```
 
@@ -89,7 +90,7 @@ docker build -t robotic-arm . && docker run --rm robotic-arm
 | `robot/arm.yaml` | The one place dimensions, limits and servo data are written |
 | `robot/` | Parametric CAD and the generators; output in `robot/generated/` |
 | `armkit/` | Kinematics, dynamics, trajectories and control, written with NumPy |
-| `sim/` | Simulator interface, MuJoCo adapter, hobby servo model |
+| `sim/` | Simulator interface, MuJoCo, Gazebo and CoppeliaSim adapters, hobby servo model |
 | `ros2_ws/` | ROS 2 packages |
 | `labs/` | Experiments that write to `results/` |
 | `results/` | Data, plots and replays, with seed, versions and commit |
