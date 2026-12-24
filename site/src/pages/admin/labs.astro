@@ -1,0 +1,43 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Shots from '../../components/guide/Shots.astro';
+import Stepper from '../../components/guide/Stepper.astro';
+import one from '../../../../results/lab01_step_and_tracking.json';
+import two from '../../../../results/lab02_payload_and_spring.json';
+import three from '../../../../results/lab03_controllers.json';
+import four from '../../../../results/lab04_pick_and_place.json';
+
+const pct = (x: number) => Math.round(x * 100);
+const [offset, plain] = Object.values(four.conditions);
+const empty = (name: string) => three.rows.find((r) => r.payload_kg === 0 && r.controller === name)!.rms_tool_error_mm.toFixed(1);
+const steps = [
+  { box: 'Interface', title: 'One simulator interface', text: 'Torques in, joint states out. Everything above it (servo, controller, task) is plain Python that any engine can run.' },
+  { box: 'Servo', title: 'What is inside a hobby servo', text: 'One command per 20 ms, a speed limit, a deadband, gear play, finite stiffness and a torque-speed line. Stall torque and speed are maker figures; the rest are assumptions.' },
+  { box: 'Lab 1', title: 'Tracking', text: `Path error at the tool is ${one.tracking['ideal gears'].rms_tool_error_mm.toFixed(1)} mm RMS with ideal gears and ${one.tracking['with deadband and backlash'].rms_tool_error_mm.toFixed(1)} mm with deadband and backlash.`, code: 'uv run python -m labs.lab01_step_and_tracking', img: 'plots/lab01_tracking.svg' },
+  { box: 'Lab 2', title: 'Payload and a rubber band', text: `A sized rubber band lowers the worst shoulder holding torque from ${pct(two.spring.worst_static_fraction_without['0 g'])}% to ${pct(two.spring.worst_static_fraction_with['0 g'])}% of stall.`, code: 'uv run python -m labs.lab02_payload_and_spring', img: 'plots/lab02_spring.svg' },
+  { box: 'Lab 3', title: 'Controllers', text: `Plain position commands: ${empty('servo: position commands')} mm. Shifting them by the expected droop: ${empty('servo: position commands with gravity offset')} mm, on unchanged hardware. Torque controllers do better but a hobby servo cannot run them.`, code: 'uv run python -m labs.lab03_controllers', img: 'plots/lab03_controllers.svg' },
+  { box: 'Lab 4', title: 'Pick and place', text: `${offset!.trials} random trials each. With the gravity offset ${pct(offset!.success_rate)}% succeed, without it ${pct(plain!.success_rate)}%. The commonest failure is knocking the object over on the way down.`, code: 'uv run python -m labs.lab04_pick_and_place', img: 'plots/lab04_failures.svg' },
+];
+---
+
+<Guide slug="labs" lede="Phase 2. Model what a cheap servo really does, then measure what that costs." question="Why is your pick-and-place success rate so low?">
+  <Stepper n={6} name="The four experiments" caption="Walk through the servo model and the four labs, with their plots." steps={steps} />
+  <Shots n={7} name="Payload and steps" caption="How the arm sags under load, and how each joint answers a step." images={[{ src: 'plots/lab02_payload.svg', alt: 'Payload plot' }, { src: 'plots/lab01_step.svg', alt: 'Step response plot' }]} />
+  <div class="measure prose">
+    <h3>Do it yourself</h3>
+    <ol>
+      <li>Write the simplest servo model: move a set point at limited speed, torque = stiffness times error.</li>
+      <li>Add one effect at a time (frame rate, deadband, backlash, torque-speed) and write a test for each.</li>
+      <li>Fix a random seed, run many trials, and report the success rate with a confidence interval, not just the average.</li>
+      <li>Count why trials fail. That table tells you what to build next.</li>
+    </ol>
+    <ul class="ledger">
+      <li class="fixed"><b>Fixed</b><span>The first damping term stopped the servo reaching its rated speed. Damping now acts on the difference from the commanded motion.</span></li>
+      <li class="gap"><b>Gap</b><span>Deadband, stiffness, backlash and rotor inertia are guesses until you log your own servos.</span></li>
+    </ul>
+  </div>
+  <p slot="answer">
+    It runs open loop: the arm is told where the object is, with error, and never looks again. The
+    failure data points at the final approach, so vision feedback there is the next thing to add.
+  </p>
+</Guide>

@@ -17,3 +17,4 @@ site/.test/
 ros2_ws/build/
 ros2_ws/install/
 ros2_ws/log/
+site/public/plots/

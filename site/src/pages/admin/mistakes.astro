@@ -1,0 +1,26 @@
+---
+import Guide from '../../layouts/Guide.astro';
+---
+
+<Guide slug="mistakes" lede="An honest list. These are good interview stories." question="Tell me about a bug you had to hunt down.">
+  <div class="measure prose">
+    <ul class="ledger">
+      <li class="fixed"><b>Model</b><span>The first model was plain blocks and did not look like your arm. Redrawn; every experiment rerun because mass changed.</span></li>
+      <li class="fixed"><b>Physics</b><span>Heavier fingers let a soft coupling creep open in MuJoCo and tilt the wrist. The coupling was stiffened.</span></li>
+      <li class="fixed"><b>Website</b><span>Video clips stalled, then invisible banner boxes swallowed header clicks, and 3D views sat off centre.</span></li>
+      <li class="fixed"><b>ROS</b><span>Gazebo servers survived shutdown and published stale object positions to the next run.</span></li>
+      <li class="fixed"><b>Gripper</b><span>Fingers passed through the object in CoppeliaSim's default engine version.</span></li>
+      <li class="fixed"><b>Hang</b><span>When CoppeliaSim crashed, the client waited for ever to deliver a message to it. Unsent messages are now dropped.</span></li>
+      <li class="gap"><b>Time</b><span>One overnight benchmark took over eight hours while another job loaded the machine. It was rerun on an idle machine, so the speed figures are fair.</span></li>
+      <li class="gap"><b>Reboot</b><span>The computer restarted mid-session and temporary files were lost. The repository was intact and work resumed from it.</span></li>
+      <li class="risk"><b>Missed</b><span>Phase 5 was reported done while its results were nearly invisible on the site. You caught it.</span></li>
+      <li class="risk"><b>Open</b><span>CoppeliaSim still crashes now and then, and its Bullet results vary from run to run.</span></li>
+      <li class="risk"><b>Open</b><span>No servo value or dimension is measured, so no result transfers to the real arm yet.</span></li>
+    </ul>
+  </div>
+  <p slot="answer">
+    The gripper passed straight through the object in one simulator. I ruled out joint limits, solver
+    iterations and finger inertia one at a time, and found the default physics engine version was the
+    cause.
+  </p>
+</Guide>

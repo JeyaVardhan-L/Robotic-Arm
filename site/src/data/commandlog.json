@@ -1,0 +1,2432 @@
+{
+"left_out": 53,
+"entries": [
+{
+"at": "2026-12-22T20:39:28.964Z",
+"what": "",
+"command": "cd .; cat /etc/os-release | head -4; uname -m; nproc; lscpu | grep 'Model name'; free -h; df -h . ; lspci 2>/dev/null | grep -Ei 'vga|3d'; nvidia-smi -L 2>/dev/"
+},
+{
+"at": "2026-12-22T20:39:44.896Z",
+"what": "",
+"command": "ssh -T -o BatchMode=yes -o ConnectTimeout=10 git@github.com 2>&1; echo ---; ldconfig -p | grep -E 'libEGL\\.so|libOSMesa|libGL\\.so\\.1|libGLX_mesa|libEGL_mesa|lib\necho ---; cd $SCRATCH && printf 'numpy\\nscipy\\nmujoco\\nbuild123d\\npin\\nhypothesis\\nmatplotlib\\ntrimesh\\npytest\\nruff\\nmypy\\npyyaml\\n' > req.in && uv pip compile"
+},
+{
+"at": "2026-12-22T20:39:57.969Z",
+"what": "",
+"command": "which gnome-session-inhibit; ls -l /dev/dri/; getfacl -p /dev/dri/renderD128 2>/dev/null; test -r /dev/dri/renderD128 -a -w /dev/dri/renderD128 && echo render-o"
+},
+{
+"at": "2026-12-22T20:41:07.699Z",
+"what": "Block suspend while the build runs",
+"command": "gnome-session-inhibit --inhibit suspend:idle --reason \"Robotic-Arm build run\" sleep 50000"
+},
+{
+"at": "2026-12-22T20:41:12.019Z",
+"what": "",
+"command": "cd .\ncat > .git/hooks/pre-commit <<'EOF'\n#!/usr/bin/env bash\n# \"pre-commit\" blocks early commits; \"pre-commit wait\" sleeps until one is allowed.\n\u2026 20 more lines"
+},
+{
+"at": "2026-12-22T20:43:04.883Z",
+"what": "",
+"command": "cd $SCRATCH\nfor v in 7.5.3 7.4.0 7.0.0 6.4.0; do echo \"astro $v $(npm view astro@$v engines.node)\"; done\nnpm view astro versions --json | tail -15 | tr -d '\\n'; echo\nnpm view typescript versions --json | grep -E '\"(5\\.9|6\\.0)\\.[0-9]+\"' | tail -3\n\u2026 4 more lines"
+},
+{
+"at": "2026-12-22T20:44:09.378Z",
+"what": "Wait for commit gap",
+"command": "./.git/hooks/pre-commit wait"
+},
+{
+"at": "2026-12-22T20:44:46.544Z",
+"what": "",
+"command": "mkdir -p ./robot ./docs; cd .\ncat > robot/__init__.py <<'EOF'\n\"\"\"Robot specification, parametric CAD and model generators.\"\"\"\nEOF\n\u2026 240 more lines"
+},
+{
+"at": "2026-12-22T20:44:53.717Z",
+"what": "",
+"command": "cd .\ncat > robot/hardware_todo.py <<'EOF'\n\"\"\"Write docs/hardware-todo.md from the specification.\"\"\"\n\n\u2026 44 more lines"
+},
+{
+"at": "2026-12-22T20:46:37.978Z",
+"what": "",
+"command": "cd .\ncat > tests/test_model_files.py <<'EOF'\n\"\"\"Phase 1 gate: the URDF and the MJCF describe the same robot.\n\n\u2026 76 more lines"
+},
+{
+"at": "2026-12-22T20:47:04.157Z",
+"what": "",
+"command": "cd .\n.venv/bin/ruff check --fix -q . ; .venv/bin/ruff format -q .\n.git/hooks/pre-commit; git stash list\ngit diff --cached --stat | tail -1\n\u2026 16 more lines"
+},
+{
+"at": "2026-12-22T20:47:22.221Z",
+"what": "",
+"command": "cd .\nmkdir -p site && cd site\ncat > package.json <<'EOF'\n{\n\u2026 15 more lines"
+},
+{
+"at": "2026-12-22T20:49:01.067Z",
+"what": "",
+"command": "cd ./site\nfor v in 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14; do e=$(npm view astro@7.4.$v engines.node 2>/dev/null); echo \"7.4.$v $e\"; done | tr '\\n' ';'; echo; npm audit 2>&1 "
+},
+{
+"at": "2026-12-22T20:50:08.412Z",
+"what": "",
+"command": "cd .\nmkdir -p labs results\ncat > labs/__init__.py <<'EOF'\n\"\"\"Numbered experiments. Each writes its results to results/.\"\"\"\n\u2026 221 more lines"
+},
+{
+"at": "2026-12-22T20:50:20.203Z",
+"what": "",
+"command": "cd .\npython3 - <<'EOF'\np='robot/render.py'; s=open(p).read()\ns=s.replace('''  <asset><texture type=\"skybox\" builtin=\"flat\" rgb1=\"1 1 1\" width=\"8\" height=\"8\"/></asset>\n\u2026 7 more lines"
+},
+{
+"at": "2026-12-22T20:50:30.099Z",
+"what": "",
+"command": "cd ./site && npx astro check 2>&1 | tail -15 && npx astro build 2>&1 | tail -12\ncat > $SCRATCH/shot.py <<'EOF'\n# usage: shot.py URL outdir name  -> full-page screenshots at 1280 and 375 px via Chrome DevTools\nimport base64, json, subprocess, sys, time, urllib.request, tempfile\n\u2026 32 more lines"
+},
+{
+"at": "2026-12-22T20:50:42.756Z",
+"what": "",
+"command": "cd ./site; S=$SCRATCH\n(npx astro preview --port 4329 > $S/preview.log 2>&1 & echo $! > $S/preview.pid); sleep 4\n$S/tools/bin/python $S/shot.py http://localhost:4329/Robotic-Arm/ $S home\n$S/tools/bin/python -c \"\n\u2026 4 more lines"
+},
+{
+"at": "2026-12-22T20:52:06.284Z",
+"what": "",
+"command": "cd .\npython3 - <<'EOF'\np='robot/export.py'; s=open(p).read()\ns=s.replace('''                \"com\": rounded(link.mass_props.com),\n\u2026 235 more lines"
+},
+{
+"at": "2026-12-22T20:52:29.065Z",
+"what": "",
+"command": "cd .\ncat > armkit/jacobian.py <<'EOF'\n\"\"\"Jacobians, manipulability and singularity checks.\n\n\u2026 159 more lines"
+},
+{
+"at": "2026-12-22T20:52:57.576Z",
+"what": "",
+"command": "cd .\ncat > armkit/ik_analytic.py <<'EOF'\n\"\"\"Closed-form inverse kinematics for a grasp point and an approach direction.\n\n\u2026 287 more lines"
+},
+{
+"at": "2026-12-22T20:53:16.983Z",
+"what": "",
+"command": "cd .\ncat > armkit/ik_dls.py <<'EOF'\n\"\"\"Damped least squares inverse kinematics.\n\n\u2026 155 more lines"
+},
+{
+"at": "2026-12-22T20:53:32.492Z",
+"what": "",
+"command": "cd .\ncat > $SCRATCH/dlsx.py <<'EOF'\nimport numpy as np, time, sys\nsys.path.insert(0,'.')\n\u2026 10 more lines"
+},
+{
+"at": "2026-12-22T20:55:44.426Z",
+"what": "",
+"command": "cd .; .git/hooks/pre-commit; python3 - <<'EOF'\np='armkit/jacobian.py'; s=open(p).read()\na=s.index('def geometric'); b=s.index('def approach_basis')\ns=s[:a]+'''def pose_and_jacobian(arm: Arm, q: Array) -> tuple[Array, Array, Array]:\n\u2026 50 more lines"
+},
+{
+"at": "2026-12-22T20:56:04.553Z",
+"what": "",
+"command": "cd .\ncp armkit/ik_dls.py $SCRATCH/ik_dls.orig\ncat > $SCRATCH/dlsy.py <<'EOF'\nimport numpy as np, time, sys, types\n\u2026 23 more lines"
+},
+{
+"at": "2026-12-22T20:56:23.401Z",
+"what": "",
+"command": "cd .\npython3 - <<'EOF'\np='armkit/ik_dls.py'; s=open(p).read()\ns=s.replace('''    damping: float = 0.01,\n\u2026 20 more lines"
+},
+{
+"at": "2026-12-22T20:56:48.603Z",
+"what": "",
+"command": "cd .\ncat > armkit/dynamics.py <<'EOF'\n\"\"\"Rigid-body dynamics by the recursive Newton-Euler algorithm.\n\n\u2026 229 more lines"
+},
+{
+"at": "2026-12-22T20:56:57.616Z",
+"what": "",
+"command": "cd .\ncat >> pyproject.toml <<'EOF'\n\n[[tool.mypy.overrides]]\n\u2026 5 more lines"
+},
+{
+"at": "2026-12-22T20:57:01.237Z",
+"what": "",
+"command": "cd .; .venv/bin/ruff format -q .\nS=$SCRATCH; rm -rf $S/verify; mkdir -p $S/verify && git checkout-index -a --prefix=$S/verify/ && cd $S/verify && git init -q && timeout 100 make test 2>&1 | tai"
+},
+{
+"at": "2026-12-22T21:01:20.054Z",
+"what": "",
+"command": "cd .\ngit commit -q -F - <<'EOF' && git push -q && git log --oneline | head -3\nfeat(robot): add single-source arm specification with provenance\n\n\u2026 13 more lines"
+},
+{
+"at": "2026-12-22T21:01:20.621Z",
+"what": "Wait for commit gap",
+"command": "./.git/hooks/pre-commit wait"
+},
+{
+"at": "2026-12-22T21:01:22.515Z",
+"what": "",
+"command": "cd .\nS=$SCRATCH\ncp pyproject.toml $S/pyproject.full\npython3 - <<'EOF'\n\u2026 8 more lines"
+},
+{
+"at": "2026-12-22T21:02:18.206Z",
+"what": "",
+"command": "cd .\ncp $SCRATCH/pyproject.full $SCRATCH/pyproject.keep\ncat > armkit/trajectory.py <<'EOF'\n\"\"\"Joint-space trajectories that respect velocity and acceleration limits.\n\u2026 152 more lines"
+},
+{
+"at": "2026-12-22T21:02:35.813Z",
+"what": "",
+"command": "cd .\npython3 - <<'EOF'\ns=open('pyproject.toml').read()\ns=s.replace('files = [\"robot\", \"tests\"]','files = [\"armkit\", \"labs\", \"robot\", \"tests\"]')\n\u2026 141 more lines"
+},
+{
+"at": "2026-12-22T21:04:41.147Z",
+"what": "",
+"command": "cd .\ncat > labs/plots.py <<'EOF'\n\"\"\"One black-and-white chart style for every experiment.\"\"\"\n\n\u2026 197 more lines"
+},
+{
+"at": "2026-12-22T21:05:36.259Z",
+"what": "",
+"command": "cd .; S=$SCRATCH\ncat > $S/svg2png.py <<'EOF'\nimport sys, subprocess, os, re\nout=sys.argv[1]\n\u2026 5 more lines"
+},
+{
+"at": "2026-12-22T21:05:45.374Z",
+"what": "",
+"command": "cd .; S=$SCRATCH\npython3 - <<'EOF'\np='labs/torque_budget.py'; s=open(p).read()\na=s.index('    ax.axhline('); b=s.index('    ax.set_xticks')\n\u2026 12 more lines"
+},
+{
+"at": "2026-12-22T21:06:36.130Z",
+"what": "",
+"command": "cd .; mkdir -p docs/decisions\ncat > docs/derivations.md <<'EOF'\n# Derivations\n\n\u2026 204 more lines"
+},
+{
+"at": "2026-12-22T21:07:01.563Z",
+"what": "",
+"command": "S=$SCRATCH; $S/tools/bin/python -c \"\nfrom PIL import Image\na=Image.open('$S/kin-1280.png');b=Image.open('$S/kin-375.png')\nc=Image.new('RGB',(a.width+b.width+40,max(a.height,b.height)),'#888');c.paste(a,(0,0));c.paste(b,(a.width+40,0));c.save('$S/kin.png')\""
+},
+{
+"at": "2026-12-22T21:07:54.675Z",
+"what": "",
+"command": "cd .; mkdir -p sim/mujoco\ncat > sim/__init__.py <<'EOF'\n\"\"\"Simulators behind one interface.\"\"\"\nEOF\n\u2026 229 more lines"
+},
+{
+"at": "2026-12-22T21:08:03.448Z",
+"what": "",
+"command": "cd .\npython3 - <<'EOF'\np='tests/test_mujoco_adapter.py'; s=open(p).read()\ns=s.replace('''    sim.step(inverse(ARM, q, np.zeros(5), wanted))\n\u2026 8 more lines"
+},
+{
+"at": "2026-12-22T21:08:16.448Z",
+"what": "",
+"command": "cd .\npython3 - <<'EOF'\np='tests/test_mujoco_adapter.py'; s=open(p).read()\na=s.index('def test_acceleration_matches'); b=s.index('def test_reset_restores')\n\u2026 15 more lines"
+},
+{
+"at": "2026-12-22T21:08:21.952Z",
+"what": "",
+"command": "cd .; .venv/bin/python -c \"\nimport mujoco; help(mujoco.mj_fullM)\nd=mujoco.MjData(mujoco.MjModel.from_xml_string('<mujoco/>')); print([a for a in dir(d) if a in ('M','qM','qfrc_bias','qLD')])\""
+},
+{
+"at": "2026-12-22T21:08:24.299Z",
+"what": "",
+"command": "cd .; sed -i 's/    mujoco.mj_fullM(sim.model, full, sim.data.qM)/    mujoco.mj_fullM(sim.model, sim.data, full)/' tests/test_mujoco_adapter.py; timeout 110 .ve"
+},
+{
+"at": "2026-12-22T21:08:48.365Z",
+"what": "",
+"command": "cd .\ntimeout 110 .venv/bin/python -m pytest -q tests/test_mujoco_adapter.py 2>&1 | tail -2\ncat > sim/servo.py <<'EOF'\n\"\"\"A model of a hobby servo: what happens between a position command and torque.\n\u2026 191 more lines"
+},
+{
+"at": "2026-12-22T21:09:06.728Z",
+"what": "",
+"command": "cd .\npython3 - <<'EOF'\np='sim/servo.py'; s=open(p).read()\ns=s.replace('''        gap = self.latched - self.setpoint''','''        before = self.setpoint.copy()\n\u2026 26 more lines"
+},
+{
+"at": "2026-12-22T21:09:33.318Z",
+"what": "",
+"command": "cd .\ncat > sim/rollout.py <<'EOF'\n\"\"\"Drive a simulator for a while and record what happened.\"\"\"\n\n\u2026 312 more lines"
+},
+{
+"at": "2026-12-22T21:10:13.495Z",
+"what": "",
+"command": "cd .\ncat > sim/spring.py <<'EOF'\n\"\"\"A rubber band that helps the shoulder, as the tutorial suggests.\n\n\u2026 278 more lines"
+},
+{
+"at": "2026-12-22T21:10:39.557Z",
+"what": "",
+"command": "cd .\nsed -i 's/^FREE_LENGTH_M = .*/#: A band has a natural length; zero would be an ideal spring, not a rubber band.\\nFREE_LENGTH_M = tuple(np.round(np.arange(0.02, \npython3 - <<'EOF'\np='labs/lab02_payload_and_spring.py'; s=open(p).read()\n\u2026 4 more lines"
+},
+{
+"at": "2026-12-22T21:11:22.954Z",
+"what": "",
+"command": "cd .\ncat >> armkit/trajectory.py <<'EOF'\n\n\n\u2026 207 more lines"
+},
+{
+"at": "2026-12-22T21:11:50.977Z",
+"what": "",
+"command": "cd .\nsed -i 's/np.testing.assert_allclose((command - ARM.home) \\* stiffness, gravity_torque(ARM, ARM.home))/expected = gravity_torque(ARM, ARM.home)\\n    np.testing.\ncat > labs/lab03_controllers.py <<'EOF'\n\"\"\"Lab 3. What would better control buy, and what can a hobby servo actually run?\n\u2026 158 more lines"
+},
+{
+"at": "2026-12-22T21:12:59.530Z",
+"what": "",
+"command": "cd .\ncat > labs/pick_place.py <<'EOF'\n\"\"\"One pick-and-place attempt: what is randomised, what the arm does, how it can fail.\n\n\u2026 256 more lines"
+},
+{
+"at": "2026-12-22T21:15:01.921Z",
+"what": "",
+"command": "cd .\npython3 - <<'EOF'\np='labs/pick_place.py'; s=open(p).read()\na=s.index('    for segment in segments:\\n'); b=s.index('        position, up = sim.object_pose()\\n        if segment.name in (\"approach\"')\n\u2026 36 more lines"
+},
+{
+"at": "2026-12-22T21:15:51.150Z",
+"what": "",
+"command": "cd .\ncat > labs/lab04_pick_and_place.py <<'EOF'\n\"\"\"Lab 4. How often does open-loop pick-and-place work when things vary?\n\n\u2026 128 more lines"
+},
+{
+"at": "2026-12-22T21:17:45.527Z",
+"what": "Run the 600 pick-and-place trials",
+"command": "cd .; export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1; time MUJOCO_GL=egl .venv/bin/python -m labs.lab04_pick_and_place"
+},
+{
+"at": "2026-12-22T21:17:45.854Z",
+"what": "",
+"command": "cd .; .git/hooks/pre-commit; git status --short | head -60"
+},
+{
+"at": "2026-12-22T21:17:54.733Z",
+"what": "",
+"command": "cd .; .git/hooks/pre-commit wait && git commit -q -F - <<'EOF' && git push -q && git log --oneline | head -1\nfeat(robot): model arm links and gripper as parametric CAD\n\nBase, turret, upper arm, forearm, wrist, hand and two fingers, each one\n\u2026 9 more lines"
+},
+{
+"at": "2026-12-22T21:17:55.324Z",
+"what": "Wait for commit gap",
+"command": "./.git/hooks/pre-commit wait"
+},
+{
+"at": "2026-12-22T21:18:02.210Z",
+"what": "",
+"command": "cd .; S=$SCRATCH\nmkdir -p $S/full && cp robot/arm.yaml robot/spec.py pyproject.toml Makefile README.md labs/common.py $S/full/\npython3 - <<'EOF'\nimport re\n\u2026 54 more lines"
+},
+{
+"at": "2026-12-22T21:19:30.854Z",
+"what": "",
+"command": "tail -30 $SESSION_TMP"
+},
+{
+"at": "2026-12-22T21:19:37.237Z",
+"what": "",
+"command": "cd .; S=$SCRATCH\ncp $S/full/arm.yaml $S/full/spec.py robot/ && mv robot/spec.py /tmp/x.$$ 2>/dev/null; mv /tmp/x.$$ robot/spec.py\ncp $S/full/pyproject.toml $S/full/Makefile $S/full/README.md . && cp $S/full/common.py labs/common.py\npython3 - <<'EOF'\n\u2026 40 more lines"
+},
+{
+"at": "2026-12-22T21:19:38.161Z",
+"what": "Rerun the 600 pick-and-place trials",
+"command": "cd .; export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1; time MUJOCO_GL=egl .venv/bin/python -m labs.lab04_pick_and_place"
+},
+{
+"at": "2026-12-22T21:19:46.979Z",
+"what": "",
+"command": "cd .; S=$SCRATCH; for f in results/clips/*.mp4; do n=$(basename $f .mp4); d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); ffmpeg -y -logleve"
+},
+{
+"at": "2026-12-22T21:21:31.552Z",
+"what": "",
+"command": "cd .; tail -5 $SESSION_TMP .git/hooks/pre-commit\npython3 - <<'EOF'\np='sim/mujoco/adapter.py'; s=open(p).read()\ns=s.replace('''    if scene.floor:''','''    # A plain backdrop for rendering; it has no effect on the physics.\n\u2026 8 more lines"
+},
+{
+"at": "2026-12-22T21:21:34.834Z",
+"what": "",
+"command": "cd .; python3 -c \"\nimport json;d=json.load(open('results/lab04_pick_and_place.json'))\nprint(d['recorded_failure']); [print(k,v) for k,v in d['conditions'].items()]\"; S=$SCRATCH; for n in lab04_success lab04_failure; do d=$(ffprobe -v error -show_"
+},
+{
+"at": "2026-12-22T21:35:36.568Z",
+"what": "",
+"command": "cd .\ngit commit -q -F - <<'EOF' && git push -q && git log --oneline | head -1\nfeat(robot): generate URDF and MJCF from the specification\n\n\u2026 12 more lines"
+},
+{
+"at": "2026-12-22T21:35:37.072Z",
+"what": "Wait for commit gap",
+"command": "./.git/hooks/pre-commit wait"
+},
+{
+"at": "2026-12-22T21:35:37.630Z",
+"what": "",
+"command": "cd .; git add .github/workflows/ci.yml && git status --short | grep '^A'; grep -n . Makefile | head -30"
+},
+{
+"at": "2026-12-22T21:36:18.941Z",
+"what": "",
+"command": "cd .\npython3 - <<'EOF'\np='armkit/model.py'; s=open(p).read()\ns=s.replace('DOF = 5\\n','DOF = 5\\n#: Assumed acceleration limit for every joint, rad/s^2. Hobby datasheets give none.\\nDEFAULT_ACCELERATION = 8.0\\n');open(p,'w'\n\u2026 273 more lines"
+},
+{
+"at": "2026-12-22T21:36:27.538Z",
+"what": "",
+"command": "cd .\npython3 - <<'EOF'\ndef sub(p,a,b):\n    s=open(p).read(); assert a in s,(p,a); open(p,'w').write(s.replace(a,b,1))\n\u2026 9 more lines"
+},
+{
+"at": "2026-12-22T21:36:47.921Z",
+"what": "",
+"command": "cd .\npython3 - <<'EOF'\ndef sub(p,a,b):\n    s=open(p).read(); assert a in s,(p,a); open(p,'w').write(s.replace(a,b,1))\n\u2026 6 more lines"
+},
+{
+"at": "2026-12-22T21:37:02.836Z",
+"what": "Lint, then rerun all labs end to end",
+"command": "cd .\npython3 - <<'EOF'\np='labs/lab04_pick_and_place.py'; s=open(p).read()\ns=s.replace('values = [label, i,','row = [label, i,').replace('                for v in values\\n','                for v in row\\n')\n\u2026 4 more lines"
+},
+{
+"at": "2026-12-22T21:37:07.071Z",
+"what": "Rerun all labs end to end",
+"command": "cd .; export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1; MUJOCO_GL=egl make -s labs 2>&1; echo EXIT $?"
+},
+{
+"at": "2026-12-22T21:42:18.803Z",
+"what": "",
+"command": "cd .; tail -5 $SESSION_TMP du -sh results; .git/hooks/pre-commit; cd site && timeout 100 npm run -s build 2>&1 | grep -E 'rror|page|Complete' | tail -5; S=$SCRA"
+},
+{
+"at": "2026-12-22T21:42:38.040Z",
+"what": "",
+"command": "S=$SCRATCH; $S/tools/bin/python -c \"\nfrom PIL import Image\na=Image.open('$S/labs-1280.png'); print(a.size)\nh=a.height//2\n\u2026 1 more lines"
+},
+{
+"at": "2026-12-22T21:42:46.678Z",
+"what": "",
+"command": "cd .\npython3 - <<'EOF'\ndef sub(p,a,b):\n    s=open(p).read(); assert a in s,(p,a); open(p,'w').write(s.replace(a,b,1))\n\u2026 8 more lines"
+},
+{
+"at": "2026-12-22T21:52:47.566Z",
+"what": "",
+"command": "cd .; git diff --cached --stat\ngit commit -q -F - <<'EOF' && git push -q && git log --oneline | head -1\nci: run lint, types, tests and generated-file checks\n\n\u2026 8 more lines"
+},
+{
+"at": "2026-12-22T21:52:48.180Z",
+"what": "Wait for commit gap",
+"command": "./.git/hooks/pre-commit wait"
+},
+{
+"at": "2026-12-22T21:52:48.944Z",
+"what": "",
+"command": "cd .; sleep 8; gh run list --limit 3; id=$(gh run list --workflow=CI --limit 1 --json databaseId --jq '.[0].databaseId'); timeout 100 gh run watch $id --exit-st"
+},
+{
+"at": "2026-12-22T21:54:05.863Z",
+"what": "",
+"command": "cd .; S=$SCRATCH\nmkdir -p $S/full/site && cp pyproject.toml Makefile README.md uv.lock $S/full/ && cp site/package.json site/src/lib/site.ts $S/full/site/\npython3 - <<'EOF'\nimport json\n\u2026 25 more lines"
+},
+{
+"at": "2026-12-22T21:54:38.734Z",
+"what": "",
+"command": "cd .; S=$SCRATCH\ncp $S/full/pyproject.toml $S/full/Makefile $S/full/README.md . && cp $S/full/site/package.json site/ && cp $S/full/site/site.ts site/src/lib/\npython3 - <<'EOF'\ns=open('pyproject.toml').read().replace('files = [\"armkit\", \"labs\", \"robot\", \"tests\"]','files = [\"armkit\", \"labs\", \"robot\", \"sim\", \"tests\"]')\n\u2026 11 more lines"
+},
+{
+"at": "2026-12-22T21:54:45.368Z",
+"what": "",
+"command": "cd .; S=$SCRATCH\ncat > $S/knock.py <<'EOF'\nimport sys, numpy as np, collections, multiprocessing as mp\nsys.path.insert(0,'.')\n\u2026 21 more lines"
+},
+{
+"at": "2026-12-22T21:55:07.152Z",
+"what": "",
+"command": "cd .\npython3 - <<'EOF'\ndef sub(p,a,b):\n    s=open(p).read(); assert a in s,(p,a); open(p,'w').write(s.replace(a,b,1))\n\u2026 17 more lines"
+},
+{
+"at": "2026-12-22T21:55:08.124Z",
+"what": "Rerun pick-and-place with segment recording",
+"command": "cd .; export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1; MUJOCO_GL=egl .venv/bin/python -m labs.lab04_pick_and_place; echo EXIT $?"
+},
+{
+"at": "2026-12-22T21:56:00.420Z",
+"what": "",
+"command": "cd .; python3 -c \"\nimport json;d=json.load(open('results/lab04_pick_and_place.json'))\n[print(k,v['success_rate'],v['knocked_over_during'],v['outcomes']) for k,v in d['conditions'].items()]\"; .git/hooks/pre-commit"
+},
+{
+"at": "2026-12-22T22:09:58.273Z",
+"what": "",
+"command": "cd .\ngit commit -q -F - <<'EOF' && git push -q && git log --oneline | head -1\nfeat(site): deploy project shell to GitHub Pages\n\n\u2026 12 more lines"
+},
+{
+"at": "2026-12-22T22:10:58.567Z",
+"what": "",
+"command": "cd .; S=$SCRATCH; timeout 100 gh run watch 51182886303 --exit-status >/dev/null 2>&1; echo CI rc=$?; timeout 60 $S/tools/bin/python $S/shot.py https://jeyavardh"
+},
+{
+"at": "2026-12-22T22:11:43.892Z",
+"what": "",
+"command": "S=$SCRATCH; $S/tools/bin/python -c \"\nfrom PIL import Image\na=Image.open('$S/live-1280.png'); a.resize((a.width//2,a.height//2)).save('$S/live.png')\""
+},
+{
+"at": "2026-12-22T22:11:47.721Z",
+"what": "Wait for phase gap",
+"command": "./.git/hooks/pre-commit wait"
+},
+{
+"at": "2026-12-22T22:11:58.714Z",
+"what": "",
+"command": "cd .; S=$SCRATCH\ncp pyproject.toml $S/full/pyproject.toml; cp armkit/__init__.py $S/full/armkit_init.py\ncat > $S/stage.sh <<'EOF'\n# usage: . stage.sh ; project \"<extra deps>\" \"<extra dev>\" \"<mypy files>\"  ; verify\n\u2026 22 more lines"
+},
+{
+"at": "2026-12-22T22:31:07.877Z",
+"what": "",
+"command": "cd .\ngit commit -q -F - <<'EOF' && git push -q && git log --oneline | head -1\nfeat(kinematics): add product-of-exponentials forward kinematics\n\n\u2026 9 more lines"
+},
+{
+"at": "2026-12-22T22:31:08.468Z",
+"what": "Wait for commit gap",
+"command": "./.git/hooks/pre-commit wait"
+},
+{
+"at": "2026-12-22T22:31:09.077Z",
+"what": "",
+"command": "cd .; . $SCRATCH/stage.sh; git add armkit/jacobian.py tests/test_jacobian.py; verify"
+},
+{
+"at": "2026-12-22T22:31:36.168Z",
+"what": "",
+"command": "cd .; S=$SCRATCH\ncp docs/derivations.md site/src/pages/kinematics.astro site/src/styles/global.css $S/full/\ncat > $S/page.py <<'EOF'\n# usage: page.py 3|4|5  -> write kinematics.astro and derivations.md as of that commit\n\u2026 24 more lines"
+},
+{
+"at": "2026-12-22T22:48:17.901Z",
+"what": "",
+"command": "cd .\ngit commit -q -F - <<'EOF' && git push -q && git log --oneline | head -1\nfeat(kinematics): add Jacobians, manipulability and singularity checks\n\n\u2026 9 more lines"
+},
+{
+"at": "2026-12-22T22:48:18.475Z",
+"what": "Wait for commit gap",
+"command": "./.git/hooks/pre-commit wait"
+},
+{
+"at": "2026-12-22T22:48:20.881Z",
+"what": "",
+"command": "cd .; S=$SCRATCH; . $S/stage.sh\nproject \"matplotlib\" \"\" \"armkit labs robot tests\" && python3 $S/page.py 3 &&\ngit add armkit/ik_analytic.py tests/test_ik_analytic.py labs/plots.py labs/workspace.py docs/derivations.md site/src/pages/kinematics.astro site/src/lib/results\ngit show HEAD:site/src/lib/site.ts > site/src/lib/site.ts && sed -i \"s/  { path: 'story\\/', label: 'Build story' },/&\\n  { path: 'kinematics\\/', label: 'Kinemat\n\u2026 1 more lines"
+},
+{
+"at": "2026-12-22T23:05:29.802Z",
+"what": "",
+"command": "cd .\ngit commit -q -F - <<'EOF' && git push -q && git log --oneline | head -1\nfeat(kinematics): derive closed-form IK for position and approach axis\n\n\u2026 15 more lines"
+},
+{
+"at": "2026-12-22T23:05:30.407Z",
+"what": "Wait for commit gap",
+"command": "./.git/hooks/pre-commit wait"
+},
+{
+"at": "2026-12-22T23:05:31.587Z",
+"what": "",
+"command": "cd .; S=$SCRATCH; . $S/stage.sh\npython3 $S/page.py 4 &&\ngit add armkit/ik_dls.py tests/test_ik_dls.py tests/test_ik_gate.py labs/ik_benchmark.py docs/derivations.md docs/decisions/001-adaptive-damping.md site/src/pag\nOPENBLAS_NUM_THREADS=1 timeout 110 .venv/bin/python -m labs.ik_benchmark && git add results/ik_benchmark.json && verify"
+},
+{
+"at": "2026-12-22T23:22:41.272Z",
+"what": "",
+"command": "cd .\ngit commit -q -F - <<'EOF' && git push -q && git log --oneline | head -1\nfeat(kinematics): add damped least squares IK and benchmark it\n\n\u2026 12 more lines"
+},
+{
+"at": "2026-12-22T23:22:41.990Z",
+"what": "Wait for commit gap",
+"command": "./.git/hooks/pre-commit wait"
+},
+{
+"at": "2026-12-22T23:22:43.481Z",
+"what": "",
+"command": "cd .; S=$SCRATCH; . $S/stage.sh\npython3 $S/page.py 5 &&\ngit add armkit/dynamics.py armkit/torque_budget.py tests/test_dynamics.py labs/torque_budget.py docs/derivations.md site/src/pages/kinematics.astro &&\nOPENBLAS_NUM_THREADS=1 timeout 110 .venv/bin/python -m labs.torque_budget >/dev/null && git add results/torque_budget.json results/plots/torque_budget.svg && ve"
+},
+{
+"at": "2026-12-22T23:39:52.325Z",
+"what": "",
+"command": "cd .\ngit commit -q -F - <<'EOF' && git push -q && git log --oneline | head -1\nfeat(dynamics): add recursive Newton-Euler and servo torque budget\n\n\u2026 10 more lines"
+},
+{
+"at": "2026-12-22T23:39:52.958Z",
+"what": "Wait for commit gap",
+"command": "./.git/hooks/pre-commit wait"
+},
+{
+"at": "2026-12-22T23:39:53.776Z",
+"what": "",
+"command": "cd .; S=$SCRATCH; . $S/stage.sh\ncp $S/full/derivations.md docs/derivations.md\ngit add armkit/trajectory.py tests/test_trajectory.py docs/derivations.md && git status --short | grep -v '??'; verify"
+},
+{
+"at": "2026-12-22T23:57:04.747Z",
+"what": "Wait for phase gap",
+"command": "./.git/hooks/pre-commit wait"
+},
+{
+"at": "2026-12-22T23:57:05.565Z",
+"what": "",
+"command": "cd .; S=$SCRATCH; . $S/stage.sh\nproject \"\" \"\" \"armkit labs robot sim tests\"\ngit add sim/__init__.py sim/base.py sim/mujoco tests/test_mujoco_adapter.py && git status --short | grep '^A'; verify"
+},
+{
+"at": "2026-12-23T00:18:15.231Z",
+"what": "",
+"command": "cd .\ngit commit -q -F - <<'EOF' && git push -q && git log --oneline | head -1\nfeat(sim): define simulator interface and MuJoCo adapter\n\n\u2026 11 more lines"
+},
+{
+"at": "2026-12-23T00:18:15.845Z",
+"what": "Wait for commit gap",
+"command": "./.git/hooks/pre-commit wait"
+},
+{
+"at": "2026-12-23T00:18:16.650Z",
+"what": "",
+"command": "cd .; S=$SCRATCH; . $S/stage.sh\n.venv/bin/python -m robot.hardware_todo\ngit add sim/servo.py tests/test_servo.py robot/arm.yaml robot/spec.py docs/hardware-todo.md && git status --short | grep '^[AM]'; verify"
+},
+{
+"at": "2026-12-23T00:19:06.548Z",
+"what": "",
+"command": "cd .; S=$SCRATCH\ncp site/src/pages/labs.astro $S/full/labs.astro\ncat > $S/labpage.py <<'EOF'\n# usage: labpage.py K -> labs.astro with experiments 1..K\n\u2026 14 more lines"
+},
+{
+"at": "2026-12-23T00:19:11.652Z",
+"what": "",
+"command": "cd .; S=$SCRATCH; rm results/clips/*; export OPENBLAS_NUM_THREADS=1; for l in lab01_step_and_tracking; do MUJOCO_GL=egl timeout 110 .venv/bin/python -m labs.$l "
+},
+{
+"at": "2026-12-23T00:35:28.080Z",
+"what": "",
+"command": "cd .\ngit commit -q -F - <<'EOF' && git push -q && git log --oneline | head -1\nfeat(sim): model hobby servo deadband, backlash and torque-speed limits\n\n\u2026 13 more lines"
+},
+{
+"at": "2026-12-23T00:35:28.655Z",
+"what": "Wait for commit gap",
+"command": "./.git/hooks/pre-commit wait"
+},
+{
+"at": "2026-12-23T00:35:31.061Z",
+"what": "",
+"command": "cd .; S=$SCRATCH; . $S/stage.sh\npython3 $S/labpage.py 1; cp $S/full/site/site.ts site/src/lib/site.ts; cp $S/full/site/package.json site/package.json\ngit add sim/rollout.py labs/video.py labs/paths.py labs/lab01_step_and_tracking.py .gitignore site/scripts_copy.mjs site/package.json site/src/lib/site.ts site/\nexport OPENBLAS_NUM_THREADS=1; MUJOCO_GL=egl timeout 110 .venv/bin/python -m labs.lab01_step_and_tracking >/dev/null && git add results/lab01_step_and_tracking."
+},
+{
+"at": "2026-12-23T00:52:40.646Z",
+"what": "",
+"command": "cd .\ngit commit -q -F - <<'EOF' && git push -q && git log --oneline | head -1\nfeat(labs): measure step response and trajectory tracking\n\n\u2026 12 more lines"
+},
+{
+"at": "2026-12-23T00:52:41.248Z",
+"what": "Wait for commit gap",
+"command": "./.git/hooks/pre-commit wait"
+},
+{
+"at": "2026-12-23T00:52:43.302Z",
+"what": "",
+"command": "cd .; S=$SCRATCH; . $S/stage.sh\npython3 $S/labpage.py 2\ngit add sim/spring.py tests/test_spring.py labs/lab02_payload_and_spring.py site/src/pages/labs.astro\nexport OPENBLAS_NUM_THREADS=1; MUJOCO_GL=egl timeout 115 .venv/bin/python -m labs.lab02_payload_and_spring >/dev/null && git add results/lab02_payload_and_sprin"
+},
+{
+"at": "2026-12-23T01:09:52.019Z",
+"what": "",
+"command": "cd .\ngit commit -q -F - <<'EOF' && git push -q && git log --oneline | head -1\nfeat(labs): map payload limits and compare shoulder spring assistance\n\n\u2026 11 more lines"
+},
+{
+"at": "2026-12-23T01:09:52.640Z",
+"what": "Wait for commit gap",
+"command": "./.git/hooks/pre-commit wait"
+},
+{
+"at": "2026-12-23T01:09:54.093Z",
+"what": "",
+"command": "cd .; S=$SCRATCH; . $S/stage.sh\npython3 $S/labpage.py 3\ngit add armkit/control.py tests/test_control.py labs/lab03_controllers.py site/src/pages/labs.astro\nexport OPENBLAS_NUM_THREADS=1; MUJOCO_GL=egl timeout 115 .venv/bin/python -m labs.lab03_controllers >/dev/null && git add results/lab03_controllers.json results"
+},
+{
+"at": "2026-12-23T01:10:59.699Z",
+"what": "",
+"command": "cd .; git show HEAD:docs/hardware-todo.md | diff -q - docs/hardware-todo.md; git diff HEAD --stat | tail; python3 - <<'EOF'\ns=open('README.md').read()\ns=s.replace(\"## How to read the numbers\",'''## What works, and what does not yet\n\n\u2026 20 more lines"
+},
+{
+"at": "2026-12-23T01:27:03.587Z",
+"what": "",
+"command": "cd .\ngit commit -q -F - <<'EOF' && git push -q && git log --oneline | head -1\nfeat(control): compare PID, gravity compensation and computed torque\n\n\u2026 12 more lines"
+},
+{
+"at": "2026-12-23T01:27:04.170Z",
+"what": "Wait for commit gap",
+"command": "./.git/hooks/pre-commit wait"
+},
+{
+"at": "2026-12-23T01:27:06.200Z",
+"what": "",
+"command": "cd .; S=$SCRATCH; . $S/stage.sh\ncp $S/full/labs.astro site/src/pages/labs.astro\ngit add labs/pick_place.py labs/lab04_pick_and_place.py tests/test_pick_place.py Makefile README.md site/src/pages/labs.astro\nexport OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1; MUJOCO_GL=egl .venv/bin/python -m labs.lab04_pick_and_place >/dev/null && git add results/lab04_pick_and_place."
+},
+{
+"at": "2026-12-23T01:28:48.566Z",
+"what": "",
+"command": "cd .; python3 - <<'EOF'\nimport json\nr=lambda n: json.load(open(f'results/{n}.json'))\na=r('lab01_step_and_tracking')['tracking']; print({k:(v['rms_tool_error_mm'],v['max_tool_error_mm']) for k,v in a.items()})\n\u2026 7 more lines"
+},
+{
+"at": "2026-12-23T01:46:28.667Z",
+"what": "",
+"command": "cd .; gh run list --limit 14; gh run view 51221248120 --log-failed | tail -60"
+},
+{
+"at": "2026-12-23T01:46:37.832Z",
+"what": "",
+"command": "S=$SCRATCH; B=https://jeyavardhan-l.github.io/Robotic-Arm; for p in \"\" story/ kinematics/ labs/ clips/lab04_success.mp4 clips/lab04_failure.mp4 clips/lab01_trac\nfrom PIL import Image\na=Image.open('$S/livelabs-375.png'); h=a.height//4\nc=Image.new('RGB',(375*4+60,h),'#888')\n\u2026 2 more lines"
+},
+{
+"at": "2026-12-23T01:46:54.866Z",
+"what": "",
+"command": "B=https://jeyavardhan-l.github.io; for u in $(curl -s $B/Robotic-Arm/labs/ | grep -oE '<img src=\"[^\"]+\"' | cut -d'\"' -f2); do printf '%s %s\\n' \"$(curl -s -o /de\nS=$SCRATCH; sed 's/time.sleep(3)$/time.sleep(2)\\n        call(\"Runtime.evaluate\",expression=\"(async()=>{for(const i of document.images){i.loading=\\x27eager\\x27;"
+},
+{
+"at": "2026-12-23T02:42:58.578Z",
+"what": "",
+"command": "git status --short && git log --oneline | head -2 && .git/hooks/pre-commit\nR=$SCRATCH/refs; mkdir -p $R && cd $R\nfor r in cloudai-x/threejs-skills emilkowalski/skills greensock/gsap-skills; do d=${r/\\//_}; [ -d $d ] || git clone -q --depth 1 https://github.com/$r.git $d; e"
+},
+{
+"at": "2026-12-23T02:42:59.924Z",
+"what": "",
+"command": "R=$SCRATCH/refs/tutorial; mkdir -p $R && cd $R\ncurl -sL -A 'Mozilla/5.0' https://howtomechatronics.com/projects/diy-arduino-robot-arm-with-smartphone-control/ -o page.html\ngrep -oE 'https://howtomechatronics.com/wp-content/uploads/[^\" ]+\\.(jpg|png|webp)' page.html | sort -u | grep -viE '\\-[0-9]+x[0-9]+\\.' | head -40"
+},
+{
+"at": "2026-12-23T02:43:11.893Z",
+"what": "",
+"command": "cd $SCRATCH/refs/tutorial; for u in Arduino-Robot-Arm-3D-Model Arduino-Robotic-Arm-3D-Printed Arduino-Robot-Arm-Parts DIY-Arduino-Robot-Arm-with-Smartphone-Cont"
+},
+{
+"at": "2026-12-23T02:43:45.648Z",
+"what": "",
+"command": "cd .; cat robot/cad.py robot/export.py; cat robot/model.py | head -150; cat robot/arm.yaml"
+},
+{
+"at": "2026-12-23T02:43:46.641Z",
+"what": "",
+"command": "cd .; ls -R site/src site/public robot/generated | head -60; cat site/package.json site/src/layouts/*.astro site/src/pages/index.astro; ffprobe -v error -show_e"
+},
+{
+"at": "2026-12-23T02:43:48.369Z",
+"what": "",
+"command": "cd $SCRATCH/refs; sed -n 1,400p greensock_gsap-skills/skills/gsap-scrolltrigger/SKILL.md | head -150; grep -nE '^#|DrawSVG|SplitText|free' greensock_gsap-skills"
+},
+{
+"at": "2026-12-23T02:43:49.254Z",
+"what": "",
+"command": "cd $SCRATCH/refs/cloudai-x_threejs-skills/skills; grep -nE '^##|Environment|ACES|shadow|RoomEnvironment|EdgesGeometry|setPixelRatio|colorSpace' threejs-lighting"
+},
+{
+"at": "2026-12-23T02:44:10.237Z",
+"what": "",
+"command": "cd .; cat labs/video.py labs/paths.py sim/rollout.py; cat labs/lab01_step_and_tracking.py; cat labs/lab04_pick_and_place.py; cat labs/pick_place.py"
+},
+{
+"at": "2026-12-23T02:46:08.946Z",
+"what": "",
+"command": "cd .; .venv/bin/python -m pytest -q -p no:cacheprovider > $SCRATCH/pt.txt 2>&1; echo $?; grep -vE 'nanobind|leaked|skipped remainder|^ *-' $SCRATCH/pt.txt | tai"
+},
+{
+"at": "2026-12-23T02:46:51.041Z",
+"what": "",
+"command": "cd .; cat tests/test_mujoco_adapter.py | sed -n 1,30p; .venv/bin/python -c \"\nfrom robot.cad import *; from robot.spec import load_spec\nfor l in (wrist(load_spec()),hand(load_spec())): print(l.name, l.solid.is_valid, len(l.solid.solids()), [round(s.volume) for s in l.solid.solids()])\nimport numpy as np, mujoco\n\u2026 8 more lines"
+},
+{
+"at": "2026-12-23T02:47:02.458Z",
+"what": "",
+"command": "cd .; python3 - <<'EOF'\np='robot/cad.py'; s=open(p).read()\ns=s.replace(\"    solid = Part(max(solid.solids(), key=lambda s: s.volume).wrapped)\\n\",\"    solid = _largest(solid)\\n\")\ns=s.replace(\"def _group(parts\",\"def _largest(part: Part) -> Part:\\n    \\\"\\\"\\\"Drop slivers left behind by a cut.\\\"\\\"\\\"\\n    return Part(Compound([max(part.solids\n\u2026 10 more lines"
+},
+{
+"at": "2026-12-23T02:47:44.206Z",
+"what": "",
+"command": "cd .; cat sim/mujoco.py"
+},
+{
+"at": "2026-12-23T02:47:45.442Z",
+"what": "",
+"command": "cd .; ls sim sim/mujoco; cat sim/mujoco/*.py"
+},
+{
+"at": "2026-12-23T02:47:51.459Z",
+"what": "",
+"command": "cd .; .venv/bin/python -c \"\nimport numpy as np\nfrom armkit import load_arm; from armkit.dynamics import gravity_torque\nfrom sim.base import Scene; from sim.mujoco import MujocoSimulator\n\u2026 6 more lines"
+},
+{
+"at": "2026-12-23T02:48:01.229Z",
+"what": "",
+"command": "cd .; git checkout tests/test_mujoco_adapter.py; python3 - <<'EOF'\np='robot/export.py'; s=open(p).read()\ns=s.replace('''    ET.SubElement(equality, \"joint\", joint1=\"finger_right_joint\", joint2=\"finger_left_joint\")''','''    # The fingers are geared together, so the\n    ET.SubElement(\n\u2026 15 more lines"
+},
+{
+"at": "2026-12-23T02:48:44.233Z",
+"what": "",
+"command": "cd .; cat > $SCRATCH/look.py <<'EOF'\nimport numpy as np\nfrom PIL import Image\nfrom robot.render import render\n\u2026 11 more lines"
+},
+{
+"at": "2026-12-23T02:48:57.551Z",
+"what": "",
+"command": "cd .; python3 - <<'EOF'\np='robot/cad.py'; s=open(p).read()\ns=s.replace(\"(offset - 9.0, -34.0, axis_z - 4.0)\",\"(offset - 9.0, -29.0, axis_z - 4.0)\")\ns=s.replace('(-9.0, -30.0, 0.0), \"y\")','(-9.0, -24.0, 0.0), \"y\")')\n\u2026 5 more lines"
+},
+{
+"at": "2026-12-23T02:49:13.625Z",
+"what": "",
+"command": "cd .; make generate >/dev/null 2>&1; rm labs/video.py; cat > labs/replay.py <<'EOF'\n\"\"\"Record a simulation as joint angles over time, for the website to play back.\n\nThe browser draws the arm itself, so a replay is only numbers: the joints, the\n\u2026 107 more lines"
+},
+{
+"at": "2026-12-23T02:49:14.752Z",
+"what": "Rerun all experiments with the new arm",
+"command": "cd .; make labs > $SCRATCH/labs.log 2>&1; echo rc=$?; grep -vE 'nanobind|leaked|skipped|^ *-' $SCRATCH/labs.log | tail -30; du -sh results/replays; ls results/r"
+},
+{
+"at": "2026-12-23T02:49:49.200Z",
+"what": "",
+"command": "cd ./site; npm install -E gsap@3.15.1 three@0.188.0 @fontsource/space-grotesk @fontsource/ibm-plex-mono @fontsource/caveat 2>&1 | tail -3; npm install -E -D @ty"
+},
+{
+"at": "2026-12-23T02:50:05.185Z",
+"what": "",
+"command": "cd .; grep -vE 'nanobind|leaked|skipped|^ *-' $SCRATCH/labs.log | tail -30"
+},
+{
+"at": "2026-12-23T02:50:07.429Z",
+"what": "",
+"command": "cd .; git rm -q --cached labs/video.py && git add labs/replay.py"
+},
+{
+"at": "2026-12-23T02:50:08.556Z",
+"what": "Rerun all experiments with the new arm",
+"command": "cd .; make labs > $SCRATCH/labs.log 2>&1; echo rc=$?; grep -vE 'nanobind|leaked|skipped|^ *-' $SCRATCH/labs.log | tail -30; du -sh results/replays; ls results/r"
+},
+{
+"at": "2026-12-23T02:50:31.161Z",
+"what": "",
+"command": "mkdir -p ./site/test; cat > ./site/test/make_vectors.py <<'EOF'\n\"\"\"Reference answers from armkit for the TypeScript port: `make vectors`.\"\"\"\n\nimport json\n\u2026 76 more lines"
+},
+{
+"at": "2026-12-23T02:50:36.922Z",
+"what": "",
+"command": "cd ./site; v=$(node -p \"require('esbuild/package.json').version\"); npm install -E -D esbuild@$v @types/node@22 >/dev/null 2>&1; echo $v\nsed -i \"s#const read = (path: string) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));#// Paths are relative to site/, where npm runs the te\nnode -e \"const f='package.json',p=require('./'+f);p.scripts.test='esbuild test/robot.test.ts --bundle --platform=node --format=esm --log-level=warning --outfile\nnpm test 2>&1 | tail -20"
+},
+{
+"at": "2026-12-23T02:50:44.180Z",
+"what": "",
+"command": "cd ./site; npm install -E -D esbuild @types/node@22 2>&1 | tail -2; npm test 2>&1 | tail -20"
+},
+{
+"at": "2026-12-23T02:50:48.879Z",
+"what": "",
+"command": "cd ./site; ls node_modules/.bin/esbuild; npx esbuild --version; npx esbuild test/robot.test.ts --bundle --platform=node --format=esm --outfile=node_modules/.tes"
+},
+{
+"at": "2026-12-23T02:50:52.860Z",
+"what": "",
+"command": "cd ./site; sed -i 's#node_modules/.test/robot.mjs#.test/robot.mjs#g' package.json; echo 'site/.test/' >> ../.gitignore; npm test 2>&1 | tail -22"
+},
+{
+"at": "2026-12-23T02:51:23.551Z",
+"what": "",
+"command": "cd .; tail -3 $SESSION_TMP grep -vE 'nanobind|leaked|skipped|^ *-' $SCRATCH/labs.log | tail -30; ls -la results/replays"
+},
+{
+"at": "2026-12-23T02:52:46.842Z",
+"what": "",
+"command": "cd ./site; cat > src/scripts/hero.ts <<'EOF'\n// The hero: the arm appears as a line drawing, then fills in as the printed robot.\nimport { gsap } from 'gsap';\nimport * as THREE from 'three';\n\u2026 209 more lines"
+},
+{
+"at": "2026-12-23T02:53:30.024Z",
+"what": "",
+"command": "cd ./site; cat > src/scripts/lab.ts <<'EOF'\n// Plays recorded simulations: tabs, transport controls and a live error trace.\nimport * as THREE from 'three';\nimport modelJson from '../../../robot/generated/model.json';\n\u2026 202 more lines"
+},
+{
+"at": "2026-12-23T02:53:32.885Z",
+"what": "",
+"command": "cd .; ls results/plots docs; cat results/ik_benchmark.json | tail -30"
+},
+{
+"at": "2026-12-23T02:53:50.038Z",
+"what": "",
+"command": "cd .; tail -8 $SCRATCH/labs.log | cut -c1-250; ls results/replays; du -sh results/replays"
+},
+{
+"at": "2026-12-23T02:53:52.229Z",
+"what": "",
+"command": "cd ./site; timeout 100 npm run -s check 2>&1 | grep -vE '^\\s*$' | tail -30; timeout 100 npm run -s build 2>&1 | grep -E 'rror|Complete|warn' | head"
+},
+{
+"at": "2026-12-23T02:54:36.305Z",
+"what": "",
+"command": "cat $SCRATCH/shot.py"
+},
+{
+"at": "2026-12-23T02:54:40.102Z",
+"what": "Serve the built site locally",
+"command": "npm run preview -- --port 4399"
+},
+{
+"at": "2026-12-23T02:54:45.750Z",
+"what": "",
+"command": "cd $SCRATCH; cat > view.py <<'EOF'\n# usage: view.py URL name width height [js-to-run ...]: one viewport shot per step\nimport base64, json, subprocess, sys, time, urllib.request, tempfile\nfrom websocket import create_connection\n\u2026 34 more lines"
+},
+{
+"at": "2026-12-23T02:55:06.194Z",
+"what": "",
+"command": "cat $SESSION_TMP ss -ltnp 2>/dev/null | grep 4399"
+},
+{
+"at": "2026-12-23T02:55:09.325Z",
+"what": "",
+"command": "cd $SCRATCH; timeout 100 tools/bin/python view.py http://localhost:4399/Robotic-Arm/ home 1440 900 \"0\" \"document.documentElement.style.scrollBehavior='auto';scr"
+},
+{
+"at": "2026-12-23T02:55:34.804Z",
+"what": "",
+"command": "cd .; sed -i 's/position: \\[0.3, -0.56, 0.27\\], target: \\[0.06, 0, 0.12\\]/position: [0.25, -0.47, 0.25], target: [0.065, 0, 0.125]/' site/src/scripts/hero.ts; s"
+},
+{
+"at": "2026-12-23T02:56:27.574Z",
+"what": "",
+"command": "cd .; S=$SCRATCH\ngit checkout -q -- results/model_agreement.json results/workspace.json results/ik_benchmark.json results/plots/workspace.svg 2>/dev/null\ngit add robot tests labs results/*.json results/*.csv results/plots Makefile README.md site/src/assets/arm.png\ngit status --short | grep -v '^??'; \n\u2026 1 more lines"
+},
+{
+"at": "2026-12-23T02:58:12.091Z",
+"what": "",
+"command": "cd $SCRATCH/v1/site; timeout 200 npx astro build 2>&1 | tail -15; echo rc=${PIPESTATUS[0]}; grep -n recorded_failure src/pages/labs.astro"
+},
+{
+"at": "2026-12-23T02:58:19.669Z",
+"what": "",
+"command": "cd .; S=$SCRATCH\ngit show HEAD:site/src/pages/labs.astro | sed 's/caption={`A failed trial: ${lab4.recorded_failure}.`}/caption=\"A failed trial.\"/' > $S/labs_old.astro\ngit update-index --cacheinfo 100644,$(git hash-object -w $S/labs_old.astro),site/src/pages/labs.astro\ncp $S/labs_old.astro $S/v1/site/src/pages/labs.astro; (cd $S/v1/site && timeout 150 npx astro check 2>&1 | tail -6); .git/hooks/pre-commit; git diff --cached --"
+},
+{
+"at": "2026-12-23T02:58:24.835Z",
+"what": "",
+"command": "cd $SCRATCH/v1/site; timeout 150 npx astro check 2>&1 | grep -B3 -A8 -m1 'error ts\\|- error\\|error' | head -30"
+},
+{
+"at": "2026-12-23T02:58:31.661Z",
+"what": "",
+"command": "cd .\ngit commit -q -F - <<'EOF' && git push -q && git log --oneline | head -1\nfeat(robot): redraw the arm to match the built one and record replays\n\n\u2026 16 more lines"
+},
+{
+"at": "2026-12-23T02:58:32.232Z",
+"what": "Wait for commit gap",
+"command": "./.git/hooks/pre-commit wait"
+},
+{
+"at": "2026-12-23T02:58:34.312Z",
+"what": "",
+"command": "cd ./site; git checkout -q -- src/pages/labs.astro 2>/dev/null; rm -f src/pages/labs.astro; timeout 100 npm run -s build 2>&1 | grep -E 'rror|Complete'; timeout\nS=$SCRATCH; cd $S; B=http://localhost:4399/Robotic-Arm\ntimeout 100 tools/bin/python view.py \"$B/lab/\" lab 1440 900 \"scrollTo(0,0)\" \"document.documentElement.style.scrollBehavior='auto';scrollTo(0,document.querySelec"
+},
+{
+"at": "2026-12-23T02:59:23.749Z",
+"what": "",
+"command": "cd ./site; python3 - <<'EOF'\ndef sub(p, a, b):\n    s = open(p).read(); assert a in s, (p, a); open(p, 'w').write(s.replace(a, b, 1))\np='src/pages/lab.astro'\n\u2026 45 more lines"
+},
+{
+"at": "2026-12-23T03:00:24.807Z",
+"what": "",
+"command": "cd .; python3 - <<'EOF'\ndef sub(p, a, b, n=1):\n    s = open(p).read(); assert a in s, (p, a); open(p, 'w').write(s.replace(a, b, n))\nsub('site/src/styles/global.css', '@media (max-width: 640px) {\\n  body {', '@media (max-width: 640px) {\\n  .top {\\n    position: static;\\n  }\\n  nav {\\n    gap:\n\u2026 11 more lines"
+},
+{
+"at": "2026-12-23T03:00:38.336Z",
+"what": "",
+"command": "cd .; S=$SCRATCH; .venv/bin/python -c \"\nfrom PIL import Image\nImage.open('$S/og-0.png').convert('RGB').crop((0,0,1185,622)).resize((1200,630)).save('site/public/og.png',optimize=True)\"; ls -la site/public; cd site && timeo"
+},
+{
+"at": "2026-12-23T03:00:52.041Z",
+"what": "",
+"command": "cd .; S=$SCRATCH\ngit add -A site README.md Makefile .github .gitignore results; git status --short\nrm -rf $S/v2 && mkdir -p $S/v2 && git checkout-index -a --prefix=$S/v2/ && cd $S/v2 && git init -q && git add -A && (env -u VIRTUAL_ENV timeout 280 make setup t"
+},
+{
+"at": "2026-12-23T03:01:05.352Z",
+"what": "",
+"command": "S=$SCRATCH; df -h /tmp | tail -1; du -sh $S/* 2>/dev/null | sort -h | tail -8; rm -rf $S/v1 $S/v2 $S/verify $S/clone; rm -rf $S/tmp*/ ; df -h /tmp | tail -1"
+},
+{
+"at": "2026-12-23T03:01:09.725Z",
+"what": "",
+"command": "cd .; S=$SCRATCH\nmkdir -p $S/v3 && git checkout-index -a --prefix=$S/v3/ && cd $S/v3 && git init -q && git add -A && env -u VIRTUAL_ENV timeout 400 make setup test check-generat"
+},
+{
+"at": "2026-12-23T03:02:15.480Z",
+"what": "",
+"command": "cd .; rm -rf $SCRATCH/v3; timeout 580 .git/hooks/pre-commit wait; .git/hooks/pre-commit && git commit -q -F - <<'EOF' && git push -q && git log --oneline | head\nfeat(site): rebuild the website as a blueprint with live 3D\n\nThe site read like project notes and its video clips stalled. It is now three\n\u2026 14 more lines"
+},
+{
+"at": "2026-12-23T03:12:05.851Z",
+"what": "",
+"command": "cd .; .git/hooks/pre-commit wait >/dev/null; git commit -q -F - <<'EOF' && git push -q && git log --oneline | head -1\nfeat(site): rebuild the website as a blueprint with live 3D\n\nThe site read like project notes and its video clips stalled. It is now three\n\u2026 15 more lines"
+},
+{
+"at": "2026-12-23T03:17:39.984Z",
+"what": "",
+"command": "cd ./site; timeout 60 npx astro preview stop 2>&1 | tail -1; cd ..; timeout 100 gh run watch 51235941258 --exit-status >/dev/null 2>&1; echo CI rc=$?\nS=$SCRATCH; cd $S; B=https://jeyavardhan-l.github.io/Robotic-Arm\nfor p in \"\" lab/ engineering/ og.png replays/lab04_0.json meshes/turret__2.stl; do printf '%s /%s\\n' \"$(curl -s -o /dev/null -w '%{http_code}' $B/$p)\" \"$p\"; don\nJ=\"document.documentElement.style.scrollBehavior='auto';\"\n\u2026 2 more lines"
+},
+{
+"at": "2026-12-23T08:01:37.256Z",
+"what": "Check screenshot tooling and theme references",
+"command": "S=$SCRATCH; ls $S; cat $S/view.py; ls ./figures 2>/dev/null | head; grep -rn \"0d3b63\\|ff7a3d\\|08233d\\|blueprint\" ./{README.md,site/public,site/src/lib/site.ts} "
+},
+{
+"at": "2026-12-23T08:03:30.135Z",
+"what": "Preview the site and take desktop screenshots",
+"command": "(npx astro preview --port 4329 > $SCRATCH/preview.log 2>&1 &) ; sleep 5; grep -o \"http[^ ]*\" $SCRATCH/preview.log | head -3\ncd $SCRATCH; U=http://localhost:4329/Robotic-Arm/\ntools/bin/python view.py $U bh 1440 900 \"0\" \"window.scrollTo(0,850)\" \"window.scrollTo(0,1750)\" \"window.scrollTo(0,2650)\" \"window.scrollTo(0,9999)\" \"document.que"
+},
+{
+"at": "2026-12-23T08:04:10.642Z",
+"what": "Rebuild and screenshot all pages, desktop and phone",
+"command": "cd ./site && python3 - <<'EOF'\nimport pathlib\ndef sub(path,a,b):\n    p=pathlib.Path(path); s=p.read_text(); assert a in s,(path,a); p.write_text(s.replace(a,b,1))\n\u2026 28 more lines"
+},
+{
+"at": "2026-12-23T08:05:21.789Z",
+"what": "Combine screenshots into contact sheets",
+"command": "cd $SCRATCH && tools/bin/python -c \"\nfrom PIL import Image\ndef sheet(names,out,w):\n    ims=[Image.open(n).convert('RGB') for n in names]\n\u2026 10 more lines"
+},
+{
+"at": "2026-12-23T08:05:30.822Z",
+"what": "Fix, verify, refresh preview image, stop preview",
+"command": "cd ./site && python3 - <<'EOF'\nimport pathlib\ndef sub(path,a,b):\n    p=pathlib.Path(path); s=p.read_text(); assert a in s,(path,a); p.write_text(s.replace(a,b,1))\n\u2026 17 more lines"
+},
+{
+"at": "2026-12-23T08:06:11.944Z",
+"what": "Commit, push, watch CI and check the live site",
+"command": "git add site && git status --short && git commit -q -m \"feat(site): restyle the website as a broadsheet portfolio\n\nParchment and ink, full-width poster banners, one ember accent. Free faces\nstand in for the paid ones in the style reference.\n\u2026 2 more lines"
+},
+{
+"at": "2026-12-23T10:21:30.386Z",
+"what": "Audit every control for being covered",
+"command": "cd ./site && (npx astro preview --port 4329 >$SCRATCH/preview.log 2>&1 &); sleep 4\ncd $SCRATCH && cat > audit.py <<'EOF'\n# For each page and size: which controls are covered by something else?\nimport json, subprocess, time, urllib.request, tempfile, sys\n\u2026 30 more lines"
+},
+{
+"at": "2026-12-23T10:22:43.506Z",
+"what": "Apply fixes, rebuild and re-audit",
+"command": "cd ./site && cat > $SCRATCH/fix.py <<'EOF'\nimport pathlib\ndef sub(path,a,b,c=1):\n    p=pathlib.Path(path); s=p.read_text(); assert a in s,(path,a); p.write_text(s.replace(a,b,c))\n\u2026 192 more lines"
+},
+{
+"at": "2026-12-23T10:22:55.684Z",
+"what": "Click every control with a real mouse at two sizes",
+"command": "cd $SCRATCH && cat > click.py <<'EOF'\n# Real mouse clicks on every control, checking that each one does its job.\nimport json, subprocess, time, urllib.request, tempfile, sys\nfrom websocket import create_connection\n\u2026 69 more lines"
+},
+{
+"at": "2026-12-23T10:29:38.099Z",
+"what": "Diagnose the finding card clicks",
+"command": "cd $SCRATCH && python3 - <<'EOF'\ns=open('click.py').read()\na=s.index('    for i,dest in enumerate([\"#control\"')\nb=s.index('    go(\"lab/\")\\n    for tab')\n\u2026 8 more lines"
+},
+{
+"at": "2026-12-23T10:32:45.356Z",
+"what": "Screenshot pages at laptop and phone size",
+"command": "cd $SCRATCH && U=http://localhost:4329/Robotic-Arm/\nW='new Promise(r=>setTimeout(r,1500))'\ntools/bin/python view.py $U v 1366 768 \"$W\" \"window.scrollTo(0,650)\" \"window.scrollTo(0,1400)\"\ntools/bin/python view.py ${U}lab/ vl 1366 768 \"window.scrollTo(0,420)\" \"document.querySelector('[data-tab=payload]').click()\" \"document.querySelector('[data-tab\n\u2026 14 more lines"
+},
+{
+"at": "2026-12-23T10:34:07.739Z",
+"what": "Fix headline and lab masthead, screenshot again",
+"command": "cd ./site && python3 - <<'EOF'\nimport pathlib,re\ndef sub(path,a,b,c=1):\n    p=pathlib.Path(path); s=p.read_text(); assert a in s,(path,a); p.write_text(s.replace(a,b,c))\n\u2026 36 more lines"
+},
+{
+"at": "2026-12-23T10:34:45.947Z",
+"what": "Rerun audits, click tests and site gate",
+"command": "cd $SCRATCH && sed -i 's/js(f\"{el}.scrollIntoView/js(f\"{el}.scrollIntoView/' click2.py && tools/bin/python audit.py && for s in \"1920 1080\" \"1366 768\" \"390 844\""
+},
+{
+"at": "2026-12-23T10:44:37.617Z",
+"what": "Commit, push and wait for deploy",
+"command": "git add site && git commit -q -m \"fix(site): unblock the header links and centre the 3D views\n\nThe banners' text boxes sat over the header and swallowed its clicks. Each\n3D view now frames what it shows, the look buttons sit on the hero plate and\n\u2026 3 more lines"
+},
+{
+"at": "2026-12-23T10:46:53.205Z",
+"what": "Run the click test against the live site",
+"command": "cd $SCRATCH && sed 's#http://localhost:4329/Robotic-Arm/#https://jeyavardhan-l.github.io/Robotic-Arm/#' click2.py > clicklive.py && timeout 400 tools/bin/python"
+},
+{
+"at": "2026-12-23T14:52:30.670Z",
+"what": "Check which ROS and build packages exist for this Ubuntu",
+"command": "cd $SCRATCH && mkdir -p preflight && cd preflight\napt-cache policy gcc-avr arduino-cli docker.io docker-compose-v2 gcc-arm-none-eabi 2>/dev/null | grep -E \"^[a-z]|Candidate\"\nlspci 2>/dev/null | grep -iE \"vga|3d\"\nfor a in amd64; do curl -sfL -o Packages.gz http://packages.ros.org/ros2/ubuntu/dists/resolute/main/binary-$a/Packages.gz && ls -la Packages.gz; done\n\u2026 3 more lines"
+},
+{
+"at": "2026-12-23T14:53:02.783Z",
+"what": "Read official ROS install docs source from GitHub",
+"command": "cd $SCRATCH/preflight && for f in Ubuntu-Install-Debs.rst _Apt-Repositories.rst; do echo \"== $f\"; gh api \"repos/ros2/ros2_documentation/contents/source/Installa"
+},
+{
+"at": "2026-12-23T14:53:19.359Z",
+"what": "Locate and read the install docs source",
+"command": "cd $SCRATCH/preflight && p=$(gh api \"repos/ros2/ros2_documentation/git/trees/lyrical?recursive=1\" -q '.tree[].path' | grep -E \"Ubuntu-Install-Debs|_Apt-Reposito"
+},
+{
+"at": "2026-12-23T16:48:54.607Z",
+"what": "Read generator, exporter and URDF",
+"command": "cat robot/generate.py robot/export.py; cat robot/generated/arm.urdf | head -120; wc -l robot/*.py sim/*.py sim/mujoco/*.py labs/*.py armkit/*.py"
+},
+{
+"at": "2026-12-23T16:48:55.225Z",
+"what": "Read model and simulator code",
+"command": "cat robot/model.py sim/base.py sim/mujoco/adapter.py sim/rollout.py sim/servo.py"
+},
+{
+"at": "2026-12-23T16:48:55.950Z",
+"what": "Read labs and IK code",
+"command": "cat labs/pick_place.py labs/common.py armkit/ik_analytic.py armkit/trajectory.py armkit/control.py; sed -n 1,200p labs/lab01_step_and_tracking.py"
+},
+{
+"at": "2026-12-23T16:49:18.792Z",
+"what": "Check ROS Python, packages and Gazebo bindings",
+"command": "head -20 armkit/model.py; grep -h \"^from\\|^import\" armkit/*.py robot/spec.py labs/pick_place.py labs/common.py | sort -u; source /opt/ros/lyrical/setup.bash; wh"
+},
+{
+"at": "2026-12-23T16:49:38.202Z",
+"what": "Create description package and build it",
+"command": "python3 - <<'EOF'\nimport re\np='robot/export.py'; s=open(p).read()\ns=s.replace('def urdf(model: RobotModel) -> str:\\n', '''def urdf(model: RobotModel, mesh_prefix: str = \"meshes/\") -> str:\n\u2026 154 more lines"
+},
+{
+"at": "2026-12-23T16:49:56.712Z",
+"what": "Check screenshot tools",
+"command": "which xwd import ffmpeg Xvfb xwininfo wmctrl xdotool grim gnome-screenshot; python3 -c \"import PyQt6\" 2>&1|tail -1; python3 -c \"import PyQt5.QtWidgets; print('p"
+},
+{
+"at": "2026-12-23T16:50:03.679Z",
+"what": "Launch RViz view and capture its window",
+"command": "S=$SCRATCH; source /opt/ros/lyrical/setup.bash; source ros2_ws/install/setup.bash; QT_QPA_PLATFORM=xcb setsid ros2 launch arm_description view.launch.py sliders\n# joint states at home so every link has a transform\nsleep 2; python3 - > $S/js.py <<'EOF'\nprint('''import rclpy, json\n\u2026 14 more lines"
+},
+{
+"at": "2026-12-23T16:50:20.074Z",
+"what": "Check for leftover processes",
+"command": "pgrep -af \"view.launch|rviz2|robot_state_publisher|js.py\""
+},
+{
+"at": "2026-12-23T16:50:25.650Z",
+"what": "Capture RViz child windows",
+"command": "kill 666605; kill -INT 666477; sleep 3; pgrep -af \"rviz2|robot_state_publisher|js.py|view.launch\"; \ncd . && S=$SCRATCH; \ncat > $S/rvizshot.sh <<'EOF'\n#!/bin/bash\n\u2026 14 more lines"
+},
+{
+"at": "2026-12-23T16:51:58.728Z",
+"what": "Check for stuck processes",
+"command": "sleep 5; pgrep -af \"rviz2|robot_state_publisher|js.py|rvizshot|view.launch\""
+},
+{
+"at": "2026-12-23T16:52:07.504Z",
+"what": "Retry capture with software rendering",
+"command": "kill 667641 667577 667640; sleep 3; pgrep -af \"rviz2|robot_state_publisher|js.py|rvizshot|view.launch\"; S=$SCRATCH\nsed -i 's/^QT_QPA_PLATFORM=xcb ros2/LIBGL_ALWAYS_SOFTWARE=1 QT_QPA_PLATFORM=xcb timeout -s INT 25 ros2/; s/^python3 \\$S\\/js.py/timeout 25 python3 $S\\/js.py/; s/"
+},
+{
+"at": "2026-12-23T16:52:40.710Z",
+"what": "Run tests and inspect README headings",
+"command": "make test 2>&1 | tail -8; make check-generated 2>&1 | tail -1; grep -n \"^## \" README.md"
+},
+{
+"at": "2026-12-23T16:54:25.900Z",
+"what": "Confirm test summary and read README",
+"command": "make test 2>&1 | grep -E \"passed|failed|Success|All checks|error:\" | head; sed -n 19,80p README.md"
+},
+{
+"at": "2026-12-23T16:55:06.567Z",
+"what": "Commit and push the description package",
+"command": "python3 - <<'EOF'\np='README.md'; s=open(p).read()\ns=s.replace('''make generate   # rebuild URDF, MJCF, meshes and website model from robot/arm.yaml\n```\n\u2026 29 more lines"
+},
+{
+"at": "2026-12-23T16:55:13.688Z",
+"what": "Inspect gz_ros2_control and ros_gz_sim installs",
+"command": "ls /opt/ros/lyrical/share/gz_ros2_control* /opt/ros/lyrical/include/gz_ros2_control/gz_ros2_control; cat /opt/ros/lyrical/share/gz_ros2_control/*.xml; strings /"
+},
+{
+"at": "2026-12-23T16:55:15.959Z",
+"what": "Read gz_ros2_control documentation",
+"command": "gh api repos/ros-controls/gz_ros2_control/contents/doc/index.rst?ref=lyrical -H \"Accept: application/vnd.github.raw\" 2>/dev/null | sed -n 60,400p || gh api repo"
+},
+{
+"at": "2026-12-23T16:55:49.651Z",
+"what": "Create bringup package, build and run Gazebo headless",
+"command": "D=ros2_ws/src/arm_description; B=ros2_ws/src/arm_bringup; mkdir -p $B/{config,launch,worlds}\ncat > $D/urdf/arm.urdf.xacro <<'EOF'\n<?xml version=\"1.0\"?>\n<robot name=\"robotic_arm\" xmlns:xacro=\"http://www.ros.org/wiki/xacro\">\n\u2026 309 more lines"
+},
+{
+"at": "2026-12-23T16:56:29.839Z",
+"what": "Read controller init errors and list physics engines",
+"command": "grep -B8 -A3 \"init failure\" $SCRATCH/sim.log | head -40; gz --help 2>/dev/null | head -3; ls /opt/ros/lyrical/opt/gz_physics_vendor/lib/gz-physics-9/engine-plug"
+},
+{
+"at": "2026-12-23T16:56:40.898Z",
+"what": "Fix controllers and test a motion",
+"command": "python3 - <<'EOF'\np='robot/export.py'; s=open(p).read()\ns=s.replace('def urdf(model: RobotModel, mesh_prefix: str = \"meshes/\") -> str:\\n','def urdf(model: RobotModel, mesh_prefix: str = \"meshes/\", mimic: bool = True)\ns=s.replace('if joint.name == \"finger_right\":','if mimic and joint.name == \"finger_right\":')\n\u2026 36 more lines"
+},
+{
+"at": "2026-12-23T16:57:32.536Z",
+"what": "Screenshot the Gazebo scene",
+"command": "cd .; S=$SCRATCH\ncat > $S/gzshot.sh <<'EOF'\n#!/bin/bash\ncd .\n\u2026 12 more lines"
+},
+{
+"at": "2026-12-23T16:58:05.665Z",
+"what": "Find the saved screenshot",
+"command": "find $SCRATCH ~/.gz -newer $SCRATCH/gzshot.sh -name '*.png' 2>/dev/null; pgrep -af \"gz sim|ros2 launch\" | head -3"
+},
+{
+"at": "2026-12-23T16:58:09.396Z",
+"what": "Grab the Gazebo window instead",
+"command": "S=$SCRATCH; grep -iE \"screenshot|save|gui.*error\" $S/gzgui.log | head; find / -newer $S/gzshot.sh -name '*.png' -path '*gz*' 2>/dev/null | head; sed -i 's/^slee"
+},
+{
+"at": "2026-12-23T16:59:52.448Z",
+"what": "Check the stuck capture",
+"command": "sleep 10; cat $SESSION_TMP | head -30; pgrep -af \"gzshot|gz sim|ros2 launch|parameter_bridge|ffmpeg|robot_state_pub\"; ls $SCRATCH/gz_0x*"
+},
+{
+"at": "2026-12-23T17:00:04.591Z",
+"what": "Stop my slow filesystem search",
+"command": "kill 680332 2>/dev/null; true"
+},
+{
+"at": "2026-12-23T17:00:07.505Z",
+"what": "Screenshot Gazebo with its own service",
+"command": "S=$SCRATCH; cat > $S/gzshot.sh <<'EOF'\n#!/bin/bash\ncd .\nS=$SCRATCH\n\u2026 12 more lines"
+},
+{
+"at": "2026-12-23T17:00:47.124Z",
+"what": "Test and stage the Gazebo bring-up",
+"command": "cat .git/hooks/pre-commit; git log -1 --format=%ct; date +%s; make test 2>&1 | grep -E \"passed|failed|All checks|Success|rror\" | head; make check-generated | ta"
+},
+{
+"at": "2026-12-23T17:01:33.099Z",
+"what": "Write the second commit message",
+"command": "sed -i 's|^ros2 launch arm_description view.launch.py   # RViz with a slider per joint$|ros2 launch arm_description view.launch.py   # RViz with a slider per jo\nfeat(ros): bring up arm in Gazebo with ros2_control\n\nThe world holds the arm and lab 4's cylinder, with joint trajectory controllers\n\u2026 12 more lines"
+},
+{
+"at": "2026-12-23T17:01:33.926Z",
+"what": "Commit and push Gazebo bring-up after the gap",
+"command": ".git/hooks/pre-commit wait && git commit -q -F $SCRATCH/msg2.txt && git push -q && git log --oneline -1"
+},
+{
+"at": "2026-12-23T17:01:42.172Z",
+"what": "Inspect MoveIt config builder",
+"command": "M=ros2_ws/src/arm_moveit; mkdir -p $M/{config,launch}; ls /opt/ros/lyrical/share/moveit_configs_utils/default_configs/; sed -n 1,80p /opt/ros/lyrical/share/move"
+},
+{
+"at": "2026-12-23T17:01:56.503Z",
+"what": "Write MoveIt configuration package and build",
+"command": "M=ros2_ws/src/arm_moveit\ncat > $M/package.xml <<'EOF'\n<?xml version=\"1.0\"?>\n<package format=\"3\">\n\u2026 146 more lines"
+},
+{
+"at": "2026-12-23T17:02:08.103Z",
+"what": "Plan with MoveIt and check self-collision pairs",
+"command": "sed -i 's/max_velocity: 10.0$/max_velocity: 10.472/' ros2_ws/src/arm_moveit/config/joint_limits.yaml; grep -c 10.472 ros2_ws/src/arm_moveit/config/joint_limits.\nS=$SCRATCH\ncat > $S/plan_try.py <<'EOF'\nimport rclpy, numpy as np\n\u2026 35 more lines"
+},
+{
+"at": "2026-12-23T17:03:05.378Z",
+"what": "Read lab planning code and check commit status",
+"command": "sed -n 70,238p labs/pick_place.py; grep -n \"def solve\" -A45 armkit/ik_analytic.py; grep -n \"def load_arm\" -A25 armkit/model.py; sed -n '/def plan/,$p' armkit/tr"
+},
+{
+"at": "2026-12-23T17:03:18.427Z",
+"what": "Read provenance, replay format and lab player",
+"command": "cat labs/common.py labs/replay.py; head -c 700 results/replays/lab04_0.json; echo; cat site/src/scripts/lab.ts | head -150; cat tests/test_repo.py"
+},
+{
+"at": "2026-12-23T17:03:39.420Z",
+"what": "Write the state machine and its tests",
+"command": "A=ros2_ws/src/arm_app; mkdir -p $A/{arm_app,scripts,launch}; touch $A/arm_app/__init__.py\ncat > $A/arm_app/task.py <<'EOF'\n\"\"\"Pick-and-place as a state machine that checks each step and recovers.\n\n\u2026 280 more lines"
+},
+{
+"at": "2026-12-23T17:03:40.833Z",
+"what": "Show the lint error",
+"command": "uv run --frozen ruff check . 2>&1 | head -20"
+},
+{
+"at": "2026-12-23T17:03:43.618Z",
+"what": "Fix lint and rerun tests",
+"command": "sed -i 's/^from enum import Enum$/from enum import StrEnum/; s/^class State(str, Enum):/class State(StrEnum):/' ros2_ws/src/arm_app/arm_app/task.py && make test"
+},
+{
+"at": "2026-12-23T17:04:56.810Z",
+"what": "Write the task node and run the demo headless",
+"command": "A=ros2_ws/src/arm_app\ncat > $A/arm_app/motion.py <<'EOF'\n\"\"\"Joint targets for the task, from the closed-form inverse kinematics in armkit.\"\"\"\n\n\u2026 439 more lines"
+},
+{
+"at": "2026-12-23T17:05:22.926Z",
+"what": "Look for leftover processes and commit status",
+"command": "pgrep -af \"move_group|gz sim|robot_state_publisher|parameter_bridge|ros2 launch|rviz2\" | cut -c1-200; cat $SESSION_TMP"
+},
+{
+"at": "2026-12-23T17:05:26.324Z",
+"what": "Stop stray move_group and rerun demo",
+"command": "kill 684278 684263; sleep 2; pgrep -af \"move_group\" | cut -c1-80; timeout 150 bash $SCRATCH/demo.sh; pgrep -af \"move_group|gz sim|ros2 launch\" | cut -c1-100"
+},
+{
+"at": "2026-12-23T17:06:06.708Z",
+"what": "Inspect recorded grasp data",
+"command": "cd $SCRATCH && python3 -c \"\nimport json; d=json.load(open('rec.json'))\nob=d['object']; op=d['opening']\nfor i in range(0,len(ob),12): print(round(i/30,1), op[i], ob[i][:3], round(ob[i][5],3), d['q'][i][1:3])\n\u2026 1 more lines"
+},
+{
+"at": "2026-12-23T17:06:07.768Z",
+"what": "Read finger collision boxes",
+"command": "python3 -c \"\nimport re\ns=open('robot/generated/arm_ros.urdf').read()\nfor n in ('finger_left','finger_right'):\n\u2026 2 more lines"
+},
+{
+"at": "2026-12-23T17:06:14.230Z",
+"what": "Rerun demo with Bullet collision detection",
+"command": "sed -i 's|      <real_time_factor>1.0</real_time_factor>|      <real_time_factor>1.0</real_time_factor>\\n      <dart><collision_detector>bullet</collision_detec"
+},
+{
+"at": "2026-12-23T17:06:38.288Z",
+"what": "Inspect the Gazebo pose topic",
+"command": "pgrep -af \"gz sim|parameter_bridge|move_group|ruby\" | cut -c1-150; cd .; cat > $SCRATCH/pose.sh <<'EOF'\ngz topic -i -t /model/cylinder/pose\ntimeout 3 gz topic -e -t /model/cylinder/pose -n 3\nEOF\n\u2026 1 more lines"
+},
+{
+"at": "2026-12-23T17:07:07.456Z",
+"what": "Find leftover Gazebo server processes",
+"command": "ss -tlnp 2>/dev/null | grep -E \"44517|33133|38447|34779|43363\" ; ss -tlnp | grep -oE 'users:\\(\\(\"[^\"]+\",pid=[0-9]+' | sort -u; ps -eo pid,lstart,args | grep -E "
+},
+{
+"at": "2026-12-23T17:07:13.011Z",
+"what": "Stop stale servers and see how Gazebo is launched",
+"command": "kill 685491 686221 687754; sleep 2; pgrep -af gz-sim | cut -c1-80; sed -n 90,230p /opt/ros/lyrical/share/ros_gz_sim/launch/gz_sim.launch.py; which gz; ls /opt/r"
+},
+{
+"at": "2026-12-23T17:07:25.312Z",
+"what": "Launch Gazebo without a shell and rerun demo",
+"command": "python3 - <<'EOF'\np='ros2_ws/src/arm_bringup/launch/sim.launch.py'; s=open(p).read()\na=s.index('    gz_args = PythonExpression'); b=s.index('    spawn = Node(')\ns=s[:a]+'''    # Started directly rather than through ros_gz_sim's launch file, which runs\n\u2026 34 more lines"
+},
+{
+"at": "2026-12-23T17:08:02.327Z",
+"what": "Trace the first grasp and lift",
+"command": "cd $SCRATCH && python3 -c \"\nimport json,sys; d=json.load(open('rec.json'))\nob=d['object']; op=d['opening']\ni0=next(i for i,o in enumerate(op) if o<0.039)\n\u2026 2 more lines"
+},
+{
+"at": "2026-12-23T17:08:10.013Z",
+"what": "Compare tool pose with object position",
+"command": "uv run --frozen python -c \"\nimport json,numpy as np\nfrom armkit.model import load_arm\nfrom armkit.kinematics import joint_frames, position_and_approach\n\u2026 6 more lines"
+},
+{
+"at": "2026-12-23T17:08:23.899Z",
+"what": "Retest grasp with default detector",
+"command": "sed -i '/<dart><collision_detector>bullet/d' ros2_ws/src/arm_bringup/worlds/table.sdf && cat > $SCRATCH/trace.py <<'EOF'\nimport json\nd=json.load(open('$SCRATCH/rec.json'))\nob=d['object']; op=d['opening']\n\u2026 4 more lines"
+},
+{
+"at": "2026-12-23T17:08:51.399Z",
+"what": "Repeat the demo with variations",
+"command": "S=$SCRATCH; for a in \"place_x:=0.09\" \"place_x:=0.14\" \"place_y:=0.07\" \"fault_offset_m:=0.03\"; do echo \"== $a\"; timeout 150 bash $S/demo.sh $a | grep -E \"exit|res"
+},
+{
+"at": "2026-12-23T17:10:40.901Z",
+"what": "Trace the fault-injection run",
+"command": "S=$SCRATCH; timeout 150 bash $S/demo.sh fault_offset_m:=0.03 | grep -oE \"state [a-z]+.*\" | head -30; python3 - <<'EOF'\nimport json\nd=json.load(open('$SCRATCH/rec.json'))\nprev=None\n\u2026 5 more lines"
+},
+{
+"at": "2026-12-23T17:11:18.341Z",
+"what": "Drive the gripper alone",
+"command": "cat > $SCRATCH/grip.sh <<'EOF'\nfor g in 0.008 0.02 0.008; do\nros2 action send_goal /gripper_controller/follow_joint_trajectory control_msgs/action/FollowJointTrajectory \"{trajectory: {joint_names: [finger_left_joint, fing\nsleep 1; timeout 5 ros2 topic echo --once /joint_states | grep -A8 \"^position:\" | sed -n '3,4p'\n\u2026 3 more lines"
+},
+{
+"at": "2026-12-23T17:12:04.521Z",
+"what": "Check the right finger's configuration",
+"command": "cd .; grep -c mimic robot/generated/arm_ros.urdf ros2_ws/install/arm_description/share/arm_description/urdf/arm_ros.urdf; ls -la ros2_ws/install/arm_description"
+},
+{
+"at": "2026-12-23T17:12:08.274Z",
+"what": "Read the full limiter message and joint definitions",
+"command": "grep \"out of limits\" $SCRATCH/sim.log | head -2 | cut -c200-1200; cd .; grep -A10 'name=\"finger_right_joint\"\\|name=\"finger_left_joint\"' robot/generated/arm_ros."
+},
+{
+"at": "2026-12-23T17:12:16.997Z",
+"what": "Test fingers starting inside the limit",
+"command": "cd .; S=$SCRATCH; sed -i 's/initial=\"0.02\"/initial=\"0.019\"/g' ros2_ws/src/arm_description/urdf/gazebo.xacro; T=40 W=12 timeout 80 bash $S/sim_try.sh bash $S/gri"
+},
+{
+"at": "2026-12-23T17:13:13.352Z",
+"what": "Add MoveIt RViz view and capture it",
+"command": "cd .; S=$SCRATCH\ncat > ros2_ws/src/arm_moveit/config/moveit.rviz <<'EOF'\nPanels:\n  - Class: rviz_common/Displays\n\u2026 74 more lines"
+},
+{
+"at": "2026-12-23T17:14:08.471Z",
+"what": "Stage the MoveIt package and write its message",
+"command": "cd .; git diff HEAD --stat; sed -i 's|^ros2 launch arm_bringup sim.launch.py        # Gazebo with ros2_control; gui:=false for no window$|&\\nros2 launch arm_mov\ncat > $SCRATCH/msg3.txt <<'EOF'\nfeat(ros): configure MoveIt 2 for five-joint planning\n\n\u2026 12 more lines"
+},
+{
+"at": "2026-12-23T17:14:09.234Z",
+"what": "Commit and push MoveIt package after the gap",
+"command": ".git/hooks/pre-commit wait && git commit -q -F $SCRATCH/msg3.txt && git push -q && git log --oneline -1"
+},
+{
+"at": "2026-12-23T17:14:13.787Z",
+"what": "Rebuild and rerun demo after finger fix",
+"command": "cd .; S=$SCRATCH; python3 - <<'EOF'\np='ros2_ws/src/arm_app/arm_app/task.py'; s=open(p).read()\ns=s.replace('''OPEN_M = 0.040\nCLOSED_M''','''#: Just short of the 40 mm limit: a finger driven onto its limit stays stuck\n\u2026 11 more lines"
+},
+{
+"at": "2026-12-23T17:15:44.501Z",
+"what": "Write and run the headless launch tests",
+"command": "cd .; mkdir -p ros2_ws/src/arm_app/test\ncat > ros2_ws/src/arm_app/test/test_motion.py <<'EOF'\n\"\"\"Headless: the controllers come up and a trajectory ends where it was told to.\"\"\"\n\n\u2026 130 more lines"
+},
+{
+"at": "2026-12-23T17:16:01.731Z",
+"what": "Rerun the headless tests",
+"command": "cd .; python3 - <<'EOF'\np='ros2_ws/src/arm_app/test/test_motion.py'; s=open(p).read()\ns=s.replace('''        sent = client.send_goal_async(goal)\n        rclpy.spin_until_future_complete(self.node, sent, timeout_sec=30.0)\n\u2026 13 more lines"
+},
+{
+"at": "2026-12-23T17:16:23.731Z",
+"what": "Fix the demo test and rerun both",
+"command": "cd .; python3 - <<'EOF'\np='ros2_ws/src/arm_app/test/test_demo.py'; s=open(p).read()\na=s.index('        found: list'); b=s.index('        result = found[-1]')\ns=s[:a]+'''        proc_output.assertWaitFor(\"result {\", timeout=240.0, stream=\"stderr\")\n\u2026 8 more lines"
+},
+{
+"at": "2026-12-23T17:17:16.208Z",
+"what": "Write the repeated-trials experiment and run checks",
+"command": "cd .; python3 - <<'EOF'\np='ros2_ws/src/arm_bringup/launch/sim.launch.py'; s=open(p).read()\ns=s.replace('''    world = PathJoinSubstitution([bringup, \"worlds\", \"table.sdf\"])\n''','''    world = LaunchConfiguration(\"world\")\n\u2026 144 more lines"
+},
+{
+"at": "2026-12-23T17:17:20.689Z",
+"what": "Fix lint and rerun checks",
+"command": "cd .; sed -i 's/latest.update(zip(m.name, m.position))/latest.update(zip(m.name, m.position, strict=False))/' ros2_ws/src/arm_app/test/test_motion.py; make test"
+},
+{
+"at": "2026-12-23T17:17:21.925Z",
+"what": "Run 20 randomised demo trials in Gazebo",
+"command": "export ROS_DOMAIN_ID=45 && uv run --frozen python -u -m labs.ros_demo > $SCRATCH/ros_demo.log 2>&1; echo rc=$?; tail -25 $SCRATCH/ros_demo.log | cut -c1-200"
+},
+{
+"at": "2026-12-23T17:17:23.500Z",
+"what": "Show the remaining lint error",
+"command": "cd .; uv run --frozen ruff check . 2>&1 | head -20; uv run --frozen ruff format --check . 2>&1 | head"
+},
+{
+"at": "2026-12-23T17:17:26.075Z",
+"what": "Format and rerun checks",
+"command": "cd .; uv run --frozen ruff format ros2_ws tests labs; make test 2>&1 | grep -E \"passed|failed|All checks|Success|error\" | head; git log --oneline -1"
+},
+{
+"at": "2026-12-23T17:19:22.927Z",
+"what": "Inspect CoppeliaSim install and client",
+"command": "C=$COPPELIASIM_ROOT; ls $C/programming 2>/dev/null; ls $C/programming/zmqRemoteApi/clients/python* -R | head; cat $C/coppeliaSim.sh; $C/coppeliaSim -h --help 2>"
+},
+{
+"at": "2026-12-23T17:19:28.593Z",
+"what": "Read the remote API client docs",
+"command": "C=$COPPELIASIM_ROOT; cat $C/programming/zmqRemoteApi/clients/python/README.md $C/programming/zmqRemoteApi/clients/python/simpleTest.py $C/programming/zmqRemoteA"
+},
+{
+"at": "2026-12-23T17:19:34.029Z",
+"what": "Start CoppeliaSim headless and connect",
+"command": "C=$COPPELIASIM_ROOT; S=$SCRATCH; cd $S; $C/coppeliaSim.sh -H -GzmqRemoteApi.rpcPort=23055 > $S/cop.log 2>&1 & P=$!; sleep 8; cat > $S/c1.py <<'EOF'\nfrom coppeliasim_zmqremoteapi_client import RemoteAPIClient\nc = RemoteAPIClient(port=23055); sim = c.require('sim')\nprint('version', sim.getInt32Param(sim.intparam_program_version), sim.getInt32Param(sim.intparam_program_revision))\n\u2026 4 more lines"
+},
+{
+"at": "2026-12-23T17:21:08.274Z",
+"what": "Check why CoppeliaSim did not respond",
+"command": "S=$SCRATCH; head -c 3000 $S/cop.log; echo; pgrep -af \"coppelia|c1.py\" | cut -c1-200; ss -tlnp | grep -E \"23055|23000\""
+},
+{
+"at": "2026-12-23T17:21:11.777Z",
+"what": "Start CoppeliaSim hidden and query it",
+"command": "kill 707526 707124 2>/dev/null; C=$COPPELIASIM_ROOT; S=$SCRATCH; cd $S; QT_QPA_PLATFORM=xcb setsid $C/coppeliaSim.sh -h -GzmqRemoteApi.rpcPort=23055 > $S/cop.lo"
+},
+{
+"at": "2026-12-23T17:22:31.630Z",
+"what": "Read the CoppeliaSim log",
+"command": "S=$SCRATCH; wc -c $S/cop.log; cat $S/cop.log | head -30"
+},
+{
+"at": "2026-12-23T17:22:36.419Z",
+"what": "Start CoppeliaSim with window and connect",
+"command": "C=$COPPELIASIM_ROOT; S=$SCRATCH; cd $S; QT_QPA_PLATFORM=xcb nohup $C/coppeliaSim.sh -GzmqRemoteApi.rpcPort=23055 > $S/cop.log 2>&1 < /dev/null & sleep 20; ss -t"
+},
+{
+"at": "2026-12-23T17:23:15.156Z",
+"what": "List Gazebo Python bindings and check trials",
+"command": "cd $SCRATCH; source /opt/ros/lyrical/setup.bash; python3 -c \"\nimport gz.sim as s\nprint([n for n in dir(s) if not n.startswith('_')])\nfor c in ('TestFixture','Joint','Model','World','Link'):\n\u2026 2 more lines"
+},
+{
+"at": "2026-12-23T17:23:21.097Z",
+"what": "Look up CoppeliaSim API functions",
+"command": "C=$COPPELIASIM_ROOT; ls $C/manual/index | head; ls $C/manual/docs $C/manual/html 2>/dev/null | head; cd $C/manual; for f in createJoint setJointTargetForce crea"
+},
+{
+"at": "2026-12-23T17:23:39.439Z",
+"what": "Check commit, trials and more API constants",
+"command": "cd .; cat $SESSION_TMP git log --oneline -1; tail -3 $SCRATCH/ros_demo.log; C=$COPPELIASIM_ROOT/manual/docs; grep -hE \"jointmode_dynamic|jointdynctrl_force|shap"
+},
+{
+"at": "2026-12-23T17:24:19.554Z",
+"what": "Write URDF reader and CoppeliaSim adapter, try it",
+"command": "cd .; mkdir -p sim/coppelia\ncat > sim/urdf.py <<'EOF'\n\"\"\"Links and joints read from the generated URDF, for engines built up piece by piece.\n\n\u2026 444 more lines"
+},
+{
+"at": "2026-12-23T17:25:43.164Z",
+"what": "Locate where the CoppeliaSim script hangs",
+"command": "cd .; S=$SCRATCH; sed -i 's/for engine in (.bullet.,.ode.):/for engine in (\"bullet\",):/' $S/c2.py; PYTHONPATH=. timeout -s INT 60 uv run --frozen --with coppeli"
+},
+{
+"at": "2026-12-23T17:26:49.201Z",
+"what": "Time CoppeliaSim remote calls",
+"command": "cd .; S=$SCRATCH; cat > $S/c3.py <<'EOF'\nimport time\nfrom coppeliasim_zmqremoteapi_client import RemoteAPIClient\nc=RemoteAPIClient(port=23055); sim=c.require('sim')\n\u2026 14 more lines"
+},
+{
+"at": "2026-12-23T17:27:43.365Z",
+"what": "Restart CoppeliaSim without vsync and retime",
+"command": "cd .; S=$SCRATCH; kill 713127 713119 2>/dev/null; sleep 3; C=$COPPELIASIM_ROOT; (cd $S; vblank_mode=0 QT_QPA_PLATFORM=xcb nohup $C/coppeliaSim.sh -GzmqRemoteApi"
+},
+{
+"at": "2026-12-23T17:28:14.793Z",
+"what": "Run the adapter on Bullet and ODE",
+"command": "cd .; S=$SCRATCH; sed -i 's/for engine in (\"bullet\",):/for engine in (\"bullet\",\"ode\"):/' $S/c2.py; PYTHONPATH=. timeout -s INT 110 uv run --frozen --with coppel"
+},
+{
+"at": "2026-12-23T17:29:00.734Z",
+"what": "Write the Gazebo adapter and try it",
+"command": "cd .; cat $SESSION_TMP git log --oneline -1; mkdir -p sim/gazebo; printf '\"\"\"Gazebo adapter, through the gz-sim Python bindings.\"\"\"\\n' > sim/gazebo/__init__.py\ncat > sim/gazebo/adapter.py <<'EOF'\n\"\"\"Gazebo (DART) implementation of the simulator interface.\n\n\u2026 235 more lines"
+},
+{
+"at": "2026-12-23T17:29:04.278Z",
+"what": "Fix module names and run Gazebo adapter",
+"command": "cd .; sed -i 's/gz\\.math9/gz.math/g; s/gz\\.sim10/gz.sim/g' sim/gazebo/adapter.py; S=$SCRATCH; (source /opt/ros/lyrical/setup.bash; timeout 60 python3 $S/g1.py 2"
+},
+{
+"at": "2026-12-23T17:29:16.756Z",
+"what": "Fix armature lumping and rerun Gazebo adapter",
+"command": "cd .; python3 - <<'EOF'\np='sim/urdf.py'; s=open(p).read()\na=s.index('def with_armature'); b=s.index('def with_payload')\ns=s[:a]+'''def with_armature(arm: ArmDescription, armature: tuple[float, ...]) -> ArmDescription:\n\u2026 36 more lines"
+},
+{
+"at": "2026-12-23T17:29:25.397Z",
+"what": "Stage the launch and finger fix",
+"command": "cd .; git add ros2_ws/src/arm_bringup/launch/sim.launch.py ros2_ws/src/arm_description/urdf/gazebo.xacro; git status --short\ncat > $SCRATCH/msg4.txt <<'EOF'\nfix(ros): stop Gazebo with the launch and keep fingers off their limit\n\n\u2026 14 more lines"
+},
+{
+"at": "2026-12-23T17:29:26.202Z",
+"what": "Commit and push the fix after the gap",
+"command": ".git/hooks/pre-commit wait && git commit -q -F $SCRATCH/msg4.txt && git push -q && git log --oneline -1"
+},
+{
+"at": "2026-12-23T17:29:28.958Z",
+"what": "Trace finger positions in the Gazebo adapter",
+"command": "cd .; python3 - <<'EOF'\np='sim/gazebo/adapter.py'; s=open(p).read()\ns=s.replace('''        self._steps = 0\n        self._fixture = TestFixture''','''        self._steps = 0\n\u2026 22 more lines"
+},
+{
+"at": "2026-12-23T17:29:49.156Z",
+"what": "Damp fingers and run lab pick-and-place in Gazebo",
+"command": "cd .; python3 - <<'EOF'\np='sim/base.py'; s=open(p).read()\ns=s.replace('''@dataclass(frozen=True)\nclass Cylinder:''','''#: Friction in the finger slides, N s/m. Without it the free fingers wander.\n\u2026 66 more lines"
+},
+{
+"at": "2026-12-23T17:30:22.003Z",
+"what": "Read lab 1 and 4 to reuse their setups",
+"command": "cd .; cat labs/paths.py labs/plots.py; sed -n 20,157p labs/lab01_step_and_tracking.py; cat labs/lab04_pick_and_place.py | sed -n 25,80p; cat $SESSION_TMP"
+},
+{
+"at": "2026-12-23T17:30:56.883Z",
+"what": "Write benchmark suite and run MuJoCo and Gazebo",
+"command": "cd .; python3 - <<'EOF'\np='sim/base.py'; s=open(p).read()\ns=s.replace('''    friction: float = 1.0\n\n\u2026 253 more lines"
+},
+{
+"at": "2026-12-23T17:32:24.660Z",
+"what": "Run the benchmark on CoppeliaSim engines",
+"command": "cd .; S=$SCRATCH; export OPENBLAS_NUM_THREADS=1; for e in coppelia-bullet coppelia-ode; do timeout 3500 uv run --frozen --with coppeliasim-zmqremoteapi-client p"
+},
+{
+"at": "2026-12-23T17:32:28.346Z",
+"what": "Give each Gazebo world a unique name",
+"command": "cd .; cat $SESSION_TMP git log --oneline -1; python3 - <<'EOF'\np='sim/gazebo/adapter.py'; s=open(p).read()\ns=s.replace('def world_sdf(arm: ArmDescription, scene: Scene) -> str:','def world_sdf(arm: ArmDescription, scene: Scene, name: str = \"bench\") -> str:')\ns=s.replace('''\"<?xml version='1.0'?><sdf version='1.9'><world name='bench'>\"''','''f\"<?xml version='1.0'?><sdf version='1.9'><world name='{name}'>\"''')\n\u2026 12 more lines"
+},
+{
+"at": "2026-12-23T17:32:52.458Z",
+"what": "Check the ROS container image and task progress",
+"command": "curl -s https://hub.docker.com/v2/repositories/library/ros/tags/lyrical-ros-base | head -c 300; echo; cat $SESSION_TMP cat $SESSION_TMP"
+},
+{
+"at": "2026-12-23T17:32:59.142Z",
+"what": "Write Dockerfile and CI job",
+"command": "cd .; cat > Dockerfile <<'EOF'\n# The ROS 2 side of the project, reproducible: build the workspace and run the\n# headless Gazebo tests.\n#   docker build -t robotic-arm . && docker run --rm robotic-arm\n\u2026 49 more lines"
+},
+{
+"at": "2026-12-23T17:33:15.647Z",
+"what": "Write lab 5 orchestrator and run linters",
+"command": "cd .; sed -i 's|actions/upload-artifact@v5|actions/upload-artifact@v7|' .github/workflows/ci.yml\ncat > labs/lab05_simulators.py <<'EOF'\n\"\"\"Lab 5: one benchmark on three simulators.\n\n\u2026 178 more lines"
+},
+{
+"at": "2026-12-23T17:33:29.258Z",
+"what": "Tidy the Gazebo adapter and rerun all checks",
+"command": "cd .; python3 - <<'EOF'\np='sim/gazebo/adapter.py'; s=open(p).read()\na=s.index('class GazeboSimulator:'); b=s.index('    def close(self) -> None:')\ns=s[:a]+'''class GazeboSimulator:\n\u2026 101 more lines"
+},
+{
+"at": "2026-12-23T17:34:29.659Z",
+"what": "Fix line length and run the full test target",
+"command": "cd .; python3 - <<'EOF'\np='sim/gazebo/adapter.py'; s=open(p).read()\ns=s.replace('''        models.append(\n            f\"<model name='object{i}'><pose>{obj.x} {obj.y} {obj.height / 2 + obj.drop} 0 0 0</pose>\"''','''        z = obj.height / 2 + obj.drop\n\u2026 5 more lines"
+},
+{
+"at": "2026-12-23T17:35:46.669Z",
+"what": "Write labs 6 and 7 and run identification",
+"command": "cd .; python3 - <<'EOF'\np='sim/mujoco/adapter.py'; s=open(p).read()\ns=s.replace('''def _build(scene: Scene) -> mujoco.MjModel:''','''@dataclass(frozen=True)\nclass Solver:\n\u2026 346 more lines"
+},
+{
+"at": "2026-12-23T17:37:19.932Z",
+"what": "Rerun identification with a longer log",
+"command": "cd .; grep -A6 '\"elbow\"' results/lab07_identification.json | head -20; export OPENBLAS_NUM_THREADS=1; sed -i 's/def commands(seed: int, seconds: float = 6.0)/de"
+},
+{
+"at": "2026-12-23T17:42:08.238Z",
+"what": "Improve excitation and refit",
+"command": "cd .; python3 - <<'EOF'\np='labs/lab07_identification.py'; s=open(p).read()\ns=s.replace('def commands(seed: int, seconds: float = 18.0)','def commands(seed: int, seconds: float = 12.0)')\ns=s.replace('''    \"\"\"One command per servo frame: steps of mixed size and a slow sweep.\n\u2026 36 more lines"
+},
+{
+"at": "2026-12-23T17:45:46.877Z",
+"what": "Continue the fit on finer scales",
+"command": "cd .; python3 - <<'EOF'\np='labs/lab07_identification.py'; s=open(p).read()\ns=s.replace('''    delta = 0.05  # a wide difference step: deadband and play are not smooth\n    for _ in range(25):''','''    delta = 0.10  # a wide difference step: deadband and play are not smooth\n\u2026 40 more lines"
+},
+{
+"at": "2026-12-23T17:52:55.266Z",
+"what": "Stage the state machine commit and test the staged tree",
+"command": "cd .; S=$SCRATCH\ngit show HEAD:pyproject.toml | sed 's|^pythonpath = \\[\".\"\\]|pythonpath = [\".\", \"ros2_ws/src/arm_app\"]|; s|^files = \\[\"armkit\", \"labs\", \"robot\", \"sim\", \"tests\"\\]\ngit update-index --cacheinfo 100644,$(git hash-object -w $S/pyproject.c4),pyproject.toml\npython3 - <<'EOF'\n\u2026 27 more lines"
+},
+{
+"at": "2026-12-23T17:52:56.124Z",
+"what": "Commit and push state machine after the gap",
+"command": ".git/hooks/pre-commit wait && git commit -q -F $SCRATCH/msg5.txt && git push -q && git log --oneline -1"
+},
+{
+"at": "2026-12-23T17:53:30.023Z",
+"what": "Parallelise the fit and check CoppeliaSim progress",
+"command": "cd .; python3 - <<'EOF'\np='labs/lab07_identification.py'; s=open(p).read()\na=s.index('def fit(params'); b=s.index('def main() -> None:')\ns=s[:a]+'''def residual(job: tuple[ServoParams, Array, Array, Array]) -> Array:\n\u2026 82 more lines"
+},
+{
+"at": "2026-12-23T17:53:34.887Z",
+"what": "Run the multi-start identification",
+"command": "cd .; export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1; time timeout 900 uv run --frozen python -m labs.lab07_identification; cat $SESSION_TMP $SESSION_TMP date"
+},
+{
+"at": "2026-12-23T17:54:45.232Z",
+"what": "Draw the real arm meshes and render a CoppeliaSim view",
+"command": "cd .; python3 - <<'EOF'\np='sim/urdf.py'; s=open(p).read()\ns=s.replace('''    box_size: Array\n''','''    box_size: Array\n\u2026 68 more lines"
+},
+{
+"at": "2026-12-23T17:56:26.702Z",
+"what": "Find where the render script stalls",
+"command": "cd .; S=$SCRATCH; du -sh robot/generated/meshes; ss -tlnp | grep -E \"23060|23055\"; PYTHONPATH=. timeout -s INT 100 uv run --frozen --with coppeliasim-zmqremotea"
+},
+{
+"at": "2026-12-23T17:58:10.548Z",
+"what": "Check the second instance and task outputs",
+"command": "S=$SCRATCH; grep -iE \"error|port|zmq|bind\" $S/cop2.log | head -5; tail -3 $S/cop2.log; pgrep -af \"coppeliaSim \" | cut -c1-160; cat $SESSION_TMP cat $SESSION_TMP"
+},
+{
+"at": "2026-12-23T17:58:15.987Z",
+"what": "Read the sim lab page and replay loading",
+"command": "cd ./site; cat src/pages/lab.astro; sed -n 150,330p src/scripts/lab.ts; cat package.json astro.config.mjs; ls scripts public; grep -rn \"replays\" *.mjs scripts s"
+},
+{
+"at": "2026-12-23T17:58:19.556Z",
+"what": "Check ODE run and commit status",
+"command": "cat $SESSION_TMP $SESSION_TMP ls -la $SCRATCH/bm/"
+},
+{
+"at": "2026-12-23T17:58:26.131Z",
+"what": "Add the ROS demo tab and build the site",
+"command": "cd .; python3 - <<'EOF'\np='site/src/pages/lab.astro'; s=open(p).read()\ns=s.replace('''import pick from '../../../results/lab04_pick_and_place.json';\n''','''import pick from '../../../results/lab04_pick_and_place.json';\n\u2026 37 more lines"
+},
+{
+"at": "2026-12-23T17:58:27.079Z",
+"what": "Read engineering and home page sections",
+"command": "cd ./site; sed -n 1,30p src/pages/engineering.astro; grep -n \"<section\\|<h2\\|Banner\\|const \" src/pages/engineering.astro | head -40; sed -n 225,300p src/pages/i"
+},
+{
+"at": "2026-12-23T17:58:34.818Z",
+"what": "Read the home page next section",
+"command": "cd ./site; sed -n 165,224p src/pages/index.astro; sed -n 118,175p src/pages/engineering.astro; cat $SCRATCH/view.py | head -30"
+},
+{
+"at": "2026-12-23T17:58:41.716Z",
+"what": "Update pages, build and screenshot the ROS tab",
+"command": "cd ./site; python3 - <<'EOF'\np='src/pages/index.astro'; s=open(p).read()\ns=s.replace('<li data-reveal><h3>ROS 2 and MoveIt</h3><p>Planning with collision avoidance on the same generated model.</p></li>','<li data-reveal><h3>Drive the\nopen(p,'w').write(s)\n\u2026 28 more lines"
+},
+{
+"at": "2026-12-23T17:59:08.738Z",
+"what": "Check ODE run and commit progress",
+"command": "cat $SESSION_TMP $SESSION_TMP pgrep -af \"labs.benchmark coppelia\" | cut -c1-120 | head -3"
+},
+{
+"at": "2026-12-23T17:59:14.249Z",
+"what": "Wait for the ODE run and compare engines",
+"command": "S=$SCRATCH; while pgrep -f \"labs.benchmark coppelia-ode\" >/dev/null; do sleep 15; done; echo done; cat $SESSION_TMP $SESSION_TMP python3 -c \"\nimport json\nfor e in ('mujoco','gazebo','coppelia-bullet','coppelia-ode'):\n    d=json.load(open('$S/bm/'+e+'.json')); t=d['tracking']; t.pop('trace')\n\u2026 2 more lines"
+},
+{
+"at": "2026-12-23T18:09:20.706Z",
+"what": "Rerun headless tests and stage them",
+"command": "cd .; export ROS_DOMAIN_ID=46; timeout 400 make ros-test > $SCRATCH/rostest.txt 2>&1; echo rc=$?; grep -E \"^Ran|^OK|^FAIL|state recover\" ros2_ws/log/ros-test.lo\ncat > $SCRATCH/msg6.txt <<'EOF'\ntest(ros): add headless launch and motion tests\n\n\u2026 12 more lines"
+},
+{
+"at": "2026-12-23T18:09:21.502Z",
+"what": "Commit and push the headless tests after the gap",
+"command": ".git/hooks/pre-commit wait && git commit -q -F $SCRATCH/msg6.txt && git push -q && git log --oneline -1"
+},
+{
+"at": "2026-12-23T18:09:22.698Z",
+"what": "Check whether the ODE run is progressing",
+"command": "cat $SESSION_TMP ps -o pid,etime,time,stat,args -C coppeliaSim | cut -c1-120; pgrep -af \"benchmark coppelia-ode\" | wc -l; ls -l $SCRATCH/bm/coppelia-ode.json; d"
+},
+{
+"at": "2026-12-23T18:10:19.890Z",
+"what": "Check CI for the pushed commits",
+"command": "cd .; gh run list --limit 6 --json workflowName,headSha,status,conclusion -q '.[]|[.workflowName,.headSha[0:7],.status,.conclusion]|@tsv'"
+},
+{
+"at": "2026-12-23T18:10:25.710Z",
+"what": "Run the sensitivity study",
+"command": "cd .; export OPENBLAS_NUM_THREADS=1 ROS_DOMAIN_ID=47; timeout 900 uv run --frozen python -u -m labs.lab06_sensitivity 2>&1 | grep -v \"^\\[\\|gz::\" | tail -20 | cu"
+},
+{
+"at": "2026-12-23T18:10:26.997Z",
+"what": "Pause for background runs to finish",
+"command": "echo waiting"
+},
+{
+"at": "2026-12-23T18:20:39.373Z",
+"what": "Stage the container commit",
+"command": "cd .; git log --oneline -2; python3 - <<'EOF'\np='README.md'; s=open(p).read()\ns=s.replace('''ros2 launch arm_app demo.launch.py fault_offset_m:=0.03   # watch it recover\n```\n\u2026 25 more lines"
+},
+{
+"at": "2026-12-23T18:20:40.210Z",
+"what": "Commit and push the container after the gap",
+"command": ".git/hooks/pre-commit wait && git commit -q -F $SCRATCH/msg7.txt && git push -q && git log --oneline -1"
+},
+{
+"at": "2026-12-23T18:20:41.475Z",
+"what": "Check ODE and sensitivity progress",
+"command": "cat $SESSION_TMP $SESSION_TMP ls -l $SCRATCH/bm/coppelia-ode.json; date; ps -o etime,time,pcpu -C coppeliaSim"
+},
+{
+"at": "2026-12-23T18:20:45.669Z",
+"what": "Inspect the stalled simulator",
+"command": "S=$SCRATCH; ps -o time -C coppeliaSim; sleep 20; ps -o time,stat -C coppeliaSim; grep -iE \"error|warn|dynamic|abort|assert|ODE \" $S/cop.log | tail -8; xwininfo "
+},
+{
+"at": "2026-12-23T18:21:23.159Z",
+"what": "Stop stuck processes and make the benchmark resumable",
+"command": "cd .; for p in $(pgrep -f \"labs.benchmark coppelia-ode\"); do kill $p 2>/dev/null; done; for p in $(pgrep -f \"rpcPort=23055\"); do kill $p 2>/dev/null; done; slee\npython3 - <<'EOF'\np='sim/coppelia/adapter.py'; s=open(p).read()\ns=s.replace('''        visuals: bool = False,\n\u2026 134 more lines"
+},
+{
+"at": "2026-12-23T18:21:31.842Z",
+"what": "Restart CoppeliaSim and render the arm",
+"command": "cd .; kill -9 718000; sleep 2; pgrep -af \"coppeliaSim\" | cut -c1-100; sed -i 's|    \"gz\", \"gz.\\*\", \"coppeliasim_zmqremoteapi_client\",|    \"gz\", \"gz.*\", \"coppeli\nS=$SCRATCH; C=$COPPELIASIM_ROOT\n(cd $S; vblank_mode=0 QT_QPA_PLATFORM=xcb nohup $C/coppeliaSim.sh -GzmqRemoteApi.rpcPort=23055 > $S/cop.log 2>&1 < /dev/null &); sleep 20\nsed -i 's/port=23060/port=23055/; s/client=c, visuals=True)/client=c, visuals=True, display=True)/' $S/look.py\n\u2026 1 more lines"
+},
+{
+"at": "2026-12-23T18:22:08.587Z",
+"what": "Run a visible pick-and-place in CoppeliaSim",
+"command": "cd .; cat > labs/coppelia_demo.py <<'EOF'\n\"\"\"Watch one pick-and-place in the CoppeliaSim window.\n\npython -m labs.coppelia_demo          # CoppeliaSim must be running\n\u2026 43 more lines"
+},
+{
+"at": "2026-12-23T18:22:41.049Z",
+"what": "Compare engine results so far",
+"command": "S=$SCRATCH; python3 -c \"\nimport json\nfor e in ('mujoco','gazebo','coppelia-bullet','coppelia-ode'):\n    d=json.load(open('$S/bm/'+e+'.json')); t=d['tracking']; t.pop('trace')\n\u2026 3 more lines"
+},
+{
+"at": "2026-12-23T18:22:48.229Z",
+"what": "Trace one CoppeliaSim grasp",
+"command": "cd .; S=$SCRATCH; cat > $S/dbg.py <<'EOF'\nimport sys; sys.path.insert(0,'.')\nimport numpy as np\nfrom armkit.model import load_arm\n\u2026 20 more lines"
+},
+{
+"at": "2026-12-23T18:23:26.721Z",
+"what": "Set joint limits and retry the grasp",
+"command": "cd .; python3 - <<'EOF'\np='sim/coppelia/scene.py'; s=open(p).read()\ns=s.replace('''        sim.setObjectAlias(handle, joint.name)\n''','''        sim.setObjectAlias(handle, joint.name)\n\u2026 6 more lines"
+},
+{
+"at": "2026-12-23T18:24:08.151Z",
+"what": "Add finger inertia and retry the grasp",
+"command": "cd .; python3 - <<'EOF'\np='sim/base.py'; s=open(p).read()\ns=s.replace('''FINGER_DAMPING = 2.0\n''','''FINGER_DAMPING = 2.0\n\u2026 37 more lines"
+},
+{
+"at": "2026-12-23T18:24:49.131Z",
+"what": "Compare trial outcomes across engines",
+"command": "cd .; export OPENBLAS_NUM_THREADS=1; cat > $SCRATCH/m0.py <<'EOF'\nimport sys; sys.path.insert(0,'.')\nimport numpy as np\nfrom armkit.model import load_arm\n\u2026 12 more lines"
+},
+{
+"at": "2026-12-23T18:25:00.902Z",
+"what": "Try ODE and Bullet 2.83 on the same trial",
+"command": "cd .; S=$SCRATCH; cat > $S/dbg2.py <<'EOF'\nimport sys; sys.path.insert(0,'.')\nimport numpy as np\nfrom armkit.model import load_arm\n\u2026 16 more lines"
+},
+{
+"at": "2026-12-23T18:26:02.764Z",
+"what": "Run ODE on the trial and list engine settings",
+"command": "cd .; S=$SCRATCH; sed -i \"s/    if ver:/    if False:/; s/, 'ver', api.getInt32Param(api.intparam_dynamic_engine_version))/)/; s/(('ode',None),('bullet',283))/("
+},
+{
+"at": "2026-12-23T18:27:03.712Z",
+"what": "Search docs for Bullet margin settings",
+"command": "C=$COPPELIASIM_ROOT/manual/docs; grep -rhiE \"bullet[._](body[._])?[a-z_]*(margin|friction|sticky|ccd)[a-z_]*\" $C | head -20; ls $C | grep -iE \"bullet|engineProp"
+},
+{
+"at": "2026-12-23T18:27:19.925Z",
+"what": "Revert the finger inertia change",
+"command": "cd .; python3 - <<'EOF'\np='sim/base.py'; s=open(p).read()\na=s.index('#: Inertia of the gripper servo as felt by each finger'); b=s.index('\\n',s.index('FINGER_ARMATURE = 0.01'))+1\nopen(p,'w').write(s[:a]+s[b:])\n\u2026 13 more lines"
+},
+{
+"at": "2026-12-23T18:27:21.264Z",
+"what": "Rerun the sensitivity study with more time",
+"command": "cd .; export OPENBLAS_NUM_THREADS=1 ROS_DOMAIN_ID=47; timeout 3000 uv run --frozen python -u -m labs.lab06_sensitivity > $SCRATCH/lab06.log 2>&1; echo rc=$?; gr"
+},
+{
+"at": "2026-12-23T18:27:23.694Z",
+"what": "List Bullet engine properties",
+"command": "cd .; S=$SCRATCH; cat > $S/props.py <<'EOF'\nimport sys; sys.path.insert(0,'.')\nfrom sim.coppelia.adapter import connect\napi=connect().require('sim')\n\u2026 15 more lines"
+},
+{
+"at": "2026-12-23T18:27:29.161Z",
+"what": "Show only Bullet settings",
+"command": "cd .; S=$SCRATCH; PYTHONPATH=. timeout 100 uv run --frozen --with coppeliasim-zmqremoteapi-client python -u $S/props.py 2>&1 | grep -E \"^(scene|shape) \" | grep "
+},
+{
+"at": "2026-12-23T18:27:33.078Z",
+"what": "Read the adapter reset path",
+"command": "cat ./sim/coppelia/adapter.py | sed -n 45,140p; grep -n \"def execute\" -A40 ./labs/pick_place.py | grep -n reset"
+},
+{
+"at": "2026-12-23T18:27:38.423Z",
+"what": "Try four Bullet settings on the grasp",
+"command": "cd .; S=$SCRATCH; cat > $S/var.py <<'EOF'\nimport sys; sys.path.insert(0,'.')\nimport numpy as np\nfrom armkit.model import load_arm\n\u2026 29 more lines"
+},
+{
+"at": "2026-12-23T18:30:12.651Z",
+"what": "Use Bullet 2.83 and rerun the demo",
+"command": "cd .; python3 - <<'EOF'\np='sim/coppelia/adapter.py'; s=open(p).read()\ns=s.replace('''        sim.setInt32Param(sim.intparam_dynamic_engine, getattr(sim, f\"physics_{engine}\"))\n''','''        sim.setInt32Param(sim.intparam_dynamic_engine, getattr(sim, f\"physics_{engine}\"))\n\u2026 9 more lines"
+},
+{
+"at": "2026-12-23T18:31:17.669Z",
+"what": "Check whether visual meshes change outcomes",
+"command": "cd .; S=$SCRATCH; cat > $S/vis.py <<'EOF'\nimport sys; sys.path.insert(0,'.')\nimport numpy as np\nfrom armkit.model import load_arm\n\u2026 16 more lines"
+},
+{
+"at": "2026-12-23T18:45:55.567Z",
+"what": "Check what survived the interruption",
+"command": "cd .; git log --format='%h %ad %s' --date=iso -4; git status --short; echo ---; git rev-list --count @{u}..HEAD; cat .git/phase_end 2>/dev/null; date; pgrep -af"
+},
+{
+"at": "2026-12-23T18:46:07.356Z",
+"what": "Inspect provenance and demo script",
+"command": "cd .; python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('results/*.json')):\n    d=json.load(open(f)); p=d.get('provenance',d); print(f,p.get('commit'),p.get('uncommitted_changes'),p.get('source_digest'))\n\u2026 1 more lines"
+},
+{
+"at": "2026-12-23T18:46:15.635Z",
+"what": "Rerun the ROS demo trials on committed code",
+"command": "cd .; git add labs/common.py labs/ros_demo.py && git stash push -q -- labs/pick_place.py sim/base.py sim/mujoco/adapter.py && { PATH=/usr/bin:/bin make ros-buil"
+},
+{
+"at": "2026-12-23T18:46:16.144Z",
+"what": "Read README sections",
+"command": "cd .; grep -n -i -B1 -A14 \"what works\\|^## \" README.md | head -80"
+},
+{
+"at": "2026-12-23T18:46:19.148Z",
+"what": "Update the README status section",
+"command": "cd .; python3 - <<'EOF'\np='README.md'; s=open(p).read()\na=s.index('Done: the robot specification'); b=s.index('Limitations worth knowing')\ns=s[:a]+'''Done: the robot specification and generated models; forward and inverse\n\u2026 13 more lines"
+},
+{
+"at": "2026-12-23T18:53:08.145Z",
+"what": "Check the demo results and working tree",
+"command": "cd .; cat $SESSION_TMP git status --short; git stash list; python3 -c \"\nimport json;d=json.load(open('results/ros_pick_and_place.json'));print({k:v for k,v in d.items() if k!='rows'})\"; pgrep -af \"gz sim|move_group\" | cut -c1-100"
+},
+{
+"at": "2026-12-23T18:53:13.203Z",
+"what": "Stage the ROS demo measurement",
+"command": "cd .; git add results/ros_pick_and_place.json results/replays/ros_demo.json; grep -c \"/home/\" results/ros_pick_and_place.json results/replays/ros_demo.json; uv \nS=$SCRATCH; cat > $S/msg8.txt <<'EOF'\nfeat(labs): measure the ROS demo over repeated trials\n\n\u2026 11 more lines"
+},
+{
+"at": "2026-12-23T18:53:14.075Z",
+"what": "Commit and push the demo results after the gap",
+"command": ".git/hooks/pre-commit wait && git commit -q -F $SCRATCH/msg8.txt && git push -q && git log --oneline -1"
+},
+{
+"at": "2026-12-23T18:53:15.097Z",
+"what": "Build, check and test the website",
+"command": "cd ./site && timeout 200 npm run build 2>&1 | tail -3 && timeout 100 npm run check 2>&1 | tail -5 && timeout 100 npm test 2>&1 | tail -6; which google-chrome; p"
+},
+{
+"at": "2026-12-23T18:53:26.352Z",
+"what": "Screenshot the ROS demo tab",
+"command": "cd ./site; (timeout 60 npx astro preview --port 4329 >$SCRATCH/preview.log 2>&1 &); sleep 4; S=$SCRATCH; timeout 60 google-chrome --headless=new --user-data-dir"
+},
+{
+"at": "2026-12-23T18:53:40.009Z",
+"what": "Restart CoppeliaSim and compare with and without meshes",
+"command": "S=$SCRATCH; C=$COPPELIASIM_ROOT; (cd $S; DISPLAY=${DISPLAY:-:0} vblank_mode=0 QT_QPA_PLATFORM=xcb nohup $C/coppeliaSim.sh -GzmqRemoteApi.rpcPort=23055 > $S/cop.\nimport sys; sys.path.insert(0,'.')\nimport numpy as np\nfrom armkit.model import load_arm\n\u2026 16 more lines"
+},
+{
+"at": "2026-12-23T19:00:34.942Z",
+"what": "Stage the website commit",
+"command": "cd .; git log --oneline -1; git add README.md site/src/pages/engineering.astro site/src/pages/index.astro site/src/pages/lab.astro; git diff --cached --stat\ncat > $SCRATCH/msg9.txt <<'EOF'\nfeat(site): show the ROS 2 demo\n\n\u2026 11 more lines"
+},
+{
+"at": "2026-12-23T19:00:36.104Z",
+"what": "Commit, push and tag v0.4.0 after the gap",
+"command": ".git/hooks/pre-commit wait && git commit -q -F $SCRATCH/msg9.txt && git push -q && git rev-parse HEAD > .git/phase_end && git tag -a v0.4.0 -m \"Phase 4: ROS 2, "
+},
+{
+"at": "2026-12-23T19:00:38.808Z",
+"what": "Test whether Bullet repeats exactly",
+"command": "cd .; S=$SCRATCH; sed -i \"s/for engine in ('bullet','ode'):/for engine in ('bullet',):/; s/for visuals in (False, True):/for visuals in (False, False, False):/\""
+},
+{
+"at": "2026-12-23T19:05:25.850Z",
+"what": "Read the remaining phase 5 scripts",
+"command": "cd .; sed -i 's/return lambda scene: CoppeliaSimulator(scene, engine=name)/return lambda scene: CoppeliaSimulator(scene, engine=name, visuals=False)/' labs/benc"
+},
+{
+"at": "2026-12-23T19:05:35.316Z",
+"what": "Add the CoppeliaSim dependency and Makefile entries",
+"command": "cd .; export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1; uv add --group coppelia \"coppeliasim-zmqremoteapi-client==2.0.4\" 2>&1 | tail -3; python3 - <<'EOF'\np='labs/lab05_simulators.py'; s=open(p).read()\ns=s.replace('os.killpg(process.pid, 15)','os.killpg(process.pid, signal.SIGKILL)  # a stalled one ignores SIGTERM\\n        process.wait()')\ns=s.replace('import os\\nimport socket\\nimport subprocess','import os\\nimport signal\\nimport socket\\nimport subprocess')\n\u2026 18 more lines"
+},
+{
+"at": "2026-12-23T19:06:16.696Z",
+"what": "Confirm tests and check the tag task",
+"command": "cd .; export OPENBLAS_NUM_THREADS=1; timeout 600 uv run --frozen pytest 2>&1 | grep -E \"passed|failed\" | tail -3; cat $SESSION_TMP date"
+},
+{
+"at": "2026-12-23T19:06:55.487Z",
+"what": "Stop the CoppeliaSim I started",
+"command": "for p in $(pgrep -f \"rpcPort=23055\"); do kill -9 $p; done; sleep 1; pgrep -af coppeliaSim | cut -c1-80; echo stopped"
+},
+{
+"at": "2026-12-23T19:06:59.852Z",
+"what": "Wait for the v0.4.0 tag",
+"command": "cd .; while [ \"$(git tag -l v0.4.0)\" = \"\" ]; do sleep 20; done; sleep 10; git log --oneline -1; git status --short; ls .git/phase_end && cat .git/phase_end; dat"
+},
+{
+"at": "2026-12-23T19:12:22.234Z",
+"what": "Track all phase 5 code",
+"command": "cd .; git add Makefile labs/pick_place.py pyproject.toml uv.lock sim tests/test_urdf.py labs/benchmark.py labs/coppelia_demo.py labs/lab05_simulators.py labs/la"
+},
+{
+"at": "2026-12-23T19:12:23.992Z",
+"what": "Run the three phase 5 labs in sequence",
+"command": "cd .; export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 ROS_DOMAIN_ID=49 COPPELIASIM_ROOT=$COPPELIASIM_ROOT DISPLAY=${DISPLAY:-:0}; L=$SCRATCH; for lab in lab07_i"
+},
+{
+"at": "2026-12-23T19:12:29.895Z",
+"what": "Write the first two phase 5 commit messages",
+"command": "cd .; S=$SCRATCH; cat > $S/c1.txt <<'EOF'\nfeat(sim): build CoppeliaSim scene through the ZMQ remote API\n\nThe scene is built from the same generated URDF as the other engines: box links\n\u2026 24 more lines"
+},
+{
+"at": "2026-12-23T19:12:31.745Z",
+"what": "Commit scene and adapter after the required gaps",
+"command": "cd .; S=$SCRATCH; while [ $(( $(date +%s) - $(git log -1 --format=%ct) )) -lt 1270 ]; do sleep 20; done; .git/hooks/pre-commit wait && git commit -q -F $S/c1.tx"
+},
+{
+"at": "2026-12-23T19:50:25.194Z",
+"what": "Check commits and lab progress",
+"command": "cd .; L=$SCRATCH; cat $SESSION_TMP $SESSION_TMP date; grep -v \"^\\[\\|gz::\" $L/lab05_simulators.log | tail -12 | cut -c1-200; tail -3 $L/lab07_identification.log;"
+},
+{
+"at": "2026-12-23T19:50:29.123Z",
+"what": "Read the benchmark log",
+"command": "L=$SCRATCH; grep -E \"^(mujoco|gazebo|coppelia)|stopped responding|Error:|failed\" $L/lab05_simulators.log; wc -l $L/lab05_simulators.log; pgrep -af \"labs.benchma"
+},
+{
+"at": "2026-12-23T19:50:32.461Z",
+"what": "Check the restarted simulator",
+"command": "ps -eo pid,etime,time,stat,args | grep -i [c]oppeliaSim | cut -c1-150; ss -ltnp 2>/dev/null | grep 23055; ps -o pid,etime,time,args -p 48160 | cut -c1-200; pyth\nimport json;d=json.load(open('./results/benchmark/coppelia-bullet.json'));print(list(d), len(d.get('pick_rows',[])), [r['outcome'] for r in d.get('pick_rows',[]"
+},
+{
+"at": "2026-12-23T19:50:39.560Z",
+"what": "Find why the benchmark is waiting",
+"command": "cd .; date; stat -c %y results/benchmark/coppelia-bullet.json; ps -o pid,ppid,lstart,wchan:30,stat -p 48160; ss -tnp 2>/dev/null | grep -E \"pid=48160|23055\" | h"
+},
+{
+"at": "2026-12-23T19:50:44.826Z",
+"what": "Read the client constructor",
+"command": "cd .; sed -n 20,94p .venv/lib/python3.12/site-packages/coppeliasim_zmqremoteapi_client/__init__.py"
+},
+{
+"at": "2026-12-23T19:50:57.635Z",
+"what": "Fix the hang and test against a dead server",
+"command": "cd .; pgrep -af \"labs\\.(benchmark|lab0)|coppeliaSim\\.sh|coppeliaSim -G\" | cut -c1-120; kill -9 48160 2>/dev/null; python3 - <<'EOF'\np='sim/coppelia/adapter.py'; s=open(p).read()\ns=s.replace('''    \"\"\"A client that raises instead of waiting forever if CoppeliaSim dies.\"\"\"''','''    \"\"\"A client that raises instead of waiting forever if Co\ns=s.replace('''    client.socket.setsockopt(zmq.RCVTIMEO, int(timeout_s * 1000))\n\u2026 23 more lines"
+},
+{
+"at": "2026-12-23T19:51:06.589Z",
+"what": "Write the fix commit message",
+"command": "cd .; sed -i 's/def run_coppelia(engine: str, attempts: int = 4)/def run_coppelia(engine: str, attempts: int = 6)/' labs/lab05_simulators.py; git add labs/lab05\nfix(sim): do not hang when CoppeliaSim dies\n\nCoppeliaSim crashed partway through a run of pick trials. The client's receive\n\u2026 9 more lines"
+},
+{
+"at": "2026-12-23T19:51:08.329Z",
+"what": "Rerun the three phase 5 labs",
+"command": "cd .; export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 ROS_DOMAIN_ID=49 COPPELIASIM_ROOT=$COPPELIASIM_ROOT DISPLAY=${DISPLAY:-:0}; L=$SCRATCH; for lab in lab07_i"
+},
+{
+"at": "2026-12-23T19:51:09.200Z",
+"what": "Commit the hang fix after the gap",
+"command": ".git/hooks/pre-commit wait && git commit -q -F $SCRATCH/c3.txt -- sim/coppelia/adapter.py && git push -q && git log --oneline -1"
+},
+{
+"at": "2026-12-23T20:07:30.170Z",
+"what": "Check the lab run progress",
+"command": "cd .; L=$SCRATCH; cat $SESSION_TMP $SESSION_TMP date; grep -E \"^(mujoco|gazebo|coppelia)|stopped responding|Error:|RuntimeError\" $L/lab05_simulators.log; git lo"
+},
+{
+"at": "2026-12-23T20:07:32.543Z",
+"what": "Check what is using the CPU",
+"command": "ps -eo pid,pcpu,etime,comm,args --sort=-pcpu | head -8 | cut -c1-150; uptime"
+},
+{
+"at": "2026-12-24T04:32:20.958Z",
+"what": "Read the phase 5 results",
+"command": "cd .; L=$SCRATCH; cat $SESSION_TMP date; uptime; grep -E \"stopped responding|Error|rc=\" $L/lab05*.log $L/lab06*.log | head; git status --short; python3 - <<'EOF\nimport json\nd=json.load(open('results/lab05_simulators.json'))\nprint(d['commit'],d['source_digest'],d['not_run'],d['crashes'])\n\u2026 9 more lines"
+},
+{
+"at": "2026-12-24T04:32:30.192Z",
+"what": "Rerun the simulator comparison on the idle machine",
+"command": "cd .; export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 ROS_DOMAIN_ID=49 COPPELIASIM_ROOT=$COPPELIASIM_ROOT DISPLAY=${DISPLAY:-:0}; L=$SCRATCH; uptime; echo \"star"
+},
+{
+"at": "2026-12-24T05:13:42.454Z",
+"what": "Read the rerun comparison results",
+"command": "cd .; L=$SCRATCH; cat $SESSION_TMP grep -E \"^(mujoco|gazebo|coppelia)|stopped\" $L/lab05_simulators.log; python3 - <<'EOF'\nimport json\nd=json.load(open('results/lab05_simulators.json'))\nprint(d['commit'],d['source_digest'],d['not_run'],d['crashes'])\n\u2026 5 more lines"
+},
+{
+"at": "2026-12-24T05:13:53.724Z",
+"what": "Render plots and check results for paths",
+"command": "cd .; S=$SCRATCH; for f in lab05_tracking lab07_identification; do timeout 60 google-chrome --headless=new --user-data-dir=$S/chr --window-size=760,560 --defaul"
+},
+{
+"at": "2026-12-24T05:14:24.171Z",
+"what": "Write docs and site section, build and screenshot",
+"command": "cd .; cat > docs/decisions/002-coppeliasim-bullet-version.md <<'EOF'\n# CoppeliaSim runs Bullet 2.83, not its default 2.78\n\n**Context.** With the default engine, the fingers closed straight through the\n\u2026 177 more lines"
+},
+{
+"at": "2026-12-24T05:14:38.149Z",
+"what": "Show the type error",
+"command": "cd ./site; npm run check 2>&1 | grep -B3 -A8 \"error\" | head -30"
+},
+{
+"at": "2026-12-24T05:14:52.580Z",
+"what": "Fix spacing, type error and wording, then recheck",
+"command": "cd .; python3 - <<'EOF'\np='site/src/pages/engineering.astro'; s=open(p).read()\ns=s.replace(\"\"\"} as const).map(([id, name]) => ({ name, ...bench.engines[id] }));\"\"\",\"\"\"}).map(([id, name]) => ({ name, ...bench.engines[id as keyof typeof benc\ns=s.replace(\"\"\"did it come up, did it land where it\n\u2026 21 more lines"
+},
+{
+"at": "2026-12-24T05:15:02.866Z",
+"what": "Re-screenshot the mobile page without animation",
+"command": "cd ./site; (timeout 60 npx astro preview --port 4329 >$SCRATCH/preview.log 2>&1 &) ; sleep 4; S=$SCRATCH; timeout 60 google-chrome --headless=new --user-data-di"
+},
+{
+"at": "2026-12-24T05:15:19.494Z",
+"what": "Run final checks and write the commit chain",
+"command": "cd .; S=$SCRATCH; T=\"Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\"\nprintf '%s\\n' \"feat(labs): run one benchmark suite across three simulators\" \"\" \"Step response, path tracking, a drop and 20 pick-and-place trials run the same\" \nprintf '%s\\n' \"feat(labs): study timestep, solver and contact sensitivity\" \"\" \"One engine at one setting cannot say which conclusions depend on the setting.\" \"T\nprintf '%s\\n' \"feat(labs): identify servo parameters from logged motion\" \"\" \"Fits stiffness, damping, deadband and backlash to a noisy log made with hidden\" \"va\n\u2026 19 more lines"
+},
+{
+"at": "2026-12-24T05:15:57.102Z",
+"what": "Commit the rest of phase 5 with gaps and tag it",
+"command": "bash $SCRATCH/chain.sh"
+},
+{
+"at": "2026-12-24T06:24:27.442Z",
+"what": "Check the commit chain output, tags, and CI runs",
+"command": "cd .; cat $SESSION_TMP | tail -30; git status -sb | head; git log --format='%h %cd %s' --date=format:'%d %H:%M' -8; git tag; git ls-remote --tags origin; gh run"
+},
+{
+"at": "2026-12-24T06:24:35.430Z",
+"what": "Check for a running CoppeliaSim and read the demo script",
+"command": "cd .\npgrep -af 'coppeliaSim' | head; ss -ltn | grep 23055; sed -n 1,60p labs/coppelia_demo.py"
+},
+{
+"at": "2026-12-24T06:24:36.271Z",
+"what": "Wait for CI on the last commit",
+"command": "cd .\ngh run watch $(gh run list --workflow CI --limit 1 --json databaseId -q '.[0].databaseId') --exit-status --interval 60 >/dev/null 2>&1; echo \"ci exit $?\"; gh ru"
+},
+{
+"at": "2026-12-24T06:24:40.346Z",
+"what": "Open CoppeliaSim for the owner to watch",
+"command": "C=$COPPELIASIM_ROOT\ncd $SCRATCH 2>/dev/null || cd /tmp\nvblank_mode=0 QT_QPA_PLATFORM=xcb exec $C/coppeliaSim.sh -GzmqRemoteApi.rpcPort=23055 > coppelia_show.log 2>&1"
+},
+{
+"at": "2026-12-24T06:24:41.516Z",
+"what": "Run one visible pick-and-place in CoppeliaSim",
+"command": "cd .\nfor i in $(seq 60); do ss -ltn | grep -q 23055 && break; sleep 2; done\nsleep 5; COPPELIASIM_ROOT=$COPPELIASIM_ROOT PYTHONPATH=. timeout 500 uv run --group coppelia python -m labs.coppelia_demo"
+},
+{
+"at": "2026-12-24T06:35:04.005Z",
+"what": "Read the CI result and repo status",
+"command": "cat $SESSION_TMP cd .; git status -sb"
+},
+{
+"at": "2026-12-24T12:34:04.916Z",
+"what": "See what the site shows and which recordings exist",
+"command": "cd .\nls site/src/pages site/src/components results/replays results/plots; grep -nE '<h[123]' site/src/pages/engineering.astro; grep -nE 'lab0[567]|replays/|data-tab|"
+},
+{
+"at": "2026-12-24T13:32:31.816Z",
+"what": "Read simulator interface, replay and pick code",
+"command": "cd .; cat sim/base.py labs/replay.py; sed -n 1,241p labs/pick_place.py"
+},
+{
+"at": "2026-12-24T13:32:32.319Z",
+"what": "Read benchmark and Gazebo adapter",
+"command": "cd .; cat labs/benchmark.py sim/gazebo/adapter.py"
+},
+{
+"at": "2026-12-24T13:32:32.968Z",
+"what": "Read CoppeliaSim adapter and lab 5",
+"command": "cd .; cat sim/coppelia/adapter.py sim/coppelia/scene.py labs/lab05_simulators.py"
+},
+{
+"at": "2026-12-24T13:32:33.511Z",
+"what": "Read the lab page and its script",
+"command": "cd .; cat site/src/pages/lab.astro site/src/scripts/lab.ts"
+},
+{
+"at": "2026-12-24T13:32:34.743Z",
+"what": "Inspect phase 5 result files",
+"command": "cd .; python3 -c \"\nimport json\nd=json.load(open('results/lab05_simulators.json'))\nprint(json.dumps(d,indent=1)[:5000])\"; ls results/benchmark; python3 -c \"\n\u2026 3 more lines"
+},
+{
+"at": "2026-12-24T13:32:57.466Z",
+"what": "Inspect renderer support, site build config and trial outcomes",
+"command": "cd .; cat sim/mujoco/adapter.py | head -90; cat sim/urdf.py | head -60; cat site/scripts_copy.mjs site/astro.config.mjs site/package.json site/src/layouts/Base.\nimport json\nfor e in ['mujoco','gazebo','coppelia-bullet']: print(e,[i for i,o in enumerate(json.load(open(f'results/benchmark/{e}.json'))['pick_and_place']['per_trial']) i"
+},
+{
+"at": "2026-12-24T13:33:10.455Z",
+"what": "Check MuJoCo model access and Gazebo camera support",
+"command": "cd .; sed -n 90,200p sim/mujoco/adapter.py; grep -n 'visual\\|mesh\\|<camera\\|<light' robot/generated/arm.xml | head -8; cat labs/common.py | head -60\nsource /opt/ros/lyrical/setup.bash; /usr/bin/python3 -c \"\nimport gz.transport, gz.msgs; print(gz.transport.__file__, gz.msgs.__path__)\nimport pkgutil; print([m.name for m in pkgutil.iter_modules(gz.msgs.__path__) if 'image' in m.name])\"; ls -d /opt/ros/lyrical/opt/gz_sim_vendor/lib/gz-sim*/plug"
+},
+{
+"at": "2026-12-24T13:33:46.074Z",
+"what": "Record and render the trials in MuJoCo and Gazebo",
+"command": "cd .; W=$SCRATCH/film; mkdir -p $W\nMUJOCO_GL=egl timeout 600 uv run python -m labs.sim_replays mujoco $W 2>&1 | tail -6\n(source /opt/ros/lyrical/setup.bash; PATH=/usr/bin:/bin:$PATH PYTHONPATH=$PWD:$PYTHONPATH timeout 500 /usr/bin/python3 -m labs.sim_replays gazebo $W 2>&1 | tail"
+},
+{
+"at": "2026-12-24T13:33:58.953Z",
+"what": "Print the floor and object SDF",
+"command": "cd .; source /opt/ros/lyrical/setup.bash; PYTHONPATH=$PWD:$PYTHONPATH /usr/bin/python3 -c \"\nfrom sim.gazebo.adapter import world_sdf, _collision\nfrom sim.urdf import load\nfrom sim.base import Scene, Cylinder\n\u2026 2 more lines"
+},
+{
+"at": "2026-12-24T13:34:04.389Z",
+"what": "List links and their geometry",
+"command": "cd .; source /opt/ros/lyrical/setup.bash; PYTHONPATH=$PWD:$PYTHONPATH /usr/bin/python3 -c \"\nimport xml.etree.ElementTree as ET\nfrom sim.gazebo.adapter import world_sdf\nfrom sim.urdf import load\n\u2026 5 more lines"
+},
+{
+"at": "2026-12-24T13:34:07.884Z",
+"what": "Show the failing lines",
+"command": "cd .; sed -n 126,140p labs/sim_replays.py"
+},
+{
+"at": "2026-12-24T13:34:14.022Z",
+"what": "Fix and rerun the Gazebo recording",
+"command": "cd .; python3 - <<'EOF'\np='labs/sim_replays.py'; s=open(p).read()\ns=s.replace('''    plain = adapter.world_sdf\n    adapter.world_sdf = lambda *args: _filmed_sdf(plain(*args))\n\u2026 13 more lines"
+},
+{
+"at": "2026-12-24T13:44:17.344Z",
+"what": "Check Gazebo recording progress",
+"command": "W=$SCRATCH/film; ls $W; for d in $W/gazebo*/; do echo \"$d $(ls $d | wc -l)\"; done; pgrep -af 'sim_replays' | head"
+},
+{
+"at": "2026-12-24T13:44:23.807Z",
+"what": "Record remaining Gazebo trials one per process",
+"command": "cd .; pgrep -af '^/usr/bin/python3 -m labs.sim_replays' ; python3 - <<'EOF'\np='labs/sim_replays.py'; s=open(p).read()\ns=s.replace('''def record(engine: str, work: Path) -> None:''','''def record(engine: str, work: Path, trials: tuple[int, ...] = TRIALS) -> None:''')\ns=s.replace('''    for number in TRIALS:\n\u2026 16 more lines"
+},
+{
+"at": "2026-12-24T13:44:35.277Z",
+"what": "Start CoppeliaSim for recording",
+"command": "C=$COPPELIASIM_ROOT\ncd $SCRATCH\nvblank_mode=0 QT_QPA_PLATFORM=xcb exec $C/coppeliaSim.sh -GzmqRemoteApi.rpcPort=23055 > coppelia_film.log 2>&1"
+},
+{
+"at": "2026-12-24T13:44:36.456Z",
+"what": "Record and render the trials in CoppeliaSim",
+"command": "cd .; W=$SCRATCH/film\nfor i in $(seq 60); do ss -ltn | grep -q 23055 && break; sleep 2; done; sleep 5\nCOPPELIASIM_ROOT=x PYTHONPATH=. timeout -k 10 580 uv run --group coppelia python -m labs.sim_replays coppelia-bullet $W 2>&1 | tail -5"
+},
+{
+"at": "2026-12-24T13:47:33.759Z",
+"what": "Merge recordings into replays and videos",
+"command": "cd .; W=$SCRATCH/film\nuv run python -m labs.sim_replays merge $W && ls -lh site/public/footage results/replays/sims_*; cat results/sim_replays.json\nffmpeg -y -loglevel error -i site/public/footage/mujoco_0.jpg -i site/public/footage/gazebo_0.jpg -i site/public/footage/coppelia-bullet_0.jpg -i site/public/fo"
+},
+{
+"at": "2026-12-24T13:47:43.180Z",
+"what": "Re-record MuJoCo and run lint, types and tests",
+"command": "cd .; python3 - <<'EOF'\np='labs/sim_replays.py'; s=open(p).read()\ns=s.replace('''    renderer = mujoco.Renderer(sim.model, HEIGHT, WIDTH)\n''','''    # Looks only: light the scene and colour things as in the other two engines.\n\u2026 16 more lines"
+},
+{
+"at": "2026-12-24T13:48:32.559Z",
+"what": "Fix lint and type errors, verify, re-record MuJoCo",
+"command": "cd .; python3 - <<'EOF'\nimport re\np='labs/sim_replays.py'; s=open(p).read()\ns=s.replace(\"import numpy as np\\n\",\"import numpy as np\\nfrom numpy.typing import NDArray\\n\",1)\n\u2026 45 more lines"
+},
+{
+"at": "2026-12-24T13:49:54.151Z",
+"what": "Run tests, then commit and push the recordings",
+"command": "cd .; uv run pytest -q -p no:cacheprovider > $SCRATCH/pt.log 2>&1; echo $?; grep -E '[0-9]+ (passed|failed)' $SCRATCH/pt.log\ngit add labs/sim_replays.py results/replays/sims_*.json results/sim_replays.json site/public/footage\ngit commit -q -F - <<'EOF' && git push -q && git log --oneline -1\nfeat(labs): record the same trials in three simulators\n\u2026 11 more lines"
+},
+{
+"at": "2026-12-24T13:50:56.563Z",
+"what": "Read styles, stage and arm helpers",
+"command": "cd .; sed -n 190,330p site/src/styles/global.css; cat site/src/lib/stage.ts; sed -n 80,200p site/src/lib/arm3d.ts; sed -n 175,235p site/src/pages/engineering.as"
+},
+{
+"at": "2026-12-24T13:51:30.736Z",
+"what": "Add simulator tab, footage and charts to the lab page",
+"command": "mkdir -p ./site/src/components\ncat > ./site/src/components/Footage.astro <<'EOF'\n---\n// The same three trials, filmed by each simulator's own camera.\n\u2026 488 more lines"
+},
+{
+"at": "2026-12-24T13:51:32.109Z",
+"what": "Build, type-check, test and preview the site",
+"command": "cd ./site; npm run build 2>&1 | tail -6; npx astro check 2>&1 | tail -15; npm test 2>&1 | grep -E '^# (pass|fail)|\u2139 (pass|fail)'; (npx astro preview --port 4399"
+},
+{
+"at": "2026-12-24T13:51:49.006Z",
+"what": "Read the earlier screenshot script",
+"command": "cat $SCRATCH/vis.py"
+},
+{
+"at": "2026-12-24T13:51:51.900Z",
+"what": "Screenshot the new lab page",
+"command": "S=$SCRATCH\ngoogle-chrome --headless=new --user-data-dir=$S/chr --use-angle=swiftshader --enable-unsafe-swiftshader --hide-scrollbars --window-size=1280,2900 --virtual-time"
+},
+{
+"at": "2026-12-24T13:52:02.329Z",
+"what": "Screenshot the charts and a phone-width view",
+"command": "S=$SCRATCH\ngoogle-chrome --headless=new --user-data-dir=$S/chr --use-angle=swiftshader --enable-unsafe-swiftshader --hide-scrollbars --force-prefers-reduced-motion --windo\nffmpeg -y -loglevel error -i $S/lab2.png -vf \"crop=1280:1100:0:2650\" $S/lab2c.png\ngoogle-chrome --headless=new --user-data-dir=$S/chr --use-angle=swiftshader --enable-unsafe-swiftshader --hide-scrollbars --force-prefers-reduced-motion --windo"
+},
+{
+"at": "2026-12-24T13:52:22.557Z",
+"what": "Drive the lab page and check playback and errors",
+"command": "cd .; sed -i \"s/Nominal datasheet-style values/Before fitting (assumed values)/\" site/src/components/Sensitivity.astro\nS=$SCRATCH\ncat > $S/cdp.mjs <<'EOF'\n// usage: node cdp.mjs URL OUT.png WIDTH HEIGHT \"js to run before the shot\"\n\u2026 41 more lines"
+},
+{
+"at": "2026-12-24T13:52:52.327Z",
+"what": "Link from engineering page, check, and stage",
+"command": "cd .; python3 - <<'EOF'\np='site/src/pages/engineering.astro'; s=open(p).read()\nold=\"\"\"<a href={`${repo}/blob/main/docs/simulators.md`}>The full comparison.</a>\"\"\"\nassert old in s\n\u2026 19 more lines"
+},
+{
+"at": "2026-12-24T13:52:53.094Z",
+"what": "Commit and push the lab page after the gap",
+"command": "cd .; .git/hooks/pre-commit wait && git commit -q -F $SCRATCH/c_lab.txt && git push -q && git log --oneline -1"
+},
+{
+"at": "2026-12-24T13:53:05.478Z",
+"what": "Read the full commit history",
+"command": "cd .; git log --reverse --format='### %h %cd %s%n%b' --date=format:'%d %H:%M' | grep -v Co-Authored;"
+},
+{
+"at": "2026-12-24T13:53:06.498Z",
+"what": "Read README, scripts, CI and hardware list",
+"command": "cd .; cat README.md Makefile scripts/*.sh .github/workflows/*.yml; ls docs docs/decisions scripts ros2_ws/src docker* 2>/dev/null; grep -nA3 'dependency-groups'"
+},
+{
+"at": "2026-12-24T13:53:47.124Z",
+"what": "Screenshot each section of the three pages",
+"command": "cd .; S=$SCRATCH\ngit log -1 --format='%h %cd %s' --date=format:'%H:%M'\nmkdir -p site/public/guide/site\npython3 - <<'EOF'\n\u2026 14 more lines"
+},
+{
+"at": "2026-12-24T13:54:16.910Z",
+"what": "Combine section screenshots for review",
+"command": "cd ./site/public/guide/site; S=$SCRATCH\nffmpeg -y -loglevel error -i home-01.jpg -i home-02.jpg -i home-03.jpg -i home-04.jpg -i home-05.jpg -i home-06.jpg -filter_complex \"[0]scale=768:-2,pad=768:540\nffmpeg -y -loglevel error -i eng-01.jpg -i eng-02.jpg -i eng-03.jpg -i eng-04.jpg -i eng-05.jpg -i eng-08.jpg -filter_complex \"[0]scale=768:-2,pad=768:450:0:0:w"
+},
+{
+"at": "2026-12-24T13:54:20.392Z",
+"what": "Combine screenshots with Pillow",
+"command": "cd ./site/public/guide/site; S=$SCRATCH\npython3 - <<'EOF'\nfrom PIL import Image\nS='$SCRATCH'\n\u2026 6 more lines"
+},
+{
+"at": "2026-12-24T13:54:27.662Z",
+"what": "Scroll to the drive section and screenshot",
+"command": "cd .; S=$SCRATCH\nHOME_DIR=$S node $S/cdp.mjs http://localhost:4329/Robotic-Arm/ $S/drive.png 1280 900 \"(async()=>{const s=[...document.querySelectorAll('main > *')][3]; s.scroll"
+},
+{
+"at": "2026-12-24T13:54:51.490Z",
+"what": "Find repo setup commands and read headline numbers",
+"command": "cd .; python3 - <<'EOF'\nimport json,re\nfor e in json.load(open('site/src/data/commandlog.json'))['entries']:\n    if re.search(r'\\bgh (api|repo)|pages|public|git clone|ssh -T|uv (venv|init|add)|npm create|npm init|astro add', e['command']) and re.search(r'gh |ssh|uv |np\n\u2026 13 more lines"
+},
+{
+"at": "2026-12-24T13:56:59.209Z",
+"what": "Check the queued lab commit",
+"command": "cd .; cat $SESSION_TMP git log -2 --format='%h %cd %s' --date=format:'%H:%M'; date +%H:%M"
+}
+],
+"commits": [
+{
+"hash": "879f85e",
+"at": "2026-12-23T02:14:09+05:30",
+"subject": "chore: scaffold repository with licence, tooling and credits",
+"body": "Set up the licence, credits for the original How To Mechatronics design,\nthe honesty labels used for results, and a pinned Python toolchain.\n\nVerified: make test runs ruff, mypy strict and the repository rules\n(file size limit, no personal paths)."
+},
+{
+"hash": "6821114",
+"at": "2026-12-23T02:31:22+05:30",
+"subject": "feat(robot): add single-source arm specification with provenance",
+"body": "arm.yaml holds geometry, joint limits, servo data and printing assumptions.\nEvery value carries a unit, a source and a verified flag; `current`\noverrides `baseline` value by value and rejects unknown names.\n\nMy own dimensions are not known yet, so link lengths are assumed and every\nvalue is unverified. docs/hardware-todo.md lists them and is written by a\nscript.\n\nVerified: make test (unit conversion, joint layout, profile overrides,\ntodo list up to date)."
+},
+{
+"hash": "07a9c66",
+"at": "2026-12-23T02:48:27+05:30",
+"subject": "feat(robot): model arm links and gripper as parametric CAD",
+"body": "Base, turret, upper arm, forearm, wrist, hand and two fingers, each one\nsolid in the frame of the joint that moves it, with dimensions read from the\nspecification. Servos are boxes used only for mass. The shapes are drawn\nfrom scratch with build123d and are not the tutorial's parts.\n\nVerified: each link is a single valid solid and follows the specified\nlengths (make test); looked at renders of the assembled arm in four poses."
+},
+{
+"hash": "ab5f1dd",
+"at": "2026-12-23T03:05:37+05:30",
+"subject": "feat(robot): generate URDF and MJCF from the specification",
+"body": "One model is built from arm.yaml and the CAD, then written as URDF, MJCF,\nSTL meshes and the website's JSON, so the descriptions cannot drift apart.\nMass and inertia come from the solids at an assumed print density plus the\nservo masses. `make check-generated` fails if the files are stale.\n\nVerified: Pinocchio (URDF) and MuJoCo (MJCF) agree on mass, joint axes and\ntool pose at 1000 random configurations (results/model_agreement.json);\nboth load; make test."
+},
+{
+"hash": "ad67f10",
+"at": "2026-12-23T03:22:48+05:30",
+"subject": "ci: run lint, types, tests and generated-file checks",
+"body": "Every push runs the same make targets used locally, on a clean runner, and\nfails if the generated robot files no longer match arm.yaml.\n\nVerified: make test and make check-generated pass on a clean copy of the\nprevious commit."
+},
+{
+"hash": "fcf53e6",
+"at": "2026-12-23T03:39:58+05:30",
+"subject": "feat(site): deploy project shell to GitHub Pages",
+"body": "A static Astro site with a home page and the build story, deployed by the\nPages artifact workflow. Its figures are read from the generated model and\nresults/model_agreement.json; the arm picture is rendered from the model by\nrobot/render.py. Colour, type and spacing are restrained: black and white,\nwith the arm as the colour on the page. Inter is self-hosted.\n\nVerified: astro check and build on a clean copy; screenshots at 1280 and\n375 px with no horizontal scroll or console errors."
+},
+{
+"hash": "e471ddf",
+"at": "2026-12-23T04:01:09+05:30",
+"subject": "feat(kinematics): add product-of-exponentials forward kinematics",
+"body": "armkit reads the generated model and writes forward kinematics as screw\nmotions about the joint axes at the zero pose, with the fingers treated as\npart of the hand. It is my own NumPy; Pinocchio is used only to check it.\n\nVerified: property tests against Pinocchio reading the URDF, and the zero\npose against the link lengths."
+},
+{
+"hash": "7e48a3e",
+"at": "2026-12-23T04:18:20+05:30",
+"subject": "feat(kinematics): add Jacobians, manipulability and singularity checks",
+"body": "The controllable task has five dimensions: position and the two tilts of the\napproach direction. Shoulder, elbow and wrist singularities are detected by\ntheir geometric conditions.\n\nVerified: the Jacobian matches finite differences; each singularity is found\nin a constructed pose, and the wrist case loses one rank."
+},
+{
+"hash": "cd79759",
+"at": "2026-12-23T04:35:31+05:30",
+"subject": "feat(kinematics): derive closed-form IK for position and approach axis",
+"body": "Five joints cannot take an arbitrary 6D pose, so the target is a grasp point\nplus an approach direction. Step back to the wrist centre, solve waist,\nshoulder and elbow, then roll and pitch: up to eight branches, filtered by\nlimits. The jaw rotation that results is reported, since it cannot be chosen.\nSideways and forward offsets are handled; a roll axis that misses the pitch\naxis raises an error.\n\nIncludes the reachable-workspace plot, which shows how little of the space\nallows the tool to point down, and a first Kinematics page.\n\nVerified: every branch reaches its target in property tests, including random\nlink offsets; singular and unreachable targets; site check and build."
+},
+{
+"hash": "155e67e",
+"at": "2026-12-23T04:52:43+05:30",
+"subject": "feat(kinematics): add damped least squares IK and benchmark it",
+"body": "An iterative solver that assumes nothing about the geometry, with restarts,\njoint limits and a null-space term that moves joints towards mid-range for\nposition-only targets. Constant damping failed on a noticeable share of\nreachable targets; damping that grows with the error fixed most of that. Both\nare kept in the benchmark so the difference can be checked.\n\nVerified: results/ik_benchmark.json. The closed form solves 10000 of 10000\nreachable targets with error far below 1e-6 m and rejects 500 of 500\nunreachable ones; the gate is also a test."
+},
+{
+"hash": "6d8ec8b",
+"at": "2026-12-23T05:09:53+05:30",
+"subject": "feat(dynamics): add recursive Newton-Euler and servo torque budget",
+"body": "Inverse dynamics, mass matrix, forward dynamics and energy, with a payload as\na point mass at the grasp point. The torque budget compares the worst load on\neach joint with its servo's stall torque. With nothing held, the shoulder\nalready exceeds the share I assume is safe for continuous load.\n\nVerified: inverse dynamics and mass matrix match Pinocchio in property tests;\nenergy is conserved in free fall; results/torque_budget.json."
+},
+{
+"hash": "eb81ad2",
+"at": "2026-12-23T05:27:05+05:30",
+"subject": "feat(trajectory): add minimum-jerk and trapezoidal planners with limits",
+"body": "Moves are straight lines in joint space with a shared time law, so all joints\nstart and stop together and the most restrictive limit sets the duration.\nAcceleration limits are assumed, because hobby servo datasheets give none.\n\nVerified: property tests for velocity and acceleration limits, end points,\ncontinuity and derivatives."
+},
+{
+"hash": "acdf26a",
+"at": "2026-12-23T05:48:16+05:30",
+"subject": "feat(sim): define simulator interface and MuJoCo adapter",
+"body": "The interface is torques in and joint state out, so servos and controllers are\nordinary code that any engine can run. The MuJoCo adapter starts from the\ngenerated MJCF and adds motors, floor, objects and payload. The arm does not\ncollide with itself; only the forearm and hand touch the world.\n\nVerified: tool position and mass matrix match armkit, our gravity torque holds\nthe simulated arm still, and reset restores objects."
+},
+{
+"hash": "fae6cbb",
+"at": "2026-12-23T06:05:31+05:30",
+"subject": "feat(sim): model hobby servo deadband, backlash and torque-speed limits",
+"body": "A servo takes only a position command. The model covers what lies between\nthat and torque: one command per 20 ms frame, a speed-limited set point, a\ndeadband, finite stiffness, gear backlash and a torque-speed line. Stall\ntorque and speed are the maker's figures; the rest are assumptions written in\narm.yaml and marked unverified.\n\nMy first damping term stopped the servo reaching its rated speed, so damping\nnow acts on the difference from the commanded motion, with a test for it.\n\nVerified: a test for each effect, including top speed of an unloaded joint."
+},
+{
+"hash": "035ebd0",
+"at": "2026-12-23T06:22:43+05:30",
+"subject": "feat(labs): measure step response and trajectory tracking",
+"body": "Lab 1 steps each joint and follows a multi-pose path on the servo model, with\nand without deadband and backlash, and records errors, plots and a clip. Gear\nplay alone makes a clear difference to tool error. The numbers show how\nsensitive the arm is to my servo assumptions, not how my arm performs.\n\nAdds the Simulation labs page.\n\nVerified: the lab runs from one command; looked at both plots and frames of\nthe clip; site check and build on a clean copy."
+},
+{
+"hash": "81e1b7a",
+"at": "2026-12-23T06:39:54+05:30",
+"subject": "feat(labs): map payload limits and compare shoulder spring assistance",
+"body": "Lab 2 loads the grasp point until a joint no longer holds, and sizes a rubber\nband for the shoulder from the calculated gravity torque. The band lowers the\nworst shoulder holding torque by a large margin but does nothing for the\nwrist, which gives way first when the arm is stretched out. The band is\ntreated as a linear spring with a natural length, which real rubber is not.\n\nVerified: band torque equals the slope of its stored energy; the lab runs from\none command; looked at the plots and the clip."
+},
+{
+"hash": "8c48043",
+"at": "2026-12-23T06:57:06+05:30",
+"subject": "feat(control): compare PID, gravity compensation and computed torque",
+"body": "Lab 3 follows one path with three torque controllers and two position-command\nstrategies, empty and with an unknown payload. A plain hobby servo cannot run\nthe torque controllers, and the results and page say so. Shifting position\ncommands by the expected droop is something it can run, and it helps.\nComputed torque is near perfect only because it uses the simulated model, and\nwith an unknown payload it does worse than PID with gravity compensation.\n\nVerified: computed torque reaches a goal, PID respects its limit without\nwind-up, the offset equals gravity torque over stiffness."
+},
+{
+"hash": "2175b4a",
+"at": "2026-12-23T07:14:15+05:30",
+"subject": "feat(labs): run pick-and-place with randomised parameters",
+"body": "Lab 4 runs open-loop pick-and-place with random positions, object mass and\nfriction, sensing error and servo parameters, with and without the gravity\noffset, and records every trial. It fails often. The most common cause is\nknocking the object over in the final descent, where the fingers have little\nclearance and nothing corrects the position.\n\nVerified: 300 trials per condition with a fixed seed, success rate with a 95%\nWilson interval and failure causes in results/; a seeded trial repeats\nexactly; looked at frames of a success and a failure; site check and build."
+},
+{
+"hash": "c4faba8",
+"at": "2026-12-23T08:28:43+05:30",
+"subject": "feat(robot): redraw the arm to match the built one and record replays",
+"body": "The model was plain blocks and did not look like the arm. The links are now\ncurved with round joint bosses, with a round base, visible servos and a geared\ngripper, still drawn from scratch in build123d. Joint positions are unchanged.\nThe new shapes change mass, so every experiment was rerun.\n\nThe finger coupling in MuJoCo is now stiff: with the heavier fingers the soft\nconstraint let one creep open, which tilted the wrist.\n\nThe experiments record joint angles for the website to play back in 3D in\nplace of video clips.\n\nVerified: tests and generated-file check from a clean copy; all experiments\nrerun with fixed seeds; renders compared by eye with the arm."
+},
+{
+"hash": "30d0eb2",
+"at": "2026-12-23T08:45:48+05:30",
+"subject": "feat(site): rebuild the website as a blueprint with live 3D",
+"body": "The site read like project notes and its video clips stalled. It is now three\npages in a drawing-sheet style: the arm in 3D with a line-drawing mode, a\nplayground where the closed-form inverse kinematics runs in the browser with\nholding torques, a simulation lab that plays the recorded experiments with the\ncommanded pose and tool error, and the engineering notes.\n\nThe browser kinematics and gravity torque are a port of armkit, so they are\ntested against reference cases generated from it, and the deploy runs that\ntest.\n\nVerified: tests, build and vector generation from a clean copy with a fresh\ninstall; pages checked at desktop and phone widths with no console errors."
+},
+{
+"hash": "ac42999",
+"at": "2026-12-23T13:36:15+05:30",
+"subject": "feat(site): restyle the website as a broadsheet portfolio",
+"body": "Parchment and ink, full-width poster banners, one ember accent. Free faces\nstand in for the paid ones in the style reference."
+},
+{
+"hash": "9bff8c9",
+"at": "2026-12-23T16:14:42+05:30",
+"subject": "fix(site): unblock the header links and centre the 3D views",
+"body": "The banners' text boxes sat over the header and swallowed its clicks. Each\n3D view now frames what it shows, the look buttons sit on the hero plate and\nthe lab starts higher on the page."
+},
+{
+"hash": "320c3ae",
+"at": "2026-12-23T22:25:06+05:30",
+"subject": "feat(ros): add description package and RViz view",
+"body": "The URDF generator now writes a second copy with package:// mesh paths, so the\nROS package installs the same generated model as everything else. The sudo steps\nfor ROS 2 Lyrical on Ubuntu 26.04 are in scripts/setup_system.sh.\n\nVerified: make test (81 passed), make check-generated, colcon build, and the\nview launch inspected in RViz at the home pose."
+},
+{
+"hash": "0f5adb9",
+"at": "2026-12-23T22:42:11+05:30",
+"subject": "feat(ros): bring up arm in Gazebo with ros2_control",
+"body": "The world holds the arm and lab 4's cylinder, with joint trajectory controllers\nfor the arm and the gripper. Gazebo's default physics engine ignores mimic\njoints, so the ROS URDF drops the mimic and both fingers are commanded together.\n\nThe Gazebo joints are stiff velocity servos limited to stall torque, not the\nhobby servo model the labs use.\n\nVerified: headless launch with all three controllers active, one trajectory goal\nreached, and the scene checked in a Gazebo screenshot. make test: 81 passed."
+},
+{
+"hash": "782dc26",
+"at": "2026-12-23T22:59:16+05:30",
+"subject": "feat(ros): configure MoveIt 2 for five-joint planning",
+"body": "A five-joint arm cannot reach an arbitrary 6D pose, so tasks send MoveIt joint\ngoals from the closed-form inverse kinematics. KDL is set to position-only for\ndragging the goal in RViz. Velocity limits are the servos' no-load speeds; the\nacceleration limit is assumed.\n\nVerified: a plan to a joint goal executed in Gazebo, state validity sampled at\n400 poses to check that reported self-collisions are real folded poses, and the\nRViz planning view inspected. move_group and RViz exit with a segfault at\nshutdown; planning and execution are unaffected."
+},
+{
+"hash": "d2a6b43",
+"at": "2026-12-23T23:16:21+05:30",
+"subject": "fix(ros): stop Gazebo with the launch and keep fingers off their limit",
+"body": "ros_gz_sim starts Gazebo under a shell that swallows the shutdown signal, so\nevery scripted run left a server behind, still publishing the object's old pose\nto the next one. Gazebo is now started directly. A world argument lets scripts\nmove the object.\n\nA finger that starts on, or is driven onto, its limit stays stuck there in\nGazebo's physics, which left one finger pinching against a fixed one. Both now\nstart just inside it.\n\nVerified: no Gazebo processes left after repeated launches, and both fingers\nfollow close and open commands."
+},
+{
+"hash": "ab1930e",
+"at": "2026-12-23T23:33:26+05:30",
+"subject": "feat(ros): add pick-and-place state machine with recovery",
+"body": "Each step is checked: an empty grasp, an object that did not come up or landed\noff target sends the arm home to look again, up to three attempts. The decisions\nare plain Python, tested against a fake robot. MoveIt plans the free moves to\njoint goals from armkit; the vertical moves are straight lines sent to the\ncontroller. The object's pose is read from the simulator, standing in for a\ncamera. One launch file runs the whole thing.\n\nVerified: the six state machine tests, and headless demo runs in Gazebo,\nincluding an injected 30 mm sensing error that is caught at the grasp and\nrecovered from."
+},
+{
+"hash": "606c15d",
+"at": "2026-12-23T23:50:31+05:30",
+"subject": "test(ros): add headless launch and motion tests",
+"body": "Two launch tests run against Gazebo with no window: a trajectory goal must end\nwhere it was told to, and the whole demo must recover from a 30 mm sensing error\nand place the object. `make ros-test` runs both and keeps the output in\nros2_ws/log/ros-test.log.\n\nThe motion test waits for its goal to be accepted: the action exists before the\ncontroller is active, and a rejected goal reads back as error code 0.\n\nVerified: make ros-test passes locally."
+},
+{
+"hash": "6345d70",
+"at": "2026-12-24T00:07:40+05:30",
+"subject": "build: add container for reproducible simulation",
+"body": "The image starts from ros:lyrical-ros-base, installs Gazebo, ros2_control and\nMoveIt, builds the workspace and runs the headless tests. CI builds it on every\npush and keeps the test log.\n\nThere is no Docker on my machine, so this was not built locally; the CI run for\nthis commit is its first test."
+},
+{
+"hash": "6590aae",
+"at": "2026-12-24T00:24:45+05:30",
+"subject": "feat(labs): measure the ROS demo over repeated trials",
+"body": "One successful launch says little, so labs.ros_demo starts Gazebo, MoveIt and\nthe task afresh 20 times with random object and target positions, and records one\nrun with a deliberate 30 mm sensing error for the website. Provenance now also\ncovers the ROS sources.\n\nVerified: 20 of 20 placed on the first attempt, placing error median 1.52 mm and\nworst 1.73 mm, simulated, with the object's pose read from Gazebo."
+},
+{
+"hash": "7df82d8",
+"at": "2026-12-24T00:41:50+05:30",
+"subject": "feat(site): show the ROS 2 demo",
+"body": "The sim lab gets a fifth tab that replays the recorded recovery from a misread\nobject, with the trial counts read from results/ros_pick_and_place.json. The\nengineering page explains the state machine, the home page stops listing ROS as\nfuture work, and the README says what now works.\n\nVerified: the site builds, type-checks and passes its tests, and I looked at the\nnew tab in Chrome."
+},
+{
+"hash": "29bbc20",
+"at": "2026-12-24T01:03:12+05:30",
+"subject": "feat(sim): build CoppeliaSim scene through the ZMQ remote API",
+"body": "The scene is built from the same generated URDF as the other engines: box links\nfor physics, the real part meshes in their colours for the eye, joints with the\narm's own ranges. The URDF reader also serves the Gazebo adapter, and the scene\ndescription gains dropped objects and folded-in rotor inertia for the benchmark.\n\nVerified: URDF reader tests and the existing suite pass; the scene was rendered\nand looked at in CoppeliaSim 4.11."
+},
+{
+"hash": "de79d82",
+"at": "2026-12-24T01:20:17+05:30",
+"subject": "feat(sim): add CoppeliaSim adapter with stepped execution",
+"body": "The adapter implements the same simulator interface as MuJoCo and steps the\nengine from Python. It uses Bullet 2.83: with CoppeliaSim's default 2.78 the\nfingers closed through the 28 g object. A client timeout turns a dead simulator\ninto an error instead of a hang, which happened once during an ODE run.\nlabs.coppelia_demo plays one pick-and-place in the window.\n\nVerified: trial grasps succeed with Bullet 2.83 and ODE. Bullet does not repeat\nexactly between runs; lab 5 records this."
+},
+{
+"hash": "16612cc",
+"at": "2026-12-24T01:37:22+05:30",
+"subject": "fix(sim): do not hang when CoppeliaSim dies",
+"body": "CoppeliaSim crashed partway through a run of pick trials. The client's receive\ntimed out as intended, but closing its socket then waited forever to deliver the\nqueued request to a server that was gone, so the benchmark could not restart it.\nThe socket now drops unsent messages on close.\n\nVerified: a client pointed at a dead port raises and is released in 3 s."
+},
+{
+"hash": "5b923e9",
+"at": "2026-12-24T10:45:57+05:30",
+"subject": "feat(labs): run one benchmark suite across three simulators",
+"body": "Step response, path tracking, a drop and 20 pick-and-place trials run the same\ntrajectories, gains and logging in MuJoCo, Gazebo and CoppeliaSim with Bullet\nand ODE. Gazebo gets its own adapter. A run that dies when CoppeliaSim stops\nresponding is restarted and carries on from the last finished trial.\n\nVerified: all five configurations completed on an idle machine; CoppeliaSim\nstopped responding once per engine and the count is in the results."
+},
+{
+"hash": "d781535",
+"at": "2026-12-24T11:03:02+05:30",
+"subject": "feat(labs): study timestep, solver and contact sensitivity",
+"body": "One engine at one setting cannot say which conclusions depend on the setting.\nTimestep and object friction are swept in MuJoCo and Gazebo, integrator, cone\nand contact time in MuJoCo.\n\nVerified: full sweep run; at 4 ms Gazebo picks drop from 17 to 9 of 20, and a\n40 ms MuJoCo contact time leaves 5 of 20."
+},
+{
+"hash": "d501a2d",
+"at": "2026-12-24T11:20:07+05:30",
+"subject": "feat(labs): identify servo parameters from logged motion",
+"body": "Fits stiffness, damping, deadband and backlash to a noisy log made with hidden\nvalues, so the same procedure can later take a log from the real arm.\n\nVerified: held-out RMS error falls from 0.68 to 0.33 degrees at 0.3 degrees of\nnoise. Damping and deadband are recovered within about 8%; stiffness and\nbacklash are partly confounded, with errors up to 31%."
+},
+{
+"hash": "4302883",
+"at": "2026-12-24T11:37:12+05:30",
+"subject": "docs: explain where the simulators agree and disagree",
+"body": "Free motion agrees, contact does not, and the largest step response gap is\narmature that only MuJoCo can express. Records why CoppeliaSim uses Bullet 2.83.\n\nVerified: each statement checked against the lab 5, 6 and 7 result files."
+},
+{
+"hash": "c3eb5f9",
+"at": "2026-12-24T11:54:17+05:30",
+"subject": "feat(site): show the simulator comparison and servo identification",
+"body": "The engineering page gets the benchmark table and the identification result,\nboth read from the result files. Also adds spaces the template dropped around\nlinks.\n\nVerified: build, type check and tests pass; viewed at desktop and phone widths."
+},
+{
+"hash": "c607113",
+"at": "2026-12-24T19:20:35+05:30",
+"subject": "feat(labs): record the same trials in three simulators",
+"body": "Phase 5 compared the engines only as numbers. This records lab 4's trials\n0, 1 and 4 in MuJoCo, Gazebo and CoppeliaSim: joint angles for the site to\nreplay, and video rendered by each simulator's own camera.\n\nChecked: all nine outcomes match lab 5's per-trial results, and the frames\nshow the arm and object in each engine. Gazebo needs one process per trial\nbecause a second rendering world in the same process hangs."
+}
+]
+}

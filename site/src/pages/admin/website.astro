@@ -1,0 +1,36 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Shots from '../../components/guide/Shots.astro';
+import Stepper from '../../components/guide/Stepper.astro';
+
+const steps = [
+  { box: 'First site', title: 'Plain black and white', text: 'Astro, deployed to GitHub Pages. It read like project notes, and its video clips stalled.' },
+  { box: 'Blueprint', title: 'Redesign 1', text: 'You asked for a drawing-sheet look and a cleaner arm. The arm was redrawn, and videos were replaced by 3D replays of recorded joint angles. You rejected the look.' },
+  { box: 'Broadsheet', title: 'Redesign 2', text: 'Built to the design file you supplied: parchment, ink, poster banners, one ember accent.' },
+  { box: 'Fixes', title: 'UI repair', text: 'The banners had invisible text boxes lying over the header that swallowed its clicks, and the 3D views were off centre. Both fixed.' },
+  { box: 'This round', title: 'Lab and guide', text: 'Simulator comparison, camera footage, charts, and this guide in its own separate design.' },
+];
+---
+
+<Guide slug="website" lede="Phase 3, and what three rounds of your feedback changed." question="Why replay joint angles instead of showing videos?">
+  <Stepper n={8} name="How the site changed" caption="Step through the versions in order." steps={steps} />
+  <Shots n={9} name="The site today" caption="The home page hero and the live kinematics playground." images={[{ src: 'guide/site/home-01.jpg', alt: 'Home page hero', label: 'hero' }, { src: 'guide/site/home-03.jpg', alt: 'Drive it yourself section', label: 'live inverse kinematics' }]} />
+  <div class="measure prose">
+    <h3>Do it yourself</h3>
+    <ol>
+      <li>Create a static site (<code>npm create astro@latest</code>) with one page per question a visitor has: what is it, does it work, how.</li>
+      <li>Import your result JSON into the pages, so a rerun updates the site.</li>
+      <li>Load the generated STL meshes in three.js and set the joint rotations from your recorded files.</li>
+      <li>Port only the small part of the maths the browser needs, and test it against reference answers from Python.</li>
+      <li>Open it at desktop and phone width, click every control, and read the browser console.</li>
+    </ol>
+    <pre>cd site
+npm ci
+npm run dev                     # http://localhost:4321/Robotic-Arm/
+npm test && npm run check && npm run build</pre>
+  </div>
+  <p slot="answer">
+    A replay is a few kilobytes, can be turned, slowed and scrubbed, and draws the commanded pose
+    next to the actual one. A video shows one angle and hides the error.
+  </p>
+</Guide>

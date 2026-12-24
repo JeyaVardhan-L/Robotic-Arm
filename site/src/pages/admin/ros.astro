@@ -1,0 +1,37 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Stepper from '../../components/guide/Stepper.astro';
+import ros from '../../../../results/ros_pick_and_place.json';
+
+const steps = [
+  { box: 'Description', title: 'The model, as a ROS package', text: 'The same generated URDF, installed by colcon, viewed in RViz with a slider per joint.', code: 'make ros-build\nsource /opt/ros/lyrical/setup.bash && source ros2_ws/install/setup.bash\nros2 launch arm_description view.launch.py' },
+  { box: 'Gazebo', title: 'Physics and controllers', text: 'ros2_control with joint trajectory controllers. Gazebo ignores mimic joints, so both fingers are commanded together.', code: 'ros2 launch arm_bringup sim.launch.py' },
+  { box: 'MoveIt', title: 'Planning', text: 'MoveIt plans to joint goals from your closed-form inverse kinematics, because five joints cannot take an arbitrary pose.', code: 'ros2 launch arm_moveit move_group.launch.py rviz:=true' },
+  { box: 'Task', title: 'A state machine that checks', text: 'Did the fingers close on something? Did it come up? Did it land? If not, go home, look again, up to three attempts.', code: 'ros2 launch arm_app demo.launch.py\nros2 launch arm_app demo.launch.py fault_offset_m:=0.03' },
+  { box: 'Tests', title: 'Headless and in CI', text: 'Two launch tests run Gazebo with no window. A container runs them on every push.', code: 'make ros-test' },
+  { box: 'Measure', title: 'Repeated trials', text: `${ros.succeeded} of ${ros.trials} placed, ${ros.first_attempt} at the first attempt; placing error median ${ros.place_error_mm.median} mm, worst ${ros.place_error_mm.max} mm. The object's position is read from the simulator, so this tests software, not sensing.`, code: 'python -m labs.ros_demo' },
+];
+---
+
+<Guide slug="ros" lede="Phase 4. Run the arm the way a real robot's software runs it." question="What happens if the arm misses the object?">
+  <Stepper n={10} name="Building the ROS stack" caption="Each step depends on the one before. Launch it and look before moving on." steps={steps} />
+  <div class="measure prose">
+    <h3>Do it yourself</h3>
+    <ol>
+      <li>Work through the official ROS 2 tutorials for packages, launch files and actions.</li>
+      <li>Read the gz_ros2_control documentation for your ROS version before writing the hardware tags.</li>
+      <li>Use the MoveIt Setup Assistant once to learn what each config file does.</li>
+      <li>Write the task logic as plain Python with no ROS in it, test it with a fake robot, then wire it up.</li>
+    </ol>
+    <h3>What broke</h3>
+    <ul class="ledger">
+      <li class="fixed"><b>Fixed</b><span>Gazebo servers survived shutdown and fed the next run an old object position. Gazebo is now started directly.</span></li>
+      <li class="fixed"><b>Fixed</b><span>A finger driven onto its limit stayed stuck. Both now start just inside it.</span></li>
+      <li class="gap"><b>Left</b><span>move_group and RViz crash as they close. Planning and motion are unaffected.</span></li>
+    </ul>
+  </div>
+  <p slot="answer">
+    Each step is verified. An empty grasp sends the arm home to look again, and it retries up to three
+    times before reporting failure.
+  </p>
+</Guide>

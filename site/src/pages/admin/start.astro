@@ -1,0 +1,55 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Shots from '../../components/guide/Shots.astro';
+import Stepper from '../../components/guide/Stepper.astro';
+
+const flow = [
+  { box: 'arm.yaml', title: 'One specification', text: 'Every length, joint limit and servo figure is written once, with a unit, a source and whether it was verified.' },
+  { box: 'CAD', title: 'Parametric CAD', text: 'Python (build123d) draws each part from those numbers and works out its mass and inertia.' },
+  { box: 'URDF / MJCF', title: 'Robot models', text: 'The files simulators read are generated. Nobody edits them by hand.' },
+  { box: 'Maths', title: 'Own kinematics and dynamics', text: 'Forward and inverse kinematics, dynamics, trajectories and control, written in NumPy.' },
+  { box: 'Simulators', title: 'Experiments', text: 'MuJoCo first, then ROS 2 with Gazebo, then CoppeliaSim as a third opinion.' },
+  { box: 'results/', title: 'Result files', text: 'Each experiment writes JSON with its seed, versions and commit.' },
+  { box: 'Website', title: 'The site', text: 'Reads those files. No result on the site is typed by hand.' },
+];
+---
+
+<Guide
+  slug="start"
+  lede="A five-joint hobby arm, turned into a project an engineer can check."
+  question="What is this project, in one breath?"
+>
+  <div class="measure prose">
+    <p>
+      You built a 3D-printed arm about five years ago from a How To Mechatronics tutorial, and later
+      changed the motors and controller. This project puts engineering underneath it: one
+      specification, generated models, your own maths, simulation experiments that can be rerun, and
+      a website that shows them.
+    </p>
+  </div>
+  <Stepper n={1} name="How everything connects" caption="Step through the chain, or click a box. Change the first box and everything after it follows." steps={flow} />
+  <Shots n={2} name="The model" caption="Drawn from the specification by a script, not downloaded from the tutorial." images={[{ src: 'guide/arm.png', alt: 'Render of the generated arm model' }]} />
+  <div class="measure prose">
+    <h3>The rules the work was held to</h3>
+    <ul class="ledger">
+      <li><b>Credit</b><span>The mechanical concept is Dejan's and is never presented as yours. His files, code and photos are not copied into the repository.</span></li>
+      <li><b>Numbers</b><span>Every number comes from a script you can rerun, and is labelled <code>calculated</code>, <code>simulated</code> or <code>measured on hardware</code>. Nothing has the last label yet.</span></li>
+      <li><b>Unknowns</b><span>A value you did not give was assumed, marked unverified and listed in <code>docs/hardware-todo.md</code>.</span></li>
+      <li><b>History</b><span>Commit dates are real. No rewriting, no force-push, at least 17 minutes between commits and 21 between phases.</span></li>
+      <li><b>Safety</b><span>No serial port was opened and the real arm never moved.</span></li>
+    </ul>
+    <h3>Words you will meet</h3>
+    <ul>
+      <li><em>Kinematics</em>: where the hand is for given joint angles, and the reverse (<em>inverse kinematics</em>).</li>
+      <li><em>Dynamics</em>: the torques needed to hold or move the arm.</li>
+      <li><em>URDF, MJCF, SDF</em>: text files that describe a robot or a world to a simulator.</li>
+      <li><em>ROS 2</em>: the framework that lets robot programs talk to each other.</li>
+      <li><em>Simulator</em>: a physics program. It gives an estimate, not a measurement.</li>
+    </ul>
+  </div>
+  <p slot="answer">
+    I rebuilt my five-joint hobby arm as an engineering project: one specification generates the CAD
+    and robot models, I wrote the kinematics and dynamics, tested it in three simulators, and every
+    number traces to a script. It has not been validated on hardware yet.
+  </p>
+</Guide>

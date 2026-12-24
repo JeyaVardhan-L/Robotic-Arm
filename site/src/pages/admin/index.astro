@@ -1,0 +1,49 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import { chapters } from '../../lib/guide';
+import { href } from '../../lib/site';
+---
+
+<Guide>
+  <div class="cover wide">
+    <span class="eyebrow">Field guide · one robot arm, rebuilt</span>
+    <h1>How this arm was <em>engineered</em>, step by step.</h1>
+    <div class="intro">
+      <p>
+        This guide is for you, the owner of the arm. It explains every phase of the project: what was
+        built, why, which decisions were taken, what broke and what the results were.
+      </p>
+      <p>
+        It is also written so you could do the work again with no AI. Each chapter gives the commands
+        in order, what to check before moving on, and the question an interviewer is likely to ask,
+        with an answer you can say out loud.
+      </p>
+      <p>
+        The software was written now, with Claude Code, years after the arm was built. The mechanical
+        design is Dejan's, from How To Mechatronics. Nothing here has been measured on the real arm
+        yet.
+      </p>
+    </div>
+    <figure class="fig">
+      <span class="fig-label">FIG_000</span>
+      <div class="fig-body">
+        <video src={href('footage/coppelia-bullet_0.mp4')} poster={href('footage/coppelia-bullet_0.jpg')} muted loop playsinline controls />
+      </div>
+      <figcaption><b>The whole thing in one clip</b>Press play. The arm model picks up a cylinder in CoppeliaSim.</figcaption>
+    </figure>
+  </div>
+  <div class="divider">Contents</div>
+  <ol class="toc measure">
+    {
+      chapters.map((c, i) => (
+        <li>
+          <a href={href(`admin/${c.slug}/`)}>
+            <span>{String(i + 1).padStart(2, '0')}</span>
+            <strong>{c.title}</strong>
+            <span>{c.hint}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</Guide>

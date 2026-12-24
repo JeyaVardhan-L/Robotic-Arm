@@ -1,0 +1,62 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Shots from '../../components/guide/Shots.astro';
+import Stepper from '../../components/guide/Stepper.astro';
+import bench from '../../../../results/lab05_simulators.json';
+import ident from '../../../../results/lab07_identification.json';
+
+const names = { mujoco: 'MuJoCo', 'mujoco-lumped': 'MuJoCo, folded inertia', gazebo: 'Gazebo', 'coppelia-bullet': 'CoppeliaSim Bullet', 'coppelia-ode': 'CoppeliaSim ODE' } as const;
+const rows = Object.entries(names).map(([id, name]) => ({ name, ...bench.engines[id as keyof typeof bench.engines] }));
+const steps = [
+  { box: 'Adapters', title: 'One interface, three engines', text: 'Each engine gets a small file that offers reset, read joints, apply torques and step. The benchmark never knows which one it is talking to.' },
+  { box: 'CoppeliaSim', title: 'Build the scene by code', text: 'Boxes for physics, your part meshes for looks, driven over its remote API one step at a time. It cannot run without its window.' },
+  { box: 'Benchmark', title: 'The same tests everywhere', text: 'Step response, path tracking, a 10 mm drop and 20 picks.', code: 'uv run --group coppelia python -m labs.lab05_simulators   # over an hour' },
+  { box: 'Sensitivity', title: 'Change the settings', text: 'Timestep, friction, integrator, contact softness.', code: 'uv run python -m labs.lab06_sensitivity' },
+  { box: 'Identify', title: 'Fit the servos', text: `From a noisy log with hidden values, error on an unseen motion falls from ${ident.held_out_rms_deg.nominal.toFixed(2)}° to ${ident.held_out_rms_deg.fitted.toFixed(2)}°. The same code can take a log from your real arm.`, code: 'uv run python -m labs.lab07_identification', img: 'plots/lab07_identification.svg' },
+];
+const bullet = [
+  { box: 'Bullet 2.78', title: 'The default', text: '<b>The fingers closed straight through the 28 g object and threw it aside.</b> More solver iterations and heavier fingers did not help.' },
+  { box: 'Bullet 2.83', title: 'The fix', text: 'The same grasps hold. Changing engine version was chosen over making the fingers artificially sticky. Recorded in <code>docs/decisions/002</code>.', img: 'footage/coppelia-bullet_0.jpg' },
+];
+---
+
+<Guide slug="simulators" lede="Phase 5. Ask three physics engines the same question and see where they disagree." question="Which simulator is right?">
+  <Stepper n={11} name="Phase 5" caption="Step through from adapters to identification." steps={steps} />
+  <div class="measure prose">
+    <div class="table">
+      <table>
+        <thead><tr><th>Engine</th><th>Path error</th><th>Shoulder overshoot</th><th>Drop sinks</th><th>Picks of 20</th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <td>{r.name}</td>
+              <td>{r.tracking.rms_tool_error_mm.toFixed(2)} mm</td>
+              <td>{r.step.shoulder.overshoot_percent.toFixed(1)}%</td>
+              <td>{r.drop.max_penetration_mm.toFixed(2)} mm</td>
+              <td>{r.pick_and_place.successes}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Free motion agrees. Contact does not. The overshoot gap is a modelling limit: only MuJoCo can give
+      a joint its own rotor inertia, and folding it away there makes MuJoCo overshoot like the others.
+    </p>
+  </div>
+  <Stepper n={12} toggle name="A bug worth remembering" caption="Press each version and see what the gripper did." steps={bullet} />
+  <Shots n={13} name="Path tracking" caption="The shoulder angle in all engines, and each one minus MuJoCo." images={[{ src: 'plots/lab05_tracking.svg', alt: 'Tracking in all simulators' }]} />
+  <div class="measure prose">
+    <h3>Do it yourself</h3>
+    <ol>
+      <li>Define the few functions a simulator must offer before writing any adapter.</li>
+      <li>Give every engine the same model file, gains, timestep and trajectories.</li>
+      <li>Compare free motion first. If that disagrees, your model differs, not the physics.</li>
+      <li>Change one setting at a time, and keep the failed runs.</li>
+    </ol>
+  </div>
+  <p slot="answer">
+    None can be called right without hardware data. They agree on free motion and disagree on contact,
+    so I trust tracking comparisons more than any single grasp success rate.
+  </p>
+</Guide>

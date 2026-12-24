@@ -1,0 +1,38 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Stepper from '../../components/guide/Stepper.astro';
+
+const steps = [
+  { box: 'Photos', title: 'Photograph the arm', text: 'Front, side, top, and each motor label. A ruler in the picture helps.' },
+  { box: 'Measure', title: 'Measure the lengths', text: 'Between joint axes, not along the plastic. Base height, shoulder height, upper arm, forearm, wrist, tool.' },
+  { box: 'Parts', title: 'Name the electronics', text: 'Each motor model, the servo driver, the power supply. You started on an ESP32 and moved to a Raspberry Pi 4B.' },
+  { box: 'Update', title: 'Put them in arm.yaml', text: 'Set each as verified, regenerate, rerun the labs.', code: 'make generate && make labs' },
+  { box: 'Phase 6', title: 'Firmware and interface', text: 'Written and tested without moving the arm, and marked "not yet verified on hardware".' },
+  { box: 'Phase 7', title: 'Vision', text: 'Look again during the final approach, where most picks fail.' },
+  { box: 'Measure', title: 'Test on the real arm', text: 'Log slow motions, fit the servos, compare with simulation. Only now may a result be called measured.' },
+];
+const questions = [
+  { q: 'What did you do yourself?', a: 'Built the arm years ago from a tutorial. Recently rebuilt the software with an AI assistant, and I can walk you through each part.' },
+  { q: 'How do you know the kinematics is right?', a: 'Every solution is fed back through forward kinematics, and that is checked against an independent library.' },
+  { q: 'Why is this not validated on hardware?', a: 'The dimensions and servo behaviour are not measured yet. That is the next step, and the fitting code is ready for it.' },
+];
+---
+
+<Guide slug="next" lede="What you need to collect, and what happens after." question="What would you do with another month?">
+  <Stepper n={35} name="The road to hardware" caption="The first three steps are yours." steps={steps} />
+  <div class="measure">
+    <h3>Questions to practise</h3>
+    {
+      questions.map((x) => (
+        <div class="qa" style="margin-top: 14px">
+          <div class="row"><span class="lab">IN:</span><span class="q">{x.q}</span></div>
+          <div class="row"><span class="lab">OUT:</span><div class="a"><p>{x.a}</p></div></div>
+        </div>
+      ))
+    }
+  </div>
+  <p slot="answer">
+    Measure the arm, fit the servo model to real logs, then add a camera for the final approach, in
+    that order.
+  </p>
+</Guide>

@@ -1,0 +1,79 @@
+---
+import { href } from '../../lib/site';
+
+export interface Step {
+  box: string;
+  title: string;
+  text: string;
+  code?: string;
+  img?: string;
+  alt?: string;
+}
+interface Props {
+  n: number;
+  name: string;
+  caption: string;
+  steps: Step[];
+  /** Buttons to compare states, in place of a numbered chain. */
+  toggle?: boolean;
+}
+const { n, name, caption, steps, toggle = false } = Astro.props;
+const PER_ROW = 5;
+const rows = Math.ceil(steps.length / PER_ROW);
+const place = (i: number) => ({ x: 6 + (i % PER_ROW) * 196, y: 22 + Math.floor(i / PER_ROW) * 72 });
+---
+
+<figure class="fig" data-stepper>
+  <span class="fig-label">FIG_{String(n).padStart(3, '0')}</span>
+  <div class="fig-body">
+    {
+      !toggle && (
+        <div class="chain-scroll">
+          <svg class="chain" viewBox={`0 0 980 ${rows * 72 + 10}`} aria-label={name}>
+            {steps.map((s, i) => {
+              const { x, y } = place(i);
+              return (
+                <g data-box tabindex="0" role="button" aria-label={s.title}>
+                  <text class="n" x={x} y={y - 7}>{String(i + 1).padStart(2, '0')}</text>
+                  <rect x={x} y={y} width="168" height="38" rx="4" />
+                  <text x={x + 84} y={y + 23} text-anchor="middle">{s.box}</text>
+                  {i % PER_ROW < PER_ROW - 1 && i < steps.length - 1 && (
+                    <line x1={x + 172} y1={y + 19} x2={x + 192} y2={y + 19} />
+                  )}
+                </g>
+              );
+            })}
+          </svg>
+        </div>
+      )
+    }
+    <div class="controls" data-controls hidden>
+      {
+        toggle ? (
+          steps.map((s) => (
+            <button type="button" class="btn" data-tab>{s.box}</button>
+          ))
+        ) : (
+          <Fragment>
+            <button type="button" class="btn" data-prev>&larr; Prev</button>
+            <span data-count />
+            <button type="button" class="btn" data-next>Next &rarr;</button>
+          </Fragment>
+        )
+      }
+    </div>
+    <div aria-live="polite">
+      {
+        steps.map((s) => (
+          <div class="readout" data-step>
+            <span class="tag">{s.title}</span>
+            <p set:html={s.text} />
+            {s.code && <pre>{s.code}</pre>}
+            {s.img && <img src={href(s.img)} alt={s.alt ?? s.title} loading="lazy" />}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+  <figcaption><b>{name}</b>{caption}</figcaption>
+</figure>

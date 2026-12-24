@@ -1,0 +1,28 @@
+---
+import { href } from '../../lib/site';
+
+interface Props {
+  n: number;
+  name: string;
+  caption: string;
+  images: { src: string; alt: string; label?: string }[];
+}
+const { n, name, caption, images } = Astro.props;
+---
+
+<figure class="fig">
+  <span class="fig-label">FIG_{String(n).padStart(3, '0')}</span>
+  <div class="fig-body">
+    <div class="shots">
+      {
+        images.map((i) => (
+          <a href={href(i.src)}>
+            <img src={href(i.src)} alt={i.alt} loading="lazy" />
+            {i.label && <span>{i.label}</span>}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+  <figcaption><b>{name}</b>{caption}</figcaption>
+</figure>

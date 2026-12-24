@@ -1,0 +1,96 @@
+---
+import '../styles/guide.css';
+import { chapters } from '../lib/guide';
+import { href, repo } from '../lib/site';
+
+interface Props {
+  slug?: string;
+  lede?: string;
+  question?: string;
+}
+const { slug, lede, question } = Astro.props;
+const at = chapters.findIndex((c) => c.slug === slug);
+const chapter = chapters[at];
+const number = String(at + 1).padStart(2, '0');
+const link = (i: number) => href(`admin/${chapters[i]!.slug}/`);
+const title = chapter ? `${chapter.title} · field guide` : 'Robotic arm · field guide';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title}</title>
+    <link rel="icon" href={href('favicon.svg')} type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="bar">
+      <a class="name" href={href('admin/')}>Robotic arm <span>/ field guide</span></a>
+      <nav aria-label="Guide">
+        <a href={href('admin/')} aria-current={chapter ? undefined : 'page'}>Contents</a>
+        <a href={href('')}>Site</a>
+        <a href={repo}>Code</a>
+      </nav>
+    </header>
+    <main class="page">
+      {
+        chapter && (
+          <Fragment>
+            <div class="divider">
+              {number} &middot; {chapter.title}
+            </div>
+            <header class="chapter-head measure">
+              <span class="num">CHAPTER {number}</span>
+              <h2>{chapter.title}</h2>
+              <p class="lede">{lede}</p>
+            </header>
+          </Fragment>
+        )
+      }
+      <slot />
+      {
+        chapter && (
+          <Fragment>
+            {question && (
+              <div class="qa measure">
+                <div class="row">
+                  <span class="lab">IN:</span>
+                  <span class="q">{question}</span>
+                </div>
+                <div class="row">
+                  <span class="lab">OUT:</span>
+                  <div class="a">
+                    <slot name="answer" />
+                  </div>
+                </div>
+              </div>
+            )}
+            <nav class="pager measure">
+              <a href={at > 0 ? link(at - 1) : href('admin/')}>
+                &larr; {at > 0 ? chapters[at - 1]!.title : 'Contents'}
+              </a>
+              <a href={at < chapters.length - 1 ? link(at + 1) : href('admin/')}>
+                {at < chapters.length - 1 ? chapters[at + 1]!.title : 'Contents'} &rarr;
+              </a>
+            </nav>
+          </Fragment>
+        )
+      }
+    </main>
+    <footer>
+      <span>Built with Claude Code. Results are simulated or calculated, never measured.</span>
+      <a href={href('')}>Back to the site</a>
+    </footer>
+    <script>
+      import '../scripts/guide';
+    </script>
+  </body>
+</html>

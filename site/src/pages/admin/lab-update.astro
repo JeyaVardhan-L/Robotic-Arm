@@ -1,0 +1,33 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Shots from '../../components/guide/Shots.astro';
+import Stepper from '../../components/guide/Stepper.astro';
+import index from '../../../../results/sim_replays.json';
+
+const steps = [
+  { box: 'Ask', title: 'You could not see phase 5', text: 'It was two sections of text near the bottom of the Engineering page. The Simulation lab had nothing new.' },
+  { box: 'Pick trials', title: 'Choose telling examples', text: `Trial 4: MuJoCo says "${index.trials['4'].mujoco}", the others succeed. Trial 1: Gazebo says "${index.trials['1'].gazebo}". Trial 0: all succeed.` },
+  { box: 'Record', title: 'Joint angles and camera frames', text: 'MuJoCo renders off screen, CoppeliaSim uses a vision sensor, Gazebo a camera added to its world.', code: 'MUJOCO_GL=egl uv run python -m labs.sim_replays mujoco WORK\nuv run --group coppelia python -m labs.sim_replays coppelia-bullet WORK   # CoppeliaSim open\nfor n in 0 1 4; do /usr/bin/python3 -m labs.sim_replays gazebo WORK $n; done   # ROS sourced\nuv run python -m labs.sim_replays merge WORK' },
+  { box: 'Player', title: 'Three arms side by side', text: 'The lab page now opens on this.' },
+  { box: 'Charts', title: 'Sensitivity and fitting', text: 'Bars drawn straight from the result files.' },
+  { box: 'Check', title: 'Drive it in a browser', text: 'A script opened headless Chrome, switched trials, scrubbed, checked the videos were playing and collected console errors (there were none).' },
+];
+---
+
+<Guide slug="lab-update" lede="Making the simulator work something you can watch." question="Is that footage of your robot?">
+  <Stepper n={14} name="What was done" caption="Step from your complaint to the finished lab." steps={steps} />
+  <Shots n={15} name="Same trial, three cameras" caption="Each frame was rendered by the engine that ran the physics." images={[{ src: 'footage/mujoco_0.jpg', alt: 'MuJoCo frame', label: 'MuJoCo' }, { src: 'footage/gazebo_0.jpg', alt: 'Gazebo frame', label: 'Gazebo' }, { src: 'footage/coppelia-bullet_0.jpg', alt: 'CoppeliaSim frame', label: 'CoppeliaSim' }]} />
+  <div class="measure prose">
+    <h3>What broke on the way</h3>
+    <ul class="ledger">
+      <li class="fixed"><b>Fixed</b><span>Gazebo froze when one process made a second camera. Each trial now runs in its own process.</span></li>
+      <li class="fixed"><b>Fixed</b><span>The camera was added twice to the second world, which crashed. The patch now applies once.</span></li>
+      <li class="fixed"><b>Fixed</b><span>MuJoCo's first render was nearly black. Its light and colours were set for the recording only.</span></li>
+      <li class="gap"><b>Note</b><span>CoppeliaSim's Bullet does not repeat exactly, so a new recording can end differently.</span></li>
+    </ul>
+  </div>
+  <p slot="answer">
+    No. It is the simulators' own cameras looking at a model of my arm. Real footage comes after the
+    hardware work.
+  </p>
+</Guide>

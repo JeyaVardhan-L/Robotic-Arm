@@ -1,0 +1,47 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Shots from '../../components/guide/Shots.astro';
+import Stepper from '../../components/guide/Stepper.astro';
+import ik from '../../../../results/ik_benchmark.json';
+import torque from '../../../../results/torque_budget.json';
+import agree from '../../../../results/model_agreement.json';
+
+const pct = (x: number) => Math.round(x * 100);
+const shoulder = torque.rows.find((r) => r.joint === 'shoulder' && r.payload_kg === 0)!;
+const steps = [
+  { box: 'Scaffold', title: 'Licence, credits, tooling', text: 'MIT licence in your GitHub name, credit to the tutorial, lint, strict types and tests from the first commit.' },
+  { box: 'Spec', title: 'robot/arm.yaml', text: 'Lengths, joint limits, servo data. Your lengths are not known, so they are <b>assumed</b> and listed to be measured.' },
+  { box: 'CAD', title: 'robot/cad.py', text: 'Each link is one solid drawn in the frame of the joint that moves it. Later redrawn with curved links and visible servos so it looks like the built arm.' },
+  { box: 'Generate', title: 'URDF, MJCF, meshes', text: 'One command writes them all, and CI fails if they are stale.', code: 'make generate\nmake check-generated' },
+  { box: 'Forward', title: 'Forward kinematics', text: `Product of exponentials, checked against the Pinocchio library. The two model files agree to ${agree.max_tool_position_error_m.toExponential(0)} m over ${agree.configurations} random poses.` },
+  { box: 'Inverse', title: 'Inverse kinematics', text: `Closed form: ${ik.closed_form.solved} of ${ik.closed_form.targets} reachable targets solved. Iterative (damped least squares): ${ik.dls_adaptive_damping.solved} of ${ik.dls_adaptive_damping.targets}, against ${ik.dls_constant_damping.solved} with constant damping.`, code: 'uv run python -m labs.ik_benchmark' },
+  { box: 'Torque', title: 'Dynamics and torque budget', text: `Recursive Newton-Euler. Holding only itself, the shoulder already needs ${pct(shoulder.static_fraction_of_stall)}% of its servo's stall torque; ${pct(torque.assumed_safe_fraction)}% is what I assumed is safe.`, code: 'uv run python -m labs.torque_budget' },
+  { box: 'Motion', title: 'Trajectories', text: 'Minimum-jerk and trapezoidal moves where all joints start and stop together. Acceleration limits are assumed, because hobby servo datasheets give none.' },
+];
+---
+
+<Guide slug="model" lede="Phase 1. Describe the arm once, then prove the maths against an independent library." question="Why can't a five-joint arm reach any pose?">
+  <Stepper n={4} name="Phase 1 in eight steps" caption="Click a box to jump. Each one was a commit, tested before it was pushed." steps={steps} />
+  <Shots n={5} name="Where it can work" caption="Calculated workspace and shoulder torque. Look at how small the region is when the tool must point down." images={[{ src: 'plots/workspace.svg', alt: 'Reachable workspace plot' }, { src: 'plots/torque_budget.svg', alt: 'Torque budget plot' }]} />
+  <div class="measure prose">
+    <h3>Do it yourself</h3>
+    <ol>
+      <li>Measure your arm and write every length into one YAML file, with its unit and how you got it.</li>
+      <li>Draw each link from those numbers (build123d, or any CAD that can be scripted).</li>
+      <li>Write a script that turns file and CAD into URDF. Load it in a viewer and move each joint.</li>
+      <li>Derive forward kinematics on paper, code it, and compare with Pinocchio on random poses.</li>
+      <li>For inverse kinematics, step back from the grasp point to the wrist, solve waist, shoulder and elbow as a triangle, then roll and pitch. Feed each answer back through forward kinematics.</li>
+      <li>Compute the holding torque at the worst pose and compare it with your servos before building anything.</li>
+    </ol>
+    <p>The derivations are written out in <code>docs/derivations.md</code>.</p>
+    <h3>Decisions</h3>
+    <ul class="ledger">
+      <li><b>Target</b><span>A grasp point plus the direction the tool points. The jaw's rotation follows and is reported, not promised.</span></li>
+      <li class="fixed"><b>Fixed</b><span>Constant damping failed on many reachable targets. Damping that grows with the error solved most of them. Both stay in the benchmark.</span></li>
+    </ul>
+  </div>
+  <p slot="answer">
+    A pose in space needs six numbers, three for position and three for orientation. Five joints give
+    five freedoms, so one rotation about the tool axis cannot be chosen.
+  </p>
+</Guide>

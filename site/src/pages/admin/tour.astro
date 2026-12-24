@@ -1,0 +1,81 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import { href } from '../../lib/site';
+
+interface Part {
+  img: string;
+  name: string;
+  shows: string;
+  means: string;
+  say: string;
+}
+const pages: { title: string; path: string; parts: Part[] }[] = [
+  {
+    title: 'The arm (home page)',
+    path: '',
+    parts: [
+      { img: 'home-01', name: 'Hero', shows: 'Your arm in 3D, with a switch between a line drawing and the built look, and a card with your name, trade and evidence level.', means: 'In five seconds a visitor learns this is a real arm with engineering behind it, and that the evidence is so far simulation.', say: 'This model is generated from one specification file, the same one the simulators use.' },
+      { img: 'home-02', name: 'Four numbers', shows: 'Inverse kinematics targets solved, agreement between the two model files, pick-and-place trials run, and error removed by a software fix.', means: 'Proof that claims were tested, not asserted. Each number is read from a result file.', say: 'The first two prove the maths is right; the last two show what it was used for.' },
+      { img: 'home-03', name: 'Drive it yourself', shows: 'Sliders for where the tool should go. Your inverse kinematics finds the joint angles in the browser and shows how hard each motor holds.', means: 'The strongest proof on the site: a visitor can test your solver. Orange means a motor is past the share you assumed is safe.', say: 'Stretch it out and add payload, and watch the shoulder turn orange first.' },
+      { img: 'home-04', name: 'One source of truth', shows: 'The six-step pipeline from specification to website.', means: 'You think in systems: change a length once and everything follows.', say: 'Nothing is edited twice, so the descriptions cannot drift apart.' },
+      { img: 'home-05', name: 'The findings', shows: 'Three results, each as before and after: path error, shoulder load and pick success.', means: 'What the experiments changed about the design. All three are simulated.', say: 'Offsetting commands for gravity is free, because it needs no new hardware.' },
+      { img: 'home-06', name: 'Next on the bench', shows: 'Identify the real servos, drive the real arm, add vision.', means: 'You know what is missing and in which order to do it.', say: 'The next step replaces my assumptions with measurements.' },
+    ],
+  },
+  {
+    title: 'Simulation lab',
+    path: 'lab/',
+    parts: [
+      { img: 'lab-01', name: 'Experiment tabs', shows: 'Six experiments: three simulators, servo tracking, payload, controllers, pick and place, and the ROS 2 demo.', means: 'Each tab is one question with a recording that answers it.', say: 'Start with the first tab to see where simulators disagree.' },
+      { img: 'lab-player', name: 'Player', shows: 'The recording in 3D with play, scrub and slow motion. In the comparison tab there is one arm per simulator; in the others an orange outline shows the commanded pose.', means: 'The gap between outline and arm is the error. Failures are kept and can be replayed.', say: 'Scrub to the grasp and you can see which engine knocks the object.' },
+      { img: 'lab-03', name: 'Camera footage', shows: 'Nine clips: three trials in each of three simulators.', means: 'The tools really ran your arm; these are their own renders.', say: 'Same object, same commands, different contact result.' },
+      { img: 'lab-04', name: 'Sensitivity and fitting charts', shows: 'How energy and success change with simulator settings, and how well the servo fit works.', means: 'You know which of your results depend on a setting. A coarse timestep in Gazebo is the clearest trap.', say: 'I report one timestep, and I know what happens at others.' },
+    ],
+  },
+  {
+    title: 'Engineering',
+    path: 'engineering/',
+    parts: [
+      { img: 'eng-01', name: 'The reasoning', shows: 'Three problems: five joints, a closed-form solution, and servos that are not torque sources.', means: 'The thinking behind the code, in plain words.', say: 'A hobby servo only takes a position, so I keep torque-controller results separate.' },
+      { img: 'eng-02', name: 'Two solvers', shows: 'Closed form against iterative inverse kinematics.', means: 'You built both and measured them, including the worse damping variant.', say: 'The closed form is exact; the iterative one is for geometry it cannot handle.' },
+      { img: 'eng-03', name: 'Workspace', shows: 'Where the tool can reach pointing forward and pointing down.', means: 'The arm can only pick from a small patch, which decided where the task sits.', say: 'Pointing down shrinks the workspace a lot.' },
+      { img: 'eng-04', name: 'Torque budget', shows: 'Worst holding torque per joint at three payloads.', means: 'The shoulder is the weakest point before anything is picked up.', say: 'I would add a spring or a stronger shoulder servo before adding payload.' },
+      { img: 'eng-05', name: 'Robot software', shows: 'The ROS 2 stack and its recovery behaviour.', means: 'It is built like a robot application, not a script.', say: 'It verifies each step and retries.' },
+      { img: 'eng-06', name: 'Three simulators', shows: 'The benchmark table.', means: 'One simulator is an opinion; three show which parts of it to trust.', say: 'Free motion agrees, contact does not.' },
+      { img: 'eng-07', name: 'Ready for real servos', shows: 'Fitting servo parameters from a log.', means: 'A method waiting for hardware data.', say: 'It works on simulated logs; some parameters are hard to separate.' },
+      { img: 'eng-08', name: 'Trust and limits', shows: 'What was checked, and what was assumed.', means: 'The honesty section. Engineers look for it.', say: 'Nothing is measured on hardware yet, so read results as comparisons.' },
+    ],
+  },
+];
+let figure = 15;
+---
+
+<Guide slug="tour" lede="Every section of the three pages: what it shows, what it means, and what to say about it." question="What should a founder take from the site in one minute?">
+  {
+    pages.map((page) => (
+      <Fragment>
+        <div class="measure">
+          <h3>
+            <a href={href(page.path)}>{page.title}</a>
+          </h3>
+        </div>
+        {page.parts.map((p) => (
+          <figure class="fig">
+            <span class="fig-label">FIG_{String(++figure).padStart(3, '0')}</span>
+            <div class="fig-body">
+              <img src={href(`guide/site/${p.img}.jpg`)} alt={`${p.name} section`} loading="lazy" />
+            </div>
+            <figcaption>
+              <b>{p.name}</b>
+              {p.shows} <em>It means:</em> {p.means} <em>You can say:</em> “{p.say}”
+            </figcaption>
+          </figure>
+        ))}
+      </Fragment>
+    ))
+  }
+  <p slot="answer">
+    This person can take a physical machine, model it from first principles, test it honestly and ship
+    the whole thing, and says clearly what is not proven yet.
+  </p>
+</Guide>

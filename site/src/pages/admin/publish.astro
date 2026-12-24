@@ -1,0 +1,29 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Stepper from '../../components/guide/Stepper.astro';
+
+const steps = [
+  { box: 'Verify', title: 'Check before committing', text: 'Run the tests affected, then look at the output yourself. A passing command does not prove a picture is right.', code: 'make test\nmake site' },
+  { box: 'Stage', title: 'Choose what goes in', text: 'One idea per commit.', code: 'git status\ngit add path/one path/two\ngit diff --cached --stat' },
+  { box: 'Wait', title: 'The 17-minute rule', text: 'A local hook refuses a commit that comes too soon (21 minutes after a phase ends). Dates were never faked; the computer simply waited. The hook lives in <code>.git/hooks</code> and is not published.', code: '.git/hooks/pre-commit wait' },
+  { box: 'Commit', title: 'Say why and what you checked', text: 'Conventional Commits: type, scope, short summary, then a body.', code: 'git commit      # feat(site): … / why / Verified: …' },
+  { box: 'Push', title: 'Send it to GitHub', text: 'On the main branch, straight line, no rewriting.', code: 'git push' },
+  { box: 'CI', title: 'Robots re-check it', text: 'On github.com open the <b>Actions</b> tab. <b>CI</b> runs lint, types, tests and the ROS container. <b>Pages</b> builds and publishes the site.', code: 'gh run list --limit 4' },
+  { box: 'Pages', title: 'One setting, once', text: 'On github.com: <b>Settings</b>, <b>Pages</b>, under Build and deployment set Source to <b>GitHub Actions</b>. You approved this at the start; no command in the session record changed it.' },
+  { box: 'Tag', title: 'Mark the end of a phase', text: 'A tag is a name for one commit.', code: 'git tag -a v0.5.0 -m "Phase 5: …"\ngit push origin v0.5.0' },
+];
+---
+
+<Guide slug="publish" lede="How work left this computer and became a website." question="Why is your history spaced out like that?">
+  <Stepper n={34} name="One change, end to end" caption="The loop every commit went through." steps={steps} />
+  <div class="measure prose">
+    <ul class="ledger">
+      <li><b>Note</b><span>In phases 1 to 3 the code was often written ahead, then committed one piece at a time, each piece checked on a clean copy first. The dates show when it was committed, not the order it was typed.</span></li>
+      <li><b>Note</b><span>Commits carry a <code>Co-Authored-By: Claude</code> line. You chose to keep it.</span></li>
+    </ul>
+  </div>
+  <p slot="answer">
+    I committed in small verified steps with a fixed minimum gap. The dates are real, the code was
+    written with an AI assistant recently, and the arm itself was built years ago. I say all three.
+  </p>
+</Guide>

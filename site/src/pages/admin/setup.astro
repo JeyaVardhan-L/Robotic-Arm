@@ -1,0 +1,31 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Stepper from '../../components/guide/Stepper.astro';
+
+const steps = [
+  { box: 'Ubuntu', title: 'The operating system', text: 'This machine runs Ubuntu 26.04. ROS 2 Lyrical is built for it. On another system the ROS parts will not install the same way.' },
+  { box: 'Basics', title: 'Git, make, curl, ffmpeg', text: 'The everyday tools.', code: 'sudo apt-get update\nsudo apt-get install -y git make curl ffmpeg' },
+  { box: 'uv', title: 'Python, kept in its own box', text: 'uv installs the exact Python (3.12) and packages the project pins, inside <code>.venv/</code>. It was already installed here; this is the installer from the uv documentation.', code: 'curl -LsSf https://astral.sh/uv/install.sh | sh' },
+  { box: 'Node 22', title: 'For the website', text: 'Download Node 22 from nodejs.org, or use your package manager. Check the version.', code: 'node --version   # v22.x' },
+  { box: 'SSH key', title: 'So you can push to GitHub', text: 'Make a key, then on github.com click your picture, <b>Settings</b>, <b>SSH and GPG keys</b>, <b>New SSH key</b>, paste the public half and click <b>Add SSH key</b>.', code: 'ssh-keygen -t ed25519\ncat ~/.ssh/id_ed25519.pub\nssh -T git@github.com   # greets you by name when it works' },
+  { box: 'Clone', title: 'Get the project', text: 'Then install the pinned packages and run the tests. Do not go on until they pass.', code: 'git clone git@github.com:JeyaVardhan-L/Robotic-Arm.git\ncd Robotic-Arm\nmake setup\nmake test' },
+  { box: 'ROS 2', title: 'ROS, Gazebo, MoveIt', text: 'Every command needing your password is in one script. In this project <b>you</b> read it and ran it yourself. It takes a while.', code: 'bash scripts/setup_system.sh' },
+  { box: 'CoppeliaSim', title: 'The third simulator', text: 'On coppeliarobotics.com open the download page, choose <b>Edu</b> for Ubuntu, and fill in the form with an academic email. Extract the archive anywhere. <b>You</b> did this step too.', code: 'export COPPELIASIM_ROOT=/path/to/CoppeliaSim_Edu_folder\nuv sync --group coppelia' },
+];
+---
+
+<Guide slug="setup" lede="Every install, in the order to do it." question="Why two Python environments?">
+  <Stepper n={3} name="From a blank machine" caption="Walk through the eight steps. Run each command before pressing Next." steps={steps} />
+  <div class="measure prose">
+    <h3>Decisions taken here</h3>
+    <ul class="ledger">
+      <li><b>Pins</b><span>Exact package versions live in <code>uv.lock</code> and <code>site/package-lock.json</code>, so another machine gets the same thing.</span></li>
+      <li><b>sudo</b><span>Nothing was installed system-wide without your approval.</span></li>
+      <li><b>Paths</b><span>Your CoppeliaSim folder is read from <code>COPPELIASIM_ROOT</code> and never written into the repository.</span></li>
+    </ul>
+  </div>
+  <p slot="answer">
+    ROS 2's Python bindings are built against the system Python, while the rest of the project pins
+    its own Python 3.12 with uv. Keeping them apart stops one breaking the other.
+  </p>
+</Guide>

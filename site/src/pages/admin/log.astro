@@ -1,0 +1,68 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import data from '../../data/commandlog.json';
+
+const days = [...new Set(data.entries.map((e) => e.at.slice(0, 10)))];
+const time = (at: string) => at.slice(11, 16);
+---
+
+<Guide slug="log" lede="The commits with their reasons, then the commands, as recorded." question="Did you press any buttons for me?">
+  <div class="measure prose">
+    <p>
+      The assistant worked in a terminal. It clicked no buttons on any website or app. Browser checks
+      were headless Chrome driven by scripts. The clicks in this project were yours: GitHub settings,
+      the CoppeliaSim download, and typing your password for the setup script.
+    </p>
+    <p>
+      Below are {data.entries.length} shell commands, shortened to their first lines, times in UTC.
+      {data.left_out} more are left out because they touched private files. File edits made by other
+      tools are visible in the commits.
+    </p>
+    <h3>{data.commits.length} commits and why</h3>
+    {
+      data.commits.map((c) => (
+        <details>
+          <summary>
+            <code>{c.hash}</code> {c.subject}
+          </summary>
+          <p style="white-space: pre-line">{c.body}</p>
+        </details>
+      ))
+    }
+    <h3>Commands by day</h3>
+    {
+      days.map((day) => (
+        <details>
+          <summary>
+            {day} ({data.entries.filter((e) => e.at.startsWith(day)).length})
+          </summary>
+          {data.entries
+            .filter((e) => e.at.startsWith(day))
+            .map((e) => (
+              <Fragment>
+                <span class="tag">
+                  {time(e.at)} {e.what}
+                </span>
+                <pre>{e.command}</pre>
+              </Fragment>
+            ))}
+        </details>
+      ))
+    }
+  </div>
+  <p slot="answer">
+    No. Everything was done with commands, and they are listed above. Where a step needed your account
+    or password, you did it.
+  </p>
+</Guide>
+
+<style>
+  details {
+    border-bottom: 1px solid var(--rule);
+    padding: 8px 0;
+    font-size: 16px;
+  }
+  summary {
+    cursor: pointer;
+  }
+</style>
