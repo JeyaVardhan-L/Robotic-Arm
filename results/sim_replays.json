@@ -1,0 +1,29 @@
+{
+  "label": "simulated",
+  "seed": 0,
+  "commit": "c3eb5f9fe1b0b5f8bdf3c6e3ee1a7eb9a5477386",
+  "uncommitted_changes": true,
+  "source_digest": "006bb155e4703ae4",
+  "python": "3.12.16",
+  "versions": {
+    "mujoco": "4.2.0",
+    "numpy": "2.5.5"
+  },
+  "trials": {
+    "0": {
+      "mujoco": "success",
+      "gazebo": "success",
+      "coppelia-bullet": "success"
+    },
+    "1": {
+      "mujoco": "success",
+      "gazebo": "toppled when released",
+      "coppelia-bullet": "success"
+    },
+    "4": {
+      "mujoco": "knocked over while approaching",
+      "gazebo": "success",
+      "coppelia-bullet": "success"
+    }
+  }
+}
