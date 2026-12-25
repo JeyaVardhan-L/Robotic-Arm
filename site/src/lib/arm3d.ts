@@ -41,10 +41,6 @@ export interface ArmView {
   point(link: string, x: number, y: number, z: number): THREE.Vector3;
   /** World corners of every part's bounding box in the current pose. */
   corners(): THREE.Vector3[];
-  /** Draw only the named links, with or without the cables. */
-  show(names: string[], cables: boolean): void;
-  /** Tint the named links ember, 0 for not at all, to point out new parts. */
-  glow(names: string[], amount: number): void;
 }
 
 export interface ArmOptions {
@@ -180,31 +176,10 @@ export async function loadArm(model: Model, base: string, options: ArmOptions = 
   const joints = armJoints(model);
   let previous = '';
 
-  // A link's own parts, leaving out the child links that hang from it.
-  const own = (name: string) => {
-    const children = new Set<THREE.Object3D>(links.values());
-    return links.get(name)!.children.filter((child) => !children.has(child));
-  };
-
   const view: ArmView = {
     group,
     point,
     corners,
-    show(names, withCables) {
-      for (const name of links.keys())
-        for (const part of own(name)) part.visible = names.includes(name);
-      loose.visible = withCables;
-    },
-    glow(names, amount) {
-      for (const name of links.keys())
-        for (const part of own(name))
-          part.traverse((child) => {
-            if (!(child instanceof THREE.Mesh)) return;
-            const material = child.material as THREE.MeshStandardMaterial;
-            material.emissive.set(0xc03f13);
-            material.emissiveIntensity = names.includes(name) ? amount : 0;
-          });
-    },
     setPose(q, opening) {
       const key = `${q.map((a) => a.toFixed(4))}|${opening.toFixed(4)}`;
       if (key === previous) return;

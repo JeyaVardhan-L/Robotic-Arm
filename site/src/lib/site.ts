@@ -7,6 +7,7 @@ export const pages = [
   { path: '', label: 'The arm' },
   { path: 'lab/', label: 'Sim lab' },
   { path: 'engineering/', label: 'Engineering' },
+  { path: 'basics/', label: 'Basics' },
 ];
 
 export function href(path: string): string {

@@ -9,23 +9,20 @@ const steps = [
   { box: 'Broadsheet', title: 'Redesign 2', text: 'Built to the design file you supplied: parchment, ink, poster banners, one ember accent.' },
   { box: 'Fixes', title: 'UI repair', text: 'The banners had invisible text boxes lying over the header that swallowed its clicks, and the 3D views were off centre. Both fixed.' },
   { box: 'This round', title: 'Lab and guide', text: 'Simulator comparison, camera footage, charts, and this guide in its own separate design.' },
-  { box: 'The build', title: 'A front page that assembles', text: 'You sent a narration that builds an arm one problem at a time. The hero became eight scroll chapters in that order, with this arm\'s facts in place of the textbook ones. The words are new and the audio is not used.' },
+  { box: 'Basics', title: 'A page for newcomers', text: 'Your spoken explanation of a robot arm became its own animated page. A first try put it on the front page; you wanted the line-drawing hero kept there, so the two are now separate.' },
 ];
 ---
 
 <Guide slug="website" lede="Phase 3, and what three rounds of your feedback changed." question="Why replay joint angles instead of showing videos?">
   <Stepper n={8} name="How the site changed" caption="Step through the versions in order." steps={steps} />
-  <Shots n={9} name="The site today" caption="The front page build and the live kinematics playground." images={[{ src: 'guide/site/home-01.jpg', alt: 'Front page build', label: 'the build' }, { src: 'guide/site/home-03.jpg', alt: 'Drive it yourself section', label: 'live inverse kinematics' }]} />
+  <Shots n={9} name="The site today" caption="The home page hero and the live kinematics playground." images={[{ src: 'guide/site/home-01.jpg', alt: 'Home page hero', label: 'hero' }, { src: 'guide/site/home-03.jpg', alt: 'Drive it yourself section', label: 'live inverse kinematics' }]} />
   <div class="measure prose">
-    <h3>How the front page build works</h3>
+    <h3>How the Basics animation works</h3>
     <p>
-      The 3D plate is <code>position: sticky</code>, and an <code>IntersectionObserver</code> notes
-      which chapter is crossing the reading line. Each chapter is a rule for which parts are drawn
-      and where the joints want to be. The first three use plain rods and gears drawn in code and
-      posed with the same forward kinematics as the real arm; later ones show the generated meshes.
-      The code is in <code>site/src/scripts/story.ts</code> and
-      <code>site/src/components/Story.astro</code>. The power-cut fall is animation, not physics,
-      and the page says so.
+      There is one clock, set to the timing of the narration. Every part, joint angle, camera
+      position and caption is computed from that time, so pausing and scrubbing need no extra code.
+      The arm is drawn from simple shapes in <code>site/src/scripts/basics.ts</code>, and the words
+      and their timings are in <code>site/src/lib/narration.ts</code>. It is animation, not physics.
     </p>
     <h3>Do it yourself</h3>
     <ol>

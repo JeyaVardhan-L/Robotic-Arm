@@ -1,6 +1,5 @@
 ---
 import Banner from '../components/Banner.astro';
-import Story from '../components/Story.astro';
 import Base from '../layouts/Base.astro';
 import model from '../../../robot/generated/model.json';
 import agreement from '../../../results/model_agreement.json';
@@ -8,7 +7,7 @@ import ik from '../../../results/ik_benchmark.json';
 import pick from '../../../results/lab04_pick_and_place.json';
 import controllers from '../../../results/lab03_controllers.json';
 import spring from '../../../results/lab02_payload_and_spring.json';
-import { href } from '../lib/site';
+import { author, href, repo } from '../lib/site';
 
 const joints = model.joints.filter((j) => j.type === 'revolute');
 const trials = Object.values(pick.conditions).reduce((n, c) => n + c.trials, 0);
@@ -36,7 +35,58 @@ const steps = [
 >
   <Banner as="div" text="ROBOTIC ARM" size={134} />
 
-  <Story />
+  <section class="hero">
+    <div class="wrap">
+      <div class="copy">
+        <h1 data-split>A hobby arm, engineered like a real robot.</h1>
+        <p class="dropcap">
+          My five-joint arm started as a 3D print. Then I gave it what it never had: a
+          specification, a mathematical model, controllers and a physics lab that tells me exactly
+          where it fails.
+        </p>
+        <p class="actions">
+          <a class="button" href="#drive">Drive the arm</a>
+          <a class="button ghost" href={href('lab/')}>Open the sim lab</a>
+        </p>
+        <p class="label">
+          {joints.length} joints + gripper · closed-form IK · MuJoCo · <a href={repo}>open source</a>
+        </p>
+      </div>
+      <figure class="stagebox">
+        <div class="view framed" id="hero-view" role="img" aria-label="3D model of the arm. Drag to turn it.">
+          <span class="note" data-at="upper_arm,60,-10,4" data-dx="-118" data-dy="-44">shoulder link</span>
+          <span class="note" data-at="forearm,-9,-40,0" data-dx="-96" data-dy="-70">MG996R servo</span>
+          <span class="note" data-at="finger_left,40,8,0" data-dx="6" data-dy="62">geared gripper</span>
+          <svg class="leaders" aria-hidden="true"></svg>
+        </div>
+        <span class="chips looks">
+          <button class="chip" type="button" data-build="0" aria-pressed="false">Drawing</button>
+          <button class="chip" type="button" data-build="1" aria-pressed="true">As built</button>
+        </span>
+        <figcaption class="caption">
+          Plate I. The arm, generated from its specification. Drag to turn it.
+        </figcaption>
+      </figure>
+      <aside class="stamp" aria-label="About this work">
+        <div>
+          <svg viewBox="-50 -50 100 100" aria-hidden="true">
+            {Array.from({ length: 24 }, (_, i) => (
+              <path d="M-3 -18 L0 -48 L3 -18 Z" transform={`rotate(${i * 15})`} />
+            ))}
+            <circle r="15" />
+          </svg>
+          <dl>
+            <dt>Name</dt>
+            <dd>{author}</dd>
+            <dt>Trade</dt>
+            <dd>CAD, kinematics, control</dd>
+            <dt>Evidence</dt>
+            <dd>Simulated. Hardware next.</dd>
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </section>
 
   <div class="wrap">
     <div class="stats">
@@ -171,14 +221,119 @@ const steps = [
   </section>
 
   <script>
-    import '../scripts/story';
+    import '../scripts/hero';
     import '../scripts/playground';
   </script>
 </Base>
 
 <style>
+  .hero {
+    padding-block: 29px 43px;
+  }
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 2fr);
+    gap: 29px;
+    align-items: start;
+  }
+  h1 {
+    font-size: clamp(2.3rem, 3.5vw, 3.6rem);
+    margin-bottom: 22px;
+  }
+  .dropcap::first-letter {
+    float: left;
+    padding: 6px 8px 0 0;
+    font: 900 5.3em/0.72 var(--poster);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-block: 26px;
+  }
+  .stagebox {
+    position: relative;
+    margin: 0;
+    min-width: 0;
+  }
+  .stagebox .view {
+    /* Fits under the masthead on a laptop screen. */
+    height: clamp(400px, calc(100vh - 17vw - 130px), 640px);
+    box-shadow: var(--shadow);
+  }
+  .looks {
+    position: absolute;
+    z-index: 3;
+    top: 12px;
+    right: 12px;
+  }
+  .looks .chip:not([aria-pressed='true']) {
+    background: var(--parchment);
+  }
+  figcaption {
+    padding-top: 14px;
+  }
+  .caption {
+    font: 500 1.25rem/1 var(--display);
+    letter-spacing: -0.02em;
+  }
+  /* Postage stamp: the perforations are punched with a repeating mask. */
+  .stamp {
+    padding: 9px;
+    background: radial-gradient(circle, var(--parchment) 3.5px, var(--cream) 4px) -9px -9px / 18px 18px;
+    rotate: 2deg;
+  }
+  .stamp > div {
+    padding: 16px;
+    background: var(--parchment);
+    border: 1px solid var(--ink);
+  }
+  .stamp svg {
+    display: block;
+    width: 82%;
+    margin: 0 auto 14px;
+    fill: var(--ember);
+  }
+  .stamp dl {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.25;
+  }
+  .stamp dt {
+    margin-top: 10px;
+    border-top: 1px solid var(--line);
+    padding-top: 6px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+  }
+  .stamp dd {
+    margin: 0;
+  }
+  .note {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 0;
+    font: italic 400 17px var(--text);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .leaders {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    overflow: visible;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1;
+  }
   #drive,
-  section:not(.story) {
+  section:not(.hero) {
     padding-bottom: 14px;
   }
   .playground {
@@ -320,14 +475,31 @@ const steps = [
   .next h3 {
     margin-bottom: 10px;
   }
+  @media (max-width: 1100px) {
+    .hero .wrap {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    }
+    .stamp {
+      display: none;
+    }
+  }
   @media (max-width: 900px) {
+    .hero .wrap,
     .playground,
     .pipeline,
     .next ol {
       grid-template-columns: minmax(0, 1fr);
     }
+    .stagebox .view {
+      height: 440px;
+      min-height: 0;
+    }
     .playground .view {
       min-height: 380px;
+    }
+    .note,
+    .leaders {
+      display: none;
     }
   }
 </style>

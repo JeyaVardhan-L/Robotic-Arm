@@ -1,0 +1,163 @@
+---
+import Banner from '../components/Banner.astro';
+import Base from '../layouts/Base.astro';
+import { duration, lines } from '../lib/narration';
+import { href } from '../lib/site';
+---
+
+<Base
+  sheet={4}
+  title="What is a robot arm? A one-minute build"
+  description="A robot arm explained in plain words, built up one problem at a time in a short animation."
+>
+  <Banner as="div" text="WHAT IS A ROBOT ARM?" size={88} />
+
+  <section>
+    <div class="wrap">
+      <h1 class="sr">What is a robot arm?</h1>
+      <div class="screen">
+        <div class="view framed" id="basics-view" role="img" aria-label="Animation of a robot arm being built. The words are listed below.">
+          <span class="dark" data-dark></span>
+          <span class="tag" data-tag hidden></span>
+          <span class="tag" data-tag hidden></span>
+          <span class="tag" data-tag hidden></span>
+        </div>
+        <p class="caption" data-caption></p>
+        <div class="controls">
+          <button class="button" type="button" data-toggle>Play</button>
+          <input type="range" min="0" max={duration} step="0.05" value="0" aria-label="Position in the animation" data-scrub />
+          <span class="label" data-clock></span>
+        </div>
+      </div>
+
+      <div class="words">
+        <h2>The words</h2>
+        <ol>
+          {
+            lines.map(([, text]) => (
+              <li>
+                <button type="button" data-at>{text}</button>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="fine">
+          This is a general robot arm, drawn to explain the idea; the motion is an illustration,
+          not a simulation. My own arm is a smaller hobby build: five joints, no brakes, and no joint
+          angles reported back to its controller. <a href={href('')}>See mine</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import '../scripts/basics';
+  </script>
+</Base>
+
+<style>
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  section {
+    padding-block: 22px 43px;
+  }
+  .screen .view {
+    height: clamp(360px, 62vh, 680px);
+    min-height: 0;
+    box-shadow: var(--shadow);
+  }
+  .screen :global(canvas) {
+    cursor: default;
+  }
+  .dark {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: var(--ink);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .tag {
+    position: absolute;
+    top: -34px;
+    left: 8px;
+    z-index: 2;
+    padding: 2px 8px;
+    background: var(--parchment);
+    border: 1px solid var(--ink);
+    font-size: 15px;
+    font-variant-numeric: lining-nums tabular-nums;
+    pointer-events: none;
+  }
+  .tag[data-big] {
+    font: 900 3.4rem/1 var(--poster);
+    border: 0;
+    background: none;
+    color: var(--ember);
+    margin-top: -40px;
+  }
+  .caption {
+    max-width: none;
+    min-height: 2.6em;
+    margin: 0;
+    padding: 14px 8px 6px;
+    text-align: center;
+    font: 500 clamp(1.5rem, 3.4vw, 2.9rem)/1.1 var(--display);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .caption :global(span) {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(0.35em);
+    transition:
+      opacity 180ms ease,
+      transform 260ms var(--ease-out);
+  }
+  .caption :global(span[data-said]) {
+    opacity: 1;
+    transform: none;
+  }
+  .controls {
+    border-top: 1px solid var(--ink);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: center;
+    padding-top: 16px;
+  }
+  .controls .button {
+    min-width: 104px;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .words {
+    padding-top: 43px;
+  }
+  .words ol {
+    list-style: none;
+    margin: 18px 0 26px;
+    padding: 18px 0;
+    border-block: 1px solid var(--ink);
+    columns: 2 340px;
+    column-gap: 43px;
+  }
+  .words button {
+    width: 100%;
+    padding: 5px 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .words button[data-now] {
+    color: var(--ember);
+  }
+</style>
